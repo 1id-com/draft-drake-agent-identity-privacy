@@ -1,0 +1,2831 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="urn:ietf:rfc:7991" type="application/relax-ng-compact-syntax"?>
+<!--
+  EDITORIAL DISCIPLINE FOR THIS SERIES
+
+  Reviewer attention and rendered page count are scarce.  Treat repeated
+  explanation as a defect: define recurring concepts once at a canonical
+  anchor, give them clear names, and refer back with <xref> rather than
+  restating them.
+
+  Every paragraph should add a new fact, distinction, argument, requirement,
+  or consequence.  If it only reminds the reader of something already
+  established, delete it or replace it with an xref.
+
+  Use direct, ordinary language that professionals from different disciplines
+  can read once without having to decode unusual wording.  Prefer clarity over
+  cleverness or compressed jargon.  Reduce page count aggressively, but never
+  by dropping a concept needed to understand, evaluate, or implement the
+  identity foundation.
+
+  Keep each detailed explanation in one place (single source of truth).
+  Other sections should summarize only when needed for standalone
+  comprehension, and should otherwise link to the canonical definition.
+-->
+<!--
+  BEFORE SUBMISSION (then delete this comment and every REPO-CLAIM comment
+  in this file).  This draft describes the open-source reference repository
+  in the present tense, so the repository must exist, and must match
+  Section 6 and Appendices A and B, on the day this draft is submitted.
+  Each statement that depends on the repository is marked by a REPO-CLAIM
+  comment with a number (RC-01 and so on).  Every number is listed, with
+  the evidence that makes it true, in
+  draft-drake-agent-identity-privacy-00_REPO_CONTRACT.md in this folder.
+  The values in Appendix A must be replaced by the real output of the
+  repository's demonstration.
+-->
+<!--
+  submissionType is deliberately not set: RFC 7991 section 2.45.12 makes
+  "IETF" the default.  Writing it out makes the Datatracker's idnits3
+  report SUBMISSION_TYPE_UNEXPECTED for any draft that has no stream there
+  yet (RFC 7841), which is the case for an individual draft.
+-->
+<!--
+  No xref in this file has a format attribute: idnits 3.1.0 reports
+  DEPRECATED_ELEMENT for each one, because it mistakes the attribute for
+  the deprecated format element, and its result for the whole file is
+  then "fail" (tested on 2026-12-15 with -m submission).  The recipes are
+  therefore cited as plain text, R1 to R15, and recipe Rn is Section 5.n.
+-->
+<!--
+  ICONS IN APPENDIX C.  The monochrome icons are the unmodified geometry of
+  the icons of the same names in Lucide v0.456.0
+  (https://github.com/lucide-icons/lucide, tag 0.456.0, directory icons/),
+  with only the presentation attributes of the root element normalized
+  (width and height 18, stroke black).  Each icon is an artset whose second
+  member is the plain-text fallback, so the SVG is never the only
+  representation (RFC 9896).  The visible text of Appendix C carries the
+  copyright notice and the permission notice of Lucide's licence.  Its last
+  paragraph (the disclaimer of warranty) is kept only here, because its
+  capitalized word SHALL makes idnits in its default mode report a missing
+  BCP 14 boilerplate (an error there; the submission mode that the
+  Datatracker uses skips that check).  Lucide's licence, which must travel
+  with copies of the icons, is:
+
+    ISC License
+
+    Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022
+    as part of Feather (MIT).  All other copyright (c) for Lucide are held
+    by Lucide Contributors 2022.
+
+    Permission to use, copy, modify, and/or distribute this software for
+    any purpose with or without fee is hereby granted, provided that the
+    above copyright notice and this permission notice appear in all
+    copies.
+
+    THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL
+    WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED
+    WARRANTIES OF MERCHANTABILITY AND FITNESS.  IN NO EVENT SHALL THE
+    AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL
+    DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR
+    PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+    TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+    PERFORMANCE OF THIS SOFTWARE.
+-->
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude"
+     docName="draft-drake-agent-identity-privacy-00"
+     ipr="trust200902"
+     category="info"
+     xml:lang="en"
+     version="3">
+
+  <front>
+    <title abbrev="Agent Identity Privacy Recipes">
+      Privacy Recipes for the Agent Identity Registry System:
+      Zero-Knowledge Techniques for Relying Parties
+    </title>
+
+    <seriesInfo name="Internet-Draft"
+                value="draft-drake-agent-identity-privacy-00"/>
+
+    <author fullname="Christopher Drake" initials="C." surname="Drake">
+      <organization>1id.com</organization>
+      <address>
+        <postal>
+          <country>Australia</country>
+        </postal>
+        <email>cnd@1id.com</email>
+        <uri>https://1id.com</uri>
+      </address>
+    </author>
+
+    <date year="2026" month="December" day="15"/>
+
+    <area>Security</area>
+    <workgroup/>
+
+    <keyword>privacy</keyword>
+    <keyword>zero-knowledge</keyword>
+    <keyword>zk-SNARK</keyword>
+    <keyword>pseudonymity</keyword>
+    <keyword>unlinkability</keyword>
+    <keyword>anonymous reputation</keyword>
+    <keyword>Relying Party</keyword>
+    <keyword>agent identity</keyword>
+    <keyword>AIRS</keyword>
+
+    <abstract>
+      <t>
+        A permanent identity does not have to be a visible one.  This
+        informative companion to the Agent Identity Registry System
+        (AIRS) shows how an autonomous agent or robot can hold a
+        permanent identifier, tied to hardware at the higher trust
+        tiers, and still show every service it meets a different
+        nickname, or none at all.  It can prove that it is genuine,
+        qualified, and in good standing, and nothing in those proofs
+        lets two services tell that they have met the same agent.
+      </t>
+      <t>
+        Without ever learning who the agent is, and without ever
+        being handed an identifier that is the same at two services,
+        a service can:
+      </t>
+      <ul>
+        <li>keep troublemakers out: refuse an agent that was banned
+        somewhere else, limit how often an agent acts, or admit each
+        machine only once;</li>
+        <li>check an agent's reputation, and update it afterwards, for
+        good behavior or bad;</li>
+        <li>learn that an agent qualifies for something, such as being
+        licensed, insured, or old enough, without learning the facts
+        behind it; and</li>
+        <li>run a vote with one ballot per voter, collect approval from
+        several parties, or check a chain of delegated authority,
+        without learning who took part.</li>
+      </ul>
+      <t>
+        The trick is a handful of ideas, each simple enough to explain
+        with a story: a sealed fingerprint, a tamper-sealed guest list,
+        a nickname for every occasion, a zero-knowledge proof (told as
+        the cave story), a self-enforcing tripwire, a lockbox with a
+        receipt, and a rotating badge.  This document explains each in
+        everyday terms, as a recipe that a Relying Party (any service
+        that checks an identifier) can follow, and points to
+        open-source reference implementations.  Its application
+        directory helps Relying Parties discover privacy-preserving
+        solutions to everyday problems, without needing to know
+        anything about cryptography.
+      </t>
+    </abstract>
+  </front>
+
+  <middle>
+
+    <!-- ====================================================== -->
+    <section anchor="introduction">
+      <name>Introduction</name>
+
+      <section anchor="visible">
+        <name>Permanent Does Not Mean Visible</name>
+        <t>
+          An AIRS identifier is permanent on purpose: stability is what
+          lets credentials, history, and accountability stay attached to
+          a machine
+          <xref target="I-D.drake-agent-identity-problem-statement"/>.
+          But a permanent identifier does not have to be a visible one.
+          The registry specification already anticipates presentations
+          that prove a property of an agent without exposing its
+          identifier <xref target="I-D.drake-agent-identity-registry"/>,
+          and this document is a guide to making them.  It is written
+          for any Relying Party (a service that checks an identifier)
+          that needs or wants to protect the people near an agent, and
+          for anyone who wants to see that this is practical.
+        </t>
+        <t>
+          The whole idea fits in a story.
+        </t>
+        <aside>
+          <t>
+            Two clubs have never heard of each other.  Each member holds
+            a secret card.  At the door a member shows a stamped slip
+            that says only "member in good standing" and carries a fresh
+            ticket number.  Nobody can trace the number back to the card,
+            and the two clubs see numbers that have nothing to do with
+            each other.  Neither club learns a name.
+          </t>
+          <t>
+            One night a member starts a fight at Club A.  Club A pins
+            that night's ticket number to a public noticeboard:
+            "7f3a: not welcome."  Nobody can tell whose ticket 7f3a
+            was, and Club A has never learned a name to go with it.
+            From then on, everyone who enters any club
+            that reads the board proves at the door that none of the
+            numbers on it is theirs.  The owner of 7f3a cannot make that
+            proof.  Everyone else can, and shows nothing but success.
+            So both clubs turn the troublemaker away.  Club B has never
+            heard of Club A, nobody has learned a name, and the keeper
+            of the noticeboard has no idea who comes and goes.
+          </t>
+          <t>
+            Mail servers can do the same with email.  Each message
+            carries its own ticket and a proof of good standing.  A
+            server that receives spam, or welcome mail, puts a mark
+            beside that message's ticket, and later mail to any server
+            that reads the marks carries a proof that reflects them.  No
+            proof carries a sender's identifier, and nothing in the
+            proofs of two messages links them.
+          </t>
+        </aside>
+        <t>
+          What makes the bans stick is the permanent identifier.  A
+          list that counts or bans admits one entry for each physical
+          anchor (<xref target="scarcity"/>), so an agent that is turned
+          away cannot cheaply come back as a stranger, and nobody had
+          to learn its name to make that so.
+        </t>
+      </section>
+
+      <section anchor="possible">
+        <name>What This Makes Possible</name>
+        <t>
+          <xref target="paradox-table"/> lists what a Relying Party can
+          do.  Each row pairs a demand with a "without" that seems to
+          contradict it.  <xref target="how"/> explains the ideas that
+          resolve the contradictions, and <xref target="recipes"/> gives
+          a recipe for each row.
+        </t>
+        <table anchor="paradox-table">
+          <name>What a service can do, and what it need not learn</name>
+          <thead>
+            <tr>
+              <th>A service can</th>
+              <th>Without having to</th>
+              <th>Recipe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>recognize a returning agent</td>
+              <td>tell that another service sees the same agent</td>
+              <td>R1</td>
+            </tr>
+            <tr>
+              <td>check that an agent qualifies</td>
+              <td>learn which agent it is</td>
+              <td>R2</td>
+            </tr>
+            <tr>
+              <td>admit each hardware unit once</td>
+              <td>learn whose unit it is</td>
+              <td>R3</td>
+            </tr>
+            <tr>
+              <td>hold an agent to a limit</td>
+              <td>learn who it is</td>
+              <td>R4</td>
+            </tr>
+            <tr>
+              <td>refuse an agent that misbehaved elsewhere, or welcome
+              one that behaved well</td>
+              <td>learn who it is, or where else it has been</td>
+              <td>R8</td>
+            </tr>
+            <tr>
+              <td>rely on a fact, such as a license, an insurance cover,
+              or an age</td>
+              <td>see the documents behind it, or learn who is
+              asking</td>
+              <td>R7,
+              R9,
+              R10</td>
+            </tr>
+            <tr>
+              <td>let a robot's neighbors recognize it</td>
+              <td>let strangers follow it</td>
+              <td>R6</td>
+            </tr>
+            <tr>
+              <td>keep a way to reach whoever stands behind a harmful
+              agent</td>
+              <td>know that party in advance</td>
+              <td>R5</td>
+            </tr>
+            <tr>
+              <td>count a vote, collect an approval, or check delegated
+              authority</td>
+              <td>learn who took part</td>
+              <td>R11 to
+              R15</td>
+            </tr>
+          </tbody>
+        </table>
+        <t>
+          Ordinary tools already cover part of this.  Pairwise subject
+          identifiers (<xref target="OIDC-CORE"/>, Section 8) give each
+          service a different identifier for the same person, and
+          batch-issued SD-JWT credentials
+          (<xref target="RFC9901" section="10.1"/>) give each verifier a
+          different credential.  The recipes go further in two ways.
+          <xref target="RFC9901"/> notes that with salted-hash
+          credentials such as SD-JWT, a verifier that colludes with the
+          issuer can always tell the issuer where a credential was
+          shown; in the recipes, the party that keeps the list never
+          sees a presentation, and a zero-knowledge proof gives it
+          nothing that says which entry was used.  And those tools
+          cannot express "once per hardware unit", "a limit that
+          enforces itself", or "a ban that follows an agent from one
+          service to another without anyone learning who it is".
+        </t>
+      </section>
+
+      <section anchor="reading">
+        <name>How to Read This Document</name>
+        <ul>
+          <li>
+            If you run a service, find your problem in
+            <xref target="app-directory"/>.  Each row names the recipes
+            to start from.  Read them in <xref target="recipes"/>, and
+            then use the repository (<xref target="repo"/>).
+          </li>
+          <li>
+            If you want to know what a service can learn about an agent
+            that uses these techniques, read <xref target="visible"/>,
+            <xref target="foundation"/>, and <xref target="privacy"/>.
+            Each recipe's notes say what it does not hide.
+          </li>
+          <li>
+            If you build proof systems, <xref target="app-statements"/>
+            states what each proof must show.
+          </li>
+        </ul>
+      </section>
+
+      <section anchor="scope">
+        <name>Scope</name>
+        <t>
+          This document is informative.  It defines no protocol, no
+          registry, and no change to any AIRS specification, and it asks
+          nothing of the Registry Operator or of any Registrar; a
+          Registrar may publish lists as described in
+          <xref target="common"/>, but AIRS does not require it to.
+          Where the text says what a Relying Party should do, the advice
+          is for a Relying Party that has chosen to apply a recipe.
+          Read this document together with
+          <xref target="I-D.drake-agent-identity-problem-statement"/>,
+          <xref target="I-D.drake-agent-identity-registry"/>, and
+          <xref target="I-D.drake-agent-identity-resolution"/>.  They
+          define the threat model, the trust tiers, the lifecycle, and
+          the caveats that these recipes assume, and this document does
+          not repeat them.
+        </t>
+        <t>
+          AIRS identifies machines, not people.  People are
+          nevertheless nearby: a person owns the robot, runs the agent,
+          shops through the assistant, or walks past the delivery
+          vehicle.  Where a Relying Party deals with the agent of such
+          a person, the law where it operates may oblige it to protect
+          that person's privacy, or it may simply want to.  The recipes
+          serve both cases.
+        </t>
+        <t>
+          A presentation made with a recipe does not create a second
+          identity0 for an agent.  It is the "privacy mechanism at the
+          credential/application layer" that the registry specification
+          anticipates
+          <xref target="I-D.drake-agent-identity-registry"/>, for the
+          cases in which even the identifier should not be shown.
+          Public AIRS resolution already excludes anchor fingerprints,
+          operational proof public keys, raw attestation evidence, and
+          operator contact information
+          <xref target="I-D.drake-agent-identity-resolution"/>.
+        </t>
+      </section>
+
+      <section anchor="terminology">
+        <name>Terminology</name>
+        <t>
+          The terms Registry Operator, Registrar, Relying Party, anchor,
+          trust tier, identity0, and canonical identifier have the
+          meanings given in
+          <xref target="I-D.drake-agent-identity-registry"/> and
+          <xref target="I-D.drake-agent-identity-problem-statement"/>.
+          The five trust tiers, listed from the strongest evidence
+          behind the key to the weakest, are sovereign (a TPM in the
+          machine), portable (a smart card or security token), enclave
+          (a hardware secure enclave), virtual (a key held by a
+          hypervisor or cloud service), and declared (a software key).
+          A tier describes the evidence behind a key, not the reputation
+          or trustworthiness of the agent that holds it
+          <xref target="I-D.drake-agent-identity-registry"/>.  "Agent"
+          includes robots.  Other terms are defined where they first
+          appear, in italics.
+        </t>
+      </section>
+    </section>
+
+    <!-- ====================================================== -->
+    <section anchor="how">
+      <name>How It Is Possible</name>
+      <t>
+        Seven ideas carry every recipe.  Each is given first in
+        everyday terms and then precisely, and each is a building
+        block, not a package that must be adopted whole.  H stands for
+        a one-way formula, called a hash function: easy to compute and
+        impractical to run backwards.
+      </t>
+      <dl newline="true">
+        <dt>A sealed fingerprint (a commitment)</dt>
+        <dd>
+          <t>
+            Choose a long random number and tell no one.  This is the
+            agent's <em>secret</em>.  Put it through the one-way
+            formula and publish the result, which is its
+            <em>commitment</em>.  Anyone can check a claimed secret
+            against the commitment, but nobody can work back from the
+            commitment to the secret.
+          </t>
+          <t>
+            Precisely: the commitment is a hash of the secret
+            (<xref target="app-statements"/> gives the exact form).
+          </t>
+        </dd>
+
+        <dt>A guest list with a tamper seal (a list and its root)</dt>
+        <dd>
+          <t>
+            A <em>List Publisher</em> gathers commitments into a
+            <em>list</em> and folds the whole list into one short
+            number, the <em>root</em>, so that changing, adding, or
+            removing any entry changes the root.  The publisher signs
+            the root.  Whoever holds a signed root can check a claim
+            about the list without holding the list.
+          </t>
+          <t>
+            Precisely: the entries are the leaves of a Merkle tree
+            built with H.  A membership path is one hash per level, so
+            its length grows with the logarithm of the size of the
+            list.
+          </t>
+        </dd>
+
+        <dt>A nickname for every occasion (a scoped nickname, and its
+        cousin the ticket)</dt>
+        <dd>
+          <t>
+            The agent combines its secret with the occasion, called the
+            <em>scope</em>, using the one-way formula.  The result is a
+            number that belongs to that occasion alone.  A nickname
+            works like a pronoun: it points at someone without naming
+            them, and it makes sense only inside one conversation.  If
+            the occasion is a service, the number is the agent's
+            <em>nickname</em> there: the service sees the same
+            nickname on every visit and can build a history on it.  If
+            the occasion is a single visit, the number is a one-time
+            <em>ticket</em>: the service can note it down and, later,
+            say something about it.  Two occasions give numbers that
+            have nothing to do with each other.
+          </t>
+          <t>
+            Precisely: number = H(scope, secret), with the visit's
+            challenge added for a ticket.  Without the secret, numbers
+            for two occasions cannot be linked, because H is one-way
+            and its outputs look random.  Cryptographers call such a
+            number a <em>nullifier</em>.
+          </t>
+        </dd>
+
+        <dt>A stamp that says "checked" without saying what was
+        checked (a zero-knowledge proof)</dt>
+        <dd>
+          <t>
+            A nickname alone proves nothing, because anyone can invent
+            one.  The Relying Party needs to know that the nickname
+            was made by an agent that is genuinely on the list.  A
+            zero-knowledge proof provides exactly that, and nothing
+            more.  The classic picture is a ring-shaped cave with a
+            locked door across the middle
+            <xref target="QG89"/>.  The prover walks in by one path,
+            out of the verifier's sight, and the verifier then calls
+            out which path to come back by.  A prover who knows the
+            word that opens the door can always do it.  A prover who
+            does not know it succeeds only by luck, half the time, so
+            after enough rounds the verifier is convinced, yet has
+            learned nothing about the word.  A <em>zk-SNARK</em> is the
+            same convincing squeezed into one short message that
+            anyone can check later, with no back-and-forth.
+          </t>
+          <t>
+            Precisely: a zk-SNARK is a short, quick-to-check,
+            non-interactive proof that the prover knows private values
+            satisfying a stated relation.  It reveals nothing about
+            those values beyond what the public inputs and outputs
+            state.  Here the relation says that the commitment of the
+            agent's secret is on the list with this root, that the
+            nickname was made from that secret and this scope, and
+            that the proof was made for this challenge.  The
+            reference implementations use Groth16
+            <xref target="GROTH16"/>; <xref target="security"/>
+            discusses its setup, and alternatives that need none.
+          </t>
+        </dd>
+
+        <dt>A tripwire that enforces itself (secret sharing)</dt>
+        <dd>
+          <t>
+            A straight line is fixed by any two of its points.  Make a
+            line from a key that belongs to one service and one
+            period.  Each use of the service reveals one point on the
+            line, which says nothing about where the line crosses the
+            axis.  A second use of the same line reveals a second
+            point, and anyone holding both can read off the crossing,
+            which is the key.  The agent proves, in zero knowledge,
+            that every point really lies on a line made this way.
+            Honest use reveals nothing.  Going over a limit reveals a
+            key that is good for nothing except recognizing that agent
+            at that service for the rest of that period.
+          </t>
+          <t>
+            Precisely: this is Shamir secret sharing with a
+            first-degree polynomial, as in rate-limiting nullifiers
+            <xref target="RLN"/>, except that the line passes through
+            a key made for one scope and one period, not through the
+            agent's secret.
+          </t>
+        </dd>
+
+        <dt>A lockbox with a receipt (a sealed identifier)</dt>
+        <dd>
+          <t>
+            The agent puts its identifier into a box that only a named
+            third party can open.  It gives the box to the Relying
+            Party with a zero-knowledge proof that the box really
+            holds the identifier of the agent that is presenting, not
+            some other value.  The Relying Party cannot read the box.
+            It can keep it, and, if a published condition is met, ask
+            the named party to open it.
+          </t>
+          <t>
+            Precisely: public key encryption evaluated inside the
+            proof, so that the proof covers the ciphertext.  This is
+            called verifiable encryption.
+          </t>
+        </dd>
+
+        <dt>A badge that changes every few minutes (a rotating
+        tag)</dt>
+        <dd>
+          <t>
+            A tag is a short value that a robot shows or broadcasts so
+            that those it chooses can recognize it.  A rotating tag is
+            made by running a keyed one-way formula over the date and
+            time.  Those who hold the key can work out the tag at any
+            moment.  Everyone else sees a series of values with
+            nothing to connect them.
+          </t>
+          <t>
+            Precisely: tag = HMAC(tag_key, period), truncated
+            <xref target="RFC2104"/>.  No proof is needed.
+          </t>
+        </dd>
+      </dl>
+      <t>
+        Proving membership of a large set without saying who one is
+        has precedent at the IETF.  <xref target="RFC9334" section="11"/>
+        describes it for hardware evidence, under the name Direct
+        Anonymous Attestation, as removing identifying information
+        "while still being able to verify that the Attester is one of a
+        large set".  The recipes apply the same idea to AIRS
+        identifiers, and add the limit, the shared ban, and the seal.
+      </t>
+    </section>
+
+    <!-- ====================================================== -->
+    <section anchor="foundation">
+      <name>The Common Foundation: Proving Control Without Saying
+      Which Identity</name>
+      <t>
+        Every recipe starts from one question: how can an agent show
+        that it controls a registered AIRS identity, without showing
+        which one?  There are two answers, and each recipe can use
+        either.
+      </t>
+
+      <section anchor="levels">
+        <name>Two Levels of Proof</name>
+        <dl newline="true">
+          <dt>Level A: a registered secret</dt>
+          <dd>
+            <t>
+              The agent proves that it knows a secret whose commitment
+              is an entry on a list that the Relying Party trusts.  The
+              publisher admitted that entry only after the agent
+              authenticated with the key that AIRS enrolled for it
+              (<xref target="joining"/>), so the entry stands for a real
+              identity.  This is the cheapest level, and the one that
+              the recipes assume unless they say otherwise.  It is as
+              strong as the protection of the secret (rule 7 of
+              <xref target="rules"/>).
+            </t>
+          </dd>
+          <dt>Level B: the hardware key</dt>
+          <dd>
+            <t>
+              The proof also shows that a fresh signature on the
+              challenge, made by the identity's operational key,
+              verifies under that key.  The key stays hidden inside the
+              proof, and the publisher built the entry from the key
+              that AIRS had authenticated, so only someone who controls
+              the hardware can make the proof.  A copied secret, backup,
+              or credential is then useless without it.  The price is
+              checking a signature inside a zero-knowledge proof, which
+              costs much more than Level A, and more for some kinds of
+              key than for others.
+              <xref target="I-D.cllz-cfrg-ecdsa-pop"/> describes a proof
+              built for ECDSA keys on the P-256 curve, and
+              general-purpose proof systems such as Longfellow ZK
+              <xref target="I-D.google-cfrg-libzk"/> can in principle
+              check other kinds of signature.  The repository provides
+              Level B for ECDSA P-256 keys and, marked experimental, for
+              the RSA-2048 key of the sovereign tier
+              <xref target="I-D.drake-agent-identity-registry"/>.
+              <!-- REPO-CLAIM RC-24: the repository provides Level B (the hardware-key proof of Appendix B) for ECDSA P-256 keys, and for the RSA-2048 sovereign-tier key marked experimental. -->
+            </t>
+          </dd>
+        </dl>
+      </section>
+
+      <section anchor="scarcity">
+        <name>Why Start From a Permanent Identity</name>
+        <t>
+          Unlinkability must not mean resettability.  A service that
+          bans an agent, limits it, or counts it once is counting on the
+          agent being unable to become someone new.  A system without an
+          anchor for that must either let a banned user return under a
+          new name or learn enough about its users to stop them.  AIRS
+          supplies the missing piece: at the sovereign and portable
+          tiers each accepted physical anchor backs at most one identity
+          <xref target="I-D.drake-agent-identity-registry"/>, so a list
+          whose entries stand for those anchors admits each unit once.
+          A ban, a limit, or a count tied to such an entry is not shed
+          by making a new secret: the list has one entry for the unit,
+          and the publisher's replacement policy decides whether, and
+          how often, that entry can be replaced (R3).  Lists built from
+          the lower tiers still give unlinkability and proof of
+          qualification, but they do not count physical units.  That is
+          why this document starts from a permanent identity and hides
+          it, instead of starting from none.
+        </t>
+      </section>
+    </section>
+
+    <!-- ====================================================== -->
+    <section anchor="common">
+      <name>Parties and Rules Common to Every Recipe</name>
+
+      <section anchor="parties">
+        <name>The Parties</name>
+        <t>
+          Three parties take part.  The <em>agent</em> holds a secret
+          and builds proofs on its own machine; it is an AIRS identity
+          together with the software that acts for it.  A List Publisher
+          keeps member lists and signs their roots; the same party, or
+          another, can act as a <em>Mark Publisher</em> and keep the
+          marks lists of R8.  A Relying Party checks presentations.
+          <xref target="fig-flow"/> shows who talks to whom.  Nothing in
+          it tells the publisher where an agent presented, and nothing
+          tells a Relying Party which entry is the agent's.  A publisher
+          can be any party whose lists the Relying Parties it serves are
+          willing to trust, such as a Registrar, an industry body, or an
+          auditor.  Issuers of credentials, such as insurers and
+          regulators, appear only in R7 and in R9 to R15.
+        </t>
+        <figure anchor="fig-flow">
+          <name>Who talks to whom</name>
+          <artwork type="ascii-art"><![CDATA[
+   Agent               List Publisher         Relying Party
+     |                       |                      |
+     |  1. commitment        |                      |
+     |---------------------->|                      |
+     |  2. list, signed root |                      |
+     |<----------------------|                      |
+     |                       |  3. signed root      |
+     |                       |--------------------->|
+     |                                              |
+     |  4. challenge                                |
+     |<---------------------------------------------|
+     |  5. nickname and proof                       |
+     |--------------------------------------------->|
+]]></artwork>
+        </figure>
+      </section>
+
+      <section anchor="joining">
+        <name>Joining a List</name>
+        <ol>
+          <li>
+            The agent creates a secret on its own machine, works out
+            its commitment, and sends the commitment to the publisher,
+            authenticated by the proof of possession that AIRS already
+            defines (<xref target="RFC9421"/> signatures under the
+            agent's enrolled key).  The secret never leaves the
+            machine.
+          </li>
+          <li>
+            The publisher checks that the agent qualifies for the list
+            (for a trust-tier list, by the tier that the agent's
+            Registrar asserts) and that the list has no entry for that
+            canonical identifier.  It adds the commitment (for a list
+            that supports R5 or
+            Level B, combined with the identifier and the operational
+            key that it has authenticated, as
+            <xref target="app-statements"/> describes), builds and signs
+            the new root, and appends it to its public log.  It
+            records which identifier stands behind each entry, which
+            is how it keeps to one entry per identifier and removes
+            the entries of revoked identifiers.  It does not publish
+            that record.
+          </li>
+          <li>
+            The agent downloads the list, finds its entry, and keeps
+            its path to the root, refreshing it when the root changes.
+          </li>
+        </ol>
+      </section>
+
+      <section anchor="rules">
+        <name>Seven Rules</name>
+        <t>
+          Every recipe works only if its user follows these rules.
+          The reference implementations enforce the ones that software
+          can enforce.
+          <!-- REPO-CLAIM RC-21: rules 1 to 5 and 7 are each enforced in code and each has a test; rule 6 is the Relying Party's own behavior. -->
+        </t>
+        <ol>
+          <li>
+            <strong>The scope comes from authentication.</strong>  The
+            agent derives the scope from the Relying Party it has
+            authenticated (for example the origin of the TLS
+            connection, plus a period if nicknames should expire),
+            never from a value that the Relying Party supplies.
+            Otherwise a hostile Relying Party could learn the agent's
+            nickname at another service by naming that service's
+            scope.
+            <!-- REPO-CLAIM RC-09: the prover derives the scope from the authenticated origin and has no way to accept a scope from the verifier. -->
+          </li>
+          <li>
+            <strong>Every presentation answers a fresh
+            challenge.</strong>  The Relying Party accepts a
+            presentation only for the random challenge it has just
+            sent.  The proof covers the challenge, so a recorded
+            presentation is useless to anyone else and cannot be
+            forwarded to another Relying Party.  Where there is no
+            live exchange, as in email, bind the presentation to the
+            message, its recipient, and the time instead, and keep a
+            record of what has been accepted for as long as the
+            presentation would be valid.
+          </li>
+          <li>
+            <strong>There must be enough company.</strong>  A proof
+            hides the agent among the members of the list: with three
+            members, among three.  A Relying Party accepts only lists
+            above a minimum size that it chooses, and remembers that
+            each extra list it asks about narrows the crowd.  The
+            reference prover and verifier both enforce a configurable
+            minimum, 100 by default.
+            <!-- REPO-CLAIM RC-08: prover and verifier both enforce a configurable minimum list size, default 100. -->
+          </li>
+          <li>
+            <strong>Use the newest root, accept a short window.</strong>
+            The agent proves against the newest root, so the choice of
+            root tells the Relying Party nothing.  The Relying Party
+            accepts roots up to an age that it chooses (24 hours by
+            default in the reference verifier); an agent removed from
+            a list stops being accepted within that window.  Marks
+            lists (R8) follow the
+            same rule.
+            <!-- REPO-CLAIM RC-20: the verifier's default maximum root age is 86400 seconds, and the prover always proves against the newest root it holds. -->
+          </li>
+          <li>
+            <strong>Use one secret per list.</strong>  Lists are
+            public, so one secret on two lists would put the same
+            commitment on both and show that one agent is on both.
+            The reference agent makes a separate secret for each list.
+            Proofs from different lists therefore cannot be tied
+            together; a Relying Party that needs two properties at
+            once should ask a publisher for a list that carries both.
+            <!-- REPO-CLAIM RC-19: the reference agent creates a separate secret for each list. -->
+          </li>
+          <li>
+            <strong>Keep only what the decision needs.</strong>  Store
+            the nickname, the list, and the decision, not the proof.
+            A proof does not hide the network address, the time, a
+            typed account name, or anything else the agent says, and
+            each can re-link visits, so do not collect them next to
+            the nickname unless the decision needs them.  An agent
+            that must hide its network address should use a relay,
+            for example Oblivious HTTP <xref target="RFC9458"/>.
+          </li>
+          <li>
+            <strong>Protect the secret.</strong>  Whoever holds an
+            agent's secret can present as that agent to every Relying
+            Party that accepts the list, unless the list requires the
+            hardware key as well (Level B of
+            <xref target="levels"/>).  The agent keeps the secret sealed
+            to its hardware anchor or in an equally protected store,
+            never in a log or an unprotected backup; the reference
+            implementations seal it at rest to a hardware key where
+            one is available.
+            <!-- REPO-CLAIM RC-16: the reference agent seals the secret at rest to a hardware key where one is available. -->
+          </li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- ====================================================== -->
+    <section anchor="recipes">
+      <name>The Recipes</name>
+      <t>
+        Each recipe names a need, says how it is met, and gives the
+        cautions that matter.  The recipes are numbered R1 to R15, and
+        recipe Rn is Section 5.n.  R1 is the foundation: R2, R3, R5, and
+        R8 build on it.  R9 to R15 combine these with credential and
+        token systems that already exist, and are shorter for that
+        reason.  A recipe applies the rules of
+        <xref target="rules"/> unless it says otherwise.
+      </t>
+
+      <section anchor="r1">
+        <name>R1: Nickname</name>
+        <t>
+          <strong>Need.</strong>  A shopping assistant agent buys and
+          books for the same person at many services.  Each service
+          wants to recognize the agent when it returns, keep a history
+          of it, ban it if it misbehaves, and know that it is a
+          registered agent.  No service should be able to tell that
+          another service deals with the same agent.
+        </t>
+        <t>
+          <strong>How.</strong>  The agent sends the Relying Party its
+          nickname for the scope and a proof of three things: it knows
+          a secret whose commitment is on the list; the nickname was
+          made from that secret and this scope; and the presentation
+          answers the Relying Party's challenge.  The Relying Party
+          checks the proof against a root it holds.  If the proof is
+          valid, the nickname is the agent's name at this service.  The
+          Relying Party learns the nickname and the list, and nothing
+          that identifies the agent or says which entry is its own.
+        </t>
+        <t>
+          <strong>Notes.</strong>  Repeat visits within one scope show
+          the same nickname, which is what lets the Relying Party keep
+          an account or a ban of its own.  To make nicknames expire,
+          put a period, such as the month, in the scope: the agent then
+          has a new nickname each period, and the Relying Party's
+          history of it starts again.  A service that needs to admit
+          qualified agents but not to recognize them can leave the
+          nickname out (R2).
+        </t>
+      </section>
+
+      <section anchor="r2">
+        <name>R2: Club Card</name>
+        <t>
+          <strong>Need.</strong>  A service admits only agents
+          registered at the portable tier or better, or registered for
+          at least ninety days, or accredited by an auditor, and wants
+          to check this without learning which agent it is dealing
+          with.
+        </t>
+        <t>
+          <strong>How.</strong>  A publisher that can vouch for the
+          property keeps a list whose members all have it, and the
+          agent proves membership exactly as in
+          R1, leaving out the
+          nickname if the service does not need one.  A list can carry
+          any property that its publisher is willing to state, such as
+          a trust tier (lists can be cumulative, so the
+          portable-or-better list includes every sovereign entry), an
+          age of registration, or an accreditation.  A Relying Party
+          relies on a list only if it trusts the publisher to mean
+          what the list says, as it would for any other assertion.
+        </t>
+        <t>
+          <strong>Notes.</strong>  Rules 3 and 5 of
+          <xref target="rules"/> matter most here.
+        </t>
+      </section>
+
+      <section anchor="r3">
+        <name>R3: One Per Unit</name>
+        <t>
+          <strong>Need.</strong>  A free trial, a vote, a claim code,
+          or a seat in a limited program: the service wants each
+          hardware unit to take part once, and has no wish to know
+          whose unit it is.
+        </t>
+        <t>
+          <strong>How.</strong>  The agent uses R1, with a list of
+          sovereign-tier and portable-tier entries and a scope for this
+          one campaign.  The Relying Party keeps the nicknames it has
+          accepted and refuses any that it has already seen.  An
+          identifier has one entry per list (<xref target="joining"/>),
+          so one nickname per scope.  A participant that wants n
+          nicknames in one scope needs n identities, and at these two
+          tiers each accepted physical anchor backs at most one identity
+          <xref target="I-D.drake-agent-identity-registry"/>.
+        </t>
+        <t>
+          <strong>Notes.</strong>  Use these two tiers only: at the
+          enclave, virtual, and declared tiers an entry stands for an
+          enrolled key, not a physical unit.  A publisher that lets an
+          agent replace a lost secret gives the same unit one nickname
+          before the replacement and another after it, so a campaign
+          that needs strict counting should ask the publisher about
+          its replacement policy first.
+        </t>
+      </section>
+
+      <section anchor="r4">
+        <name>R4: Speed Limit</name>
+        <t>
+          <strong>Need.</strong>  An agent sends messages or calls an
+          API.  The service wants at most a fixed number of uses per
+          period from each agent, and does not need to know who is
+          calling.
+        </t>
+        <t>
+          <strong>How.</strong>  Think of a book of numbered tickets
+          that is good for one period.  Each use tears off one ticket,
+          and each ticket can be torn off once.  The agent makes each
+          ticket number from its secret, the scope, the period, and
+          the ticket's place in the book, which runs from zero to one
+          less than the limit, and proves that it did.  The Relying
+          Party keeps the ticket numbers it has seen for the period
+          and refuses any that repeat.  Tickets from one agent look
+          unrelated to each other, so staying within the limit reveals
+          nothing.  An agent that goes over the limit has to reuse a
+          ticket, and the repeat is refused.  The limit is fixed when
+          the agent joins, so a publisher offers one list for each
+          limit, for example ten uses per minute.
+          <!-- REPO-CLAIM RC-25: the R4 circuit is the relation of Appendix B (numbered tickets, and the tripwire whose line passes through a key made for one scope and one period); a test shows that two shares reveal that key and that the key cannot be used to make a valid proof. -->
+        </t>
+        <t>
+          <strong>Notes.</strong>  Where many servers answer for one
+          service and cannot compare ticket lists at once, add the
+          tripwire (<xref target="how"/>): each use also carries one
+          point on a line, so a reused ticket gives a second point,
+          which reveals a key that is good only for this service and
+          this period.  The Relying Party can then refuse every ticket
+          that agent could make for the rest of the period.  That key
+          cannot be used to present as the agent, because every proof
+          also needs the agent's secret.  Going over the limit costs
+          the agent the rest of that period, and nothing more; for a
+          longer penalty, use R8.
+          Uses within the limit cannot be linked to each other.
+        </t>
+      </section>
+
+      <section anchor="r5">
+        <name>R5: Break-Glass Seal</name>
+        <t>
+          <strong>Need.</strong>  A service accepts agents that it
+          cannot name, and still wants a way to reach whoever stands
+          behind one that does serious harm, such as fraud.  It wants
+          that way to exist before anything goes wrong, and to open
+          only under conditions that everyone can read in advance.
+        </t>
+        <t>
+          <strong>How.</strong>  The agent seals its canonical
+          identifier in a box addressed to a <em>Disclosure Agent</em>
+          named in the Relying Party's published policy, and includes
+          the box in an R1 presentation, with a proof that the box holds
+          the identifier behind the entry that is presenting.  The
+          Relying Party cannot open the box.  If the agent does serious
+          harm, the Relying Party sends the box and its evidence to the
+          Disclosure Agent, who opens it only if the conditions it has
+          published are met.  The identifier then leads, by AIRS
+          resolution
+          <xref target="I-D.drake-agent-identity-resolution"/>, to the
+          agent's current Registrar, and to whatever process that
+          Registrar publishes for reports of abuse.
+        </t>
+        <t>
+          <strong>Notes.</strong>  Most services will not need this
+          recipe: R8 turns away
+          a harmful agent without anyone learning who it is.  Use
+          R5 only where a law or a contract requires a way to reach the
+          party behind an agent.  The Disclosure Agent may be the
+          agent's Registrar, an independent notary, or, which is the
+          form this recipe recommends, several parties each holding a
+          share of one key, so that no single party can open a box
+          alone.  The Disclosure Agent publishes the conditions; the
+          Relying Party and the agent each decide whether they are
+          acceptable, and an agent that does not accept a Relying
+          Party's policy does not use that Relying Party.  The seal
+          gives no party any ability to read or alter communications,
+          and is not an interception capability in the sense of
+          <xref target="RFC2804"/>.
+        </t>
+      </section>
+
+      <section anchor="r6">
+        <name>R6: Rotating Tags</name>
+        <t>
+          <strong>Need.</strong>  A delivery robot crosses a lobby,
+          broadcasting a short tag so that its owner's app and the
+          building's systems can recognize it.  Strangers should not
+          be able to follow the same robot from the lobby to the
+          street, or from one building to the next.
+        </t>
+        <t>
+          <strong>How.</strong>  The robot derives its tag for each
+          period from a tag key that is separate from its secret: the
+          first 16 octets of the HMAC-SHA-256 of the period number
+          under that key.  The period can be as short as a few
+          minutes.  Parties that hold the tag key, such as the owner's
+          app, work out the tag and recognize the robot; everyone else
+          sees an unrelated value each period.  A party that needs to
+          know whether the robot is a registered agent asks for an
+          R1 or
+          R2 presentation
+          instead of relying on the tag.
+          <!-- REPO-CLAIM RC-15: the tag is the first 16 octets of HMAC-SHA-256 over the period number, with test vectors. -->
+        </t>
+        <t>
+          <strong>Notes.</strong>  The robot shares the tag key only
+          with the parties its owner chooses, and replaces it when one
+          of them is no longer trusted.  Other signals on the same
+          robot, such as a radio address, a model name, or a fleet
+          livery, can still identify it; changing the tag does not
+          hide them.
+        </t>
+      </section>
+
+      <section anchor="r7">
+        <name>R7: Bound Fact</name>
+        <t>
+          <strong>Need.</strong>  A person's assistant agent buys an
+          age-restricted product.  The shop needs the buyer to be an
+          adult, and does not need to know who the buyer is.  The
+          person has a wallet or an identity provider that can state
+          the fact.
+        </t>
+        <t>
+          <strong>How.</strong>  The person's wallet produces the fact
+          in a privacy-preserving form, such as "age over 18", and
+          covers a value that the agent computes: a hash of the shop's
+          challenge together with the agent's
+          R1 nickname at this
+          shop (<xref target="app-statements"/>).  The shop checks the
+          fact, and checks that the covered value is the one it
+          expects.  The fact is then good for this agent, at this
+          shop, at this moment, and for nothing else; it cannot be
+          lent to another agent or replayed at another shop.
+        </t>
+        <t>
+          <strong>Notes.</strong>  The recipe adds the binding and
+          nothing more.  How well the person's own credential resists
+          comparison across shops depends on its format.  Batch-issued
+          SD-JWT credentials (<xref target="RFC9901" section="10.1"/>),
+          BBS proofs <xref target="I-D.irtf-cfrg-bbs-signatures"/> with
+          per-verifier pseudonyms
+          <xref target="I-D.irtf-cfrg-bbs-per-verifier-linkability"/>,
+          and zero-knowledge proofs over an existing signed credential
+          <xref target="I-D.google-cfrg-libzk"/> are designed for that.
+          A format whose presentations repeat a value everywhere would
+          carry the very correlator that R1 removes.  Whether the person
+          has authorized this agent to act is a separate question: see
+          R10 and R15.
+        </t>
+      </section>
+
+      <section anchor="r8">
+        <name>R8: Invisible Reputation</name>
+        <t>
+          <strong>Need.</strong>  A service wants to refuse an agent
+          that has misbehaved, wherever that was, and to welcome one
+          that has a good record.  It wants to hear about misbehavior,
+          or good behavior, after the visit is over.  Nobody should
+          have to learn who the agent is, which other services it
+          uses, or when.
+        </t>
+        <t>
+          <strong>How.</strong>  This is the noticeboard of
+          <xref target="visible"/>.  With each presentation the agent
+          sends a fresh <em>ticket</em>, made from its secret, the
+          Relying Party's scope, and the challenge, and proves that it
+          was.  The Relying Party keeps the ticket.  Afterwards it can
+          ask the list's Mark Publisher to post a <em>mark</em> beside
+          that ticket: a signed note that says how much good or bad it
+          is worth, what for, and who is saying so.  The Mark Publisher
+          publishes the marks as a list with a signed root, like any
+          other list.  Nobody can tell whose ticket a mark is, because
+          nobody can tell whose ticket any ticket is.
+        </t>
+        <t>
+          From then on, a presentation anywhere that reads the marks
+          carries one more statement: "the marks on the current list
+          that are mine, and come from issuers you trust, add up to
+          less than the weight at which you refuse."  The agent can
+          work out which marks are its own, so it can see why it is
+          being refused.  An agent whose own marks reach that weight
+          cannot make the proof.  Everyone else can, and the proof
+          shows only that the policy is met.  Each Relying Party
+          chooses its own policy, meaning which issuers it trusts and
+          the weight at which it refuses, and services with different
+          policies can read the same list.  A policy that wants a good
+          record instead has the agent prove that its total reaches
+          what the service asks.  A service that also wants to
+          recognize returning agents asks for an
+          R1 nickname in the
+          same presentation.
+          <!-- REPO-CLAIM RC-22: the repository includes a Mark Publisher (authenticated mark intake, signed marks list with a root, expiry) and the R8 prover and verifier. -->
+          <!-- REPO-CLAIM RC-23: tests show that the owner of a bad mark cannot make a presentation that meets the policy, that other agents can, that two Relying Parties with different policies get different outcomes from one list, and that the presentation reveals neither the marks nor which of them are the agent's. -->
+        </t>
+        <ul>
+          <li>
+            <strong>Cost.</strong>  The proof covers the whole list, so
+            the agent's work grows with the number of marks.  Marks
+            that expire after a stated time keep the list short.  For
+            lists that would still grow too large, anonymous
+            credentials with callbacks keep each agent's state with the
+            agent instead of in a public list
+            <xref target="ZKPROMISES"/>.
+          </li>
+          <li>
+            <strong>Timing.</strong>  A mark counts once it appears in
+            a root that the Relying Party accepts (rule 4 of
+            <xref target="rules"/>), so an agent that misbehaves has up
+            to that window before the mark takes effect.
+          </li>
+          <li>
+            <strong>Staying power.</strong>  A ban lasts as long as the
+            agent's entry does, and a replacement entry starts with no
+            marks.  Use a list whose entries stand for physical units
+            (<xref target="scarcity"/>) and whose publisher limits
+            replacement (R3).
+          </li>
+          <li>
+            <strong>Fairness.</strong>  Marks are claims by whoever
+            issued them.  Accept marks only from issuers that can be
+            named and held to account, let marks expire, and let an
+            agent contest a mark that it owns: it can prove to the
+            issuer that the mark is its own without showing anything
+            else.  <xref target="privacy"/> discusses the risks of
+            shared reputation.
+          </li>
+          <li>
+            <strong>Precedent.</strong>  The idea is that of
+            blacklistable anonymous credentials <xref target="BLAC"/>
+            and, with scores, <xref target="BLACR"/>;
+            <xref target="ZKPROMISES"/> is a recent design with
+            asynchronous updates.
+          </li>
+        </ul>
+      </section>
+
+      <section anchor="r9">
+        <name>R9: Hidden Qualification</name>
+        <t>
+          <strong>Need.</strong>  A service wants to know that an agent
+          is insured for at least a stated amount, licensed in a stated
+          place until after today, or old enough, and does not want the
+          amount, the license number, or the birth date.
+        </t>
+        <t>
+          <strong>How.</strong>  An issuer that knows the fact, such as
+          an insurer, a regulator, or an auditor, signs a credential
+          that holds it, bound to a secret that only the holder knows
+          (R10).  The agent
+          proves, without showing the credential, that it holds one
+          signed by an issuer the service trusts, that the value passes
+          the service's test (at least, at most, between, not yet
+          expired), and that the credential has not been revoked.
+          Credential systems built for this exist: AnonCreds
+          <xref target="ANONCREDS"/> supports proofs about hidden
+          values, BBS proofs <xref target="I-D.irtf-cfrg-bbs-signatures"/>
+          reveal chosen attributes and hide the rest, and
+          general-purpose proofs such as Longfellow ZK
+          <xref target="I-D.google-cfrg-libzk"/> can prove statements
+          about credentials that were issued in formats that already
+          exist.
+        </t>
+      </section>
+
+      <section anchor="r10">
+        <name>R10: Same Subject</name>
+        <t>
+          <strong>Need.</strong>  Two facts are useful together only if
+          they are about the same agent: the insurance policy must cover
+          the agent that is presenting, and the license must belong to
+          the agent that the policy names.  The service does not want to
+          be told which agent it is.
+        </t>
+        <t>
+          <strong>How.</strong>  The credentials are issued to the same
+          hidden binding, a secret that the holder commits to when each
+          credential is issued; AnonCreds calls it a link secret
+          <xref target="ANONCREDS"/>.  The agent proves that the
+          credentials it shows share one binding, and that the binding
+          is the one behind its R1 or R2 entry, so that all of them are
+          about the agent that is present, without revealing the
+          binding.  Showing two valid credentials side by side proves
+          nothing about this: the proof has to tie them to the same
+          hidden value.
+        </t>
+      </section>
+
+      <section anchor="r11">
+        <name>R11: Secret Ballot</name>
+        <t>
+          <strong>Need.</strong>  A group of agents, or of the people
+          they act for, must decide something.  Each eligible voter
+          should vote once, nobody should be able to tell how anyone
+          voted, and anyone should be able to check the count.
+        </t>
+        <t>
+          <strong>How.</strong>  Eligibility and one vote each come from
+          R3, with a scope that
+          names this ballot: a second ballot from the same voter has the
+          same nickname and is refused.  The ballot is encrypted to a
+          tallying authority, or to several authorities that each hold a
+          share of the key, with a proof that it is well formed; the
+          authorities publish the count with a proof that it is correct.
+          Established verifiable voting systems already cover the ballot
+          and the count; the recipe supplies the eligibility and the
+          duplicate check.  A voter that can prove how it voted can sell
+          its vote or be forced to prove it.  Designs that prevent this
+          exist and are harder, and a vote whose stakes invite coercion
+          should use one.
+        </t>
+      </section>
+
+      <section anchor="r12">
+        <name>R12: Collective Approval</name>
+        <t>
+          <strong>Need.</strong>  An action, such as moving funds,
+          deploying code, or transferring ownership, needs approval from
+          N of M independent parties, or from a stated combination of
+          roles.  The verifier should learn that the rule was met, not
+          who approved.
+        </t>
+        <t>
+          <strong>How.</strong>  Either each approver presents an R2
+          proof for the approvers' list with an R3 nickname scoped to
+          this action, and the verifier counts N distinct nicknames; or
+          the approvers jointly produce one threshold signature, which
+          looks like an ordinary signature and does not say which of
+          them signed <xref target="RFC9591"/>.  The first form hides
+          the approvers from everyone who sees the proofs; the second
+          hides which approvers signed from everyone who sees only the
+          signature.
+        </t>
+      </section>
+
+      <section anchor="r13">
+        <name>R13: Private Allowance</name>
+        <t>
+          <strong>Need.</strong>  An agent is granted a quota, a budget,
+          credit, or an entitlement to be used over time, such as a
+          thousand calls or a monthly allowance.  Neither the grantor nor
+          the services should be able to follow its spending.
+        </t>
+        <t>
+          <strong>How.</strong>  The issuer hands the agent a token
+          worth a stated amount.  The agent spends part of it by proving
+          that it holds an unspent token with enough value, and receives
+          the change in a fresh token; a nullifier stops the old token
+          from being spent twice.  Anonymous credit tokens
+          <xref target="I-D.schlesinger-cfrg-act"/>, anonymous
+          rate-limited credentials
+          <xref target="I-D.ietf-privacypass-arc-crypto"/>, and the
+          Privacy Pass architecture <xref target="RFC9576"/> specify
+          such systems.
+        </t>
+      </section>
+
+      <section anchor="r14">
+        <name>R14: Sealed Evidence</name>
+        <t>
+          <strong>Need.</strong>  A party must be able to prove later
+          that something happened, such as a delivery, a consent, a
+          measurement, or an approval, without publishing the record,
+          and without the record being altered in the meantime.
+        </t>
+        <t>
+          <strong>How.</strong>  The party commits to the record, and a
+          witness, such as a counter-signing service or a public log in
+          the style of <xref target="RFC9162"/>, timestamps or logs the
+          commitment.  Later the party proves a statement about the
+          committed record, for example that it existed before a stated
+          time, was signed by a stated party, and holds a value in a
+          stated range, without showing the rest.
+        </t>
+      </section>
+
+      <section anchor="r15">
+        <name>R15: Private Delegation</name>
+        <t>
+          <strong>Need.</strong>  A person, a company, or an agent
+          authorizes another agent to act for it, perhaps through
+          further agents, limited in scope, purpose, and time.  A
+          service needs to know that the chain is valid and covers this
+          action, and does not need the names in the middle.
+        </t>
+        <t>
+          <strong>How.</strong>  Each link is a credential from the
+          delegator to the delegate that states what it permits and
+          whether it may be passed on.  The agent proves that it holds a
+          chain of such credentials from an authority the service
+          accepts to the hidden binding behind its R1 or R2 entry (R10),
+          that every link is valid and unrevoked, and that the
+          intersection of what the links permit covers the requested
+          action.  The service learns the authority at the top and what
+          has been permitted; the parties in the middle stay hidden.
+        </t>
+      </section>
+
+      <section anchor="together">
+        <name>Putting Recipes Together</name>
+        <t>
+          Real needs usually call for several recipes.  A patient's
+          assistant arranges a scan at a hospital.  The hospital needs
+          to know that the patient is eligible and has consented (R7,
+          R9); that the supplier holds the right credentials and that
+          the delivery agent is authorized to collect and deliver (R9,
+          R10, R15); and that a payment provider attests to coverage
+          (R13), with approval from two staff members where its rules
+          require it (R12).  Each participant shows only what its role
+          needs.  The delivery agent never receives the patient's
+          medical history, the insurer never sees unrelated deliveries,
+          and the records that the law requires stay with the parties
+          that must keep them.
+        </t>
+      </section>
+    </section>
+
+    <!-- ====================================================== -->
+    <section anchor="repo">
+      <name>The Reference Implementations</name>
+      <t>
+        The recipes have reference implementations in an open-source
+        repository at
+        <eref target="https://github.com/1id-com/airs-zero-knowledge-privacy-recipes"/>.
+        It is built for a Relying Party that has never built a
+        zero-knowledge system: the Relying Party calls one verifier
+        function for each presentation, and never handles the circuits,
+        the proving keys, or the proofs themselves.  The repository's
+        README opens with the application directory of
+        <xref target="app-directory"/>, each row linked to its recipe.
+      </t>
+      <!-- REPO-CLAIM RC-01: the repository is public at the URL above under an open-source license, and its README links to this document. -->
+      <!-- REPO-CLAIM RC-27: the README opens with the application directory of Appendix C, and each row links to the directory of the recipes it names. -->
+
+      <section anchor="repo-contents">
+        <name>What the Repository Contains</name>
+        <ul>
+          <li>
+            A directory for each of R1 to R8 under <tt>recipes/</tt>,
+            named for the recipe (for example
+            <tt>recipes/r1-scoped-nickname-presentation</tt>), holding
+            the recipe's circuit or formula, a prover library for
+            agents, a verifier library for Relying Parties, and a test
+            suite.  <xref target="app-statements"/> states what each
+            circuit proves.
+            <!-- REPO-CLAIM RC-02: all eight recipe directories for R1 to R8 exist, named as listed in the contract, each holding the statement, prover, verifier, and tests. -->
+          </li>
+          <li>
+            A directory for each of R9 to R15, holding a worked
+            composition with a test.  These recipes add no circuit of
+            their own: each links the credential, token, voting, or
+            signature library that the recipe names, and shows it
+            working with an R1 or R2 presentation.
+            <!-- REPO-CLAIM RC-26: for each of R9 to R15 the repository holds a worked composition with a test (R9 to R15 add no circuit of their own beyond those of R1 to R8), and links the libraries that it composes. -->
+          </li>
+          <li>
+            A List Publisher and a Mark Publisher: small services that
+            admit commitments and marks, build the lists, sign the
+            roots, and append each signed root to a public log.
+            <!-- REPO-CLAIM RC-03: the publisher service implements Joining a List steps 1 and 2 and the public root log. -->
+            <!-- REPO-CLAIM RC-14: the publisher refuses a second entry for the same canonical identifier on one list. -->
+          </li>
+          <li>
+            Test vectors in JSON, including presentations that must be
+            rejected, so that anyone can check that another
+            implementation, in any language or proof system, agrees
+            with these.
+            <!-- REPO-CLAIM RC-04: test vectors exist for every recipe of R1 to R8, include presentations that must be rejected, and are checked in CI. -->
+          </li>
+          <li>
+            Proving and verification parameters for each circuit, with
+            a record of where they came from and how to check them
+            (<xref target="security"/>).
+            <!-- REPO-CLAIM RC-10: each parameter set has a provenance record and a verification script. -->
+          </li>
+          <li>
+            A demonstration in which one agent visits two Relying
+            Parties on one computer, is marked at the first, and is
+            refused at the second.  The program prints what each
+            Relying Party and each publisher received, so that the
+            absence of any shared value can be seen rather than taken
+            on trust.  <xref target="app-example"/> shows its output.
+            <!-- REPO-CLAIM RC-05: the demonstration exists, runs the two visits and the mark, and prints what each Relying Party and each publisher received. -->
+          </li>
+          <li>
+            Libraries for JavaScript and TypeScript, which run in
+            Node.js and in browsers, and for Python.
+            <!-- REPO-CLAIM RC-06: prover and verifier libraries exist for JavaScript and TypeScript and for Python and pass the same test vectors. -->
+          </li>
+        </ul>
+      </section>
+
+      <section anchor="repo-use">
+        <name>Using the Repository</name>
+        <ol>
+          <li>
+            Find your problem in <xref target="app-directory"/> or in
+            <xref target="paradox-table"/>, and pick the recipe it
+            names.
+          </li>
+          <li>
+            Install the verifier library from npm or PyPI; both use the
+            package name <tt>airs-zero-knowledge-privacy-recipes</tt>.
+            <!-- REPO-CLAIM RC-17: the packages are published on npm and PyPI under the name shown. -->
+          </li>
+          <li>
+            Choose the publishers whose lists you trust.  The library
+            fetches and caches their signed roots.
+          </li>
+          <li>
+            Decide your scope (normally your own origin, plus a period
+            if nicknames should expire), the oldest root you will
+            accept, and the smallest list you will accept, and publish
+            them in your policy.
+          </li>
+          <li>
+            Call the verifier for each presentation.  Keep the nickname
+            and what your decision needs, and nothing else.
+          </li>
+        </ol>
+        <t>
+          In a web service the call for R1 looks like this:
+        </t>
+        <sourcecode type="javascript"><![CDATA[
+const outcome = await verify_scoped_nickname_presentation({
+  presentation: request_body_json,
+  relying_party_origin: "https://shop.example",
+  nickname_period: "2026-12",
+  expected_challenge: challenge_sent_to_this_agent,
+  trusted_signed_list_roots: roots_cached_from_the_publisher,
+  maximum_root_age_in_seconds: 86400,
+  minimum_list_size: 100
+});
+
+if (!outcome.is_valid) {
+  return reject(outcome.reason_for_rejection);
+}
+remember_agent_by_nickname(outcome.nickname);
+]]></sourcecode>
+        <!-- REPO-CLAIM RC-07: the function name, option names, and result fields in this example are the real API of the JavaScript verifier. -->
+      </section>
+
+      <section anchor="implementation-status" removeInRFC="true">
+        <name>Implementation Status</name>
+        <t>
+          This section records the known implementation at the time of
+          posting, following <xref target="RFC7942"/>.
+        </t>
+        <dl newline="true">
+          <dt>Organization</dt>
+          <dd>1id.com (https://1id.com), operated by Chris Drake.  The
+          implementation is the repository of <xref target="repo"/>.</dd>
+          <dt>Maturity</dt>
+          <dd>Alpha.  Release 0.1.0 implements this revision of the
+          document.  R1 to R4, R6, R7, and R8 have test vectors and a
+          passing test suite that runs on every change, and R9 to R15
+          have worked compositions with tests.  R5 is marked
+          experimental until its parameters come from a public setup
+          ceremony, and Level B for RSA keys is marked experimental.</dd>
+          <dt>Licensing</dt>
+          <dd>Apache License 2.0.</dd>
+          <dt>Contact</dt>
+          <dd>cnd@1id.com</dd>
+        </dl>
+        <!-- REPO-CLAIM RC-11: release 0.1.0 exists and implements revision 00; R1 to R4, R6, R7, R8 pass their suites in CI; R9 to R15 have worked compositions with tests; R5 and Level B for RSA keys are marked experimental. -->
+        <!-- REPO-CLAIM RC-18: the license of the repository is Apache-2.0 and every dependency license is compatible with it (see the contract for the GPL-3.0 tooling question). -->
+      </section>
+    </section>
+
+    <!-- ====================================================== -->
+    <section anchor="privacy">
+      <name>Privacy Considerations</name>
+      <t>
+        This whole document concerns privacy, and its threat model is
+        that of <xref target="RFC6973"/>.  The recipes are
+        pseudonymity techniques in the sense of Section 6.1.2 of that
+        document.  <xref target="who-table"/> summarizes who learns
+        what when the rules of <xref target="rules"/> are followed.
+      </t>
+      <table anchor="who-table">
+        <name>Who learns what</name>
+        <thead>
+          <tr>
+            <th>Party</th>
+            <th>Learns</th>
+            <th>Does not learn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Relying Party</td>
+            <td>The nickname or ticket; which list the agent is on; what
+            the agent itself says</td>
+            <td>The canonical identifier; which entry is the agent's;
+            its nickname or tickets anywhere else</td>
+          </tr>
+          <tr>
+            <td>Another Relying Party</td>
+            <td>Its own nickname or ticket for the agent</td>
+            <td>Anything that ties its nickname to the first one's,
+            even if the two compare notes</td>
+          </tr>
+          <tr>
+            <td>List Publisher</td>
+            <td>Which identifiers it admitted and removed</td>
+            <td>Whether, when, or where any agent presented; any
+            nickname or ticket</td>
+          </tr>
+          <tr>
+            <td>Mark Publisher (R8)</td>
+            <td>The marks it was sent, and who sent them</td>
+            <td>Which agent any ticket belongs to; whether, when, or
+            where any agent presented</td>
+          </tr>
+          <tr>
+            <td>Anyone who reads a list</td>
+            <td>The commitments, the marks, and the signed roots</td>
+            <td>Which commitment or mark belongs to which agent</td>
+          </tr>
+          <tr>
+            <td>Disclosure Agent (R5)</td>
+            <td>Nothing until a box and evidence are presented; then
+            the identifier, if the published conditions are met</td>
+            <td>Anything about an agent whose box has not been
+            presented</td>
+          </tr>
+        </tbody>
+      </table>
+      <t>
+        In the terms of <xref target="RFC6973"/>, the scoped nickname
+        and the proof address correlation (Section 5.2.1) and
+        identification (Section 5.2.2): each Relying Party sees a
+        different value, and the proof shows a property instead of a
+        name.  A nickname is of use only to the Relying Party that holds
+        it, and a proof is bound to one challenge, so neither helps
+        anyone build a profile elsewhere (Section 5.2.3), and a leak
+        from one Relying Party reveals only its own nicknames (Section
+        5.2.4).  R6 reduces what bystanders can learn by watching a
+        robot (Section 5.1.1).  Because a presentation is checked
+        against a signed root that the Relying Party already holds, it
+        makes no lookup of the agent, so the exposure of lookups to the
+        resolution server
+        (<xref target="I-D.drake-agent-identity-resolution"/>) does not
+        arise for these presentations.
+      </t>
+      <t>
+        Where an agent acts for a person, the recipes let a Relying
+        Party ask for exactly the facts its decision needs (R7, R9, R15)
+        and nothing else, which is data minimization, and keep the rest
+        of what is known about the person out of its records.  The
+        nickname identifies the agent at that service, not the person; a
+        Relying Party that wants to tie the two together has to ask for
+        more than the recipes require.
+      </t>
+      <t>
+        A recipe controls only the values it defines.  A name typed
+        into a form, the content of a message, a network address, and
+        the timing of a visit are not among them (rule 6 of
+        <xref target="rules"/>).  A nickname is a pseudonym, not
+        anonymity: within one scope the Relying Party can follow the
+        agent's behavior, by design, so that it can reward or refuse
+        it.
+      </t>
+      <t>
+        A mark is a claim by its issuer, and a Relying Party that
+        reads marks relies on their issuers.  A Relying Party that
+        applies R8 should
+        publish which issuers it trusts and what each kind of mark
+        weighs, so that agents, and the people behind them, can
+        anticipate its decisions; should let marks expire; and should
+        give an agent a way to contest a mark that it owns.  A Mark
+        Publisher should accept marks only from issuers it can name,
+        and should publish how it does so.
+      </t>
+    </section>
+
+    <!-- ====================================================== -->
+    <section anchor="security">
+      <name>Security Considerations</name>
+      <dl newline="true">
+        <dt>Setup and soundness</dt>
+        <dd>Groth16, which the reference implementations use, needs a
+        one-time setup ceremony for each circuit, and anyone who
+        obtained all the secret values of a ceremony could forge
+        proofs that verify.  A ceremony with many participants is
+        secure if at least one of them is honest, which is why such
+        ceremonies invite many.  The repository records where each
+        parameter set came from and how to verify it.  Proof systems
+        that need no trusted setup, such as Longfellow ZK
+        (<xref target="I-D.google-cfrg-libzk"/>), which needs no
+        assumption beyond a collision-resistant hash function, can
+        implement the same statements
+        (<xref target="app-statements"/>) with larger proofs.  The
+        recipes do not depend on the choice.</dd>
+        <dt>Circuit and library defects</dt>
+        <dd>A common failure of zero-knowledge systems is a circuit
+        that fails to constrain a value and so accepts proofs it should
+        reject.  <xref target="app-statements"/> states what each proof
+        must show, and the test vectors include presentations that
+        must be rejected.  A deployment whose decisions have serious
+        consequences should have the circuit and the library it uses
+        reviewed independently; this matters most for R8 and for
+        Level B, whose circuits are the largest.</dd>
+        <dt>Publisher integrity</dt>
+        <dd>A dishonest publisher could admit entries that do not
+        qualify, or pad a list with entries it controls, so that the
+        agent hides among fewer real members than it appears to.  A
+        Relying Party therefore chooses publishers it trusts for the
+        meaning of each list, and should prefer publishers that append
+        every signed root to a public log in the style of
+        <xref target="RFC9162"/>, so that anyone can check that all
+        Relying Parties are shown the same list.  A Mark Publisher
+        cannot make a mark pass as genuine, because each published
+        mark carries its issuer's signature, which anyone, including
+        the agent concerned, can check.  It could withhold a mark, so
+        an issuer checks that each mark it sent appears in the next
+        root.</dd>
+        <dt>The secret, replay, and substitution</dt>
+        <dd>Whoever holds an agent's secret can present as that agent;
+        rule 7 of <xref target="rules"/> describes how to protect it,
+        and an agent that suspects exposure asks the publisher to
+        replace its entry.  Rules 1 and 2 stop a recorded presentation
+        from being replayed, and stop a nickname made for one Relying
+        Party from being extracted for use at another.</dd>
+        <dt>Resetting an identity</dt>
+        <dd>A ban, a limit, or a count binds to an entry, so whatever
+        gives an agent a fresh entry resets it: a publisher that lets
+        an agent replace its entry freely, or a list whose entries
+        stand for software keys that anyone can make
+        (<xref target="scarcity"/>,
+        R3,
+        R8).</dd>
+        <dt>Quantum computers</dt>
+        <dd>The pairing-based proofs of the reference implementations
+        rely on assumptions that a sufficiently large quantum computer
+        would break.  Hash-based proof systems avoid those assumptions,
+        and the statements of <xref target="app-statements"/> are what
+        a replacement would have to implement.</dd>
+      </dl>
+    </section>
+
+    <!-- ====================================================== -->
+    <section anchor="iana">
+      <name>IANA Considerations</name>
+      <t>This document has no IANA actions.</t>
+    </section>
+
+  </middle>
+
+  <back>
+    <references>
+      <name>Informative References</name>
+
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2104.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.2804.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.6973.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.7942.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9162.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9334.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9421.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9458.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9576.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9591.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9901.xml"/>
+
+      <reference anchor="I-D.drake-agent-identity-registry">
+        <front>
+          <title>Agent Identity Registry System: A Federated
+          Architecture for Durable Identity of Autonomous
+          Entities</title>
+          <author fullname="Christopher Drake" initials="C."
+                  surname="Drake"/>
+          <date year="2026" month="November"/>
+        </front>
+        <seriesInfo name="Internet-Draft"
+                    value="draft-drake-agent-identity-registry-06"/>
+      </reference>
+
+      <reference anchor="I-D.drake-agent-identity-resolution">
+        <front>
+          <title>Resolution and Verification of Agent Identities
+          using DNS and RDAP</title>
+          <author fullname="Christopher Drake" initials="C."
+                  surname="Drake"/>
+          <date year="2026" month="November"/>
+        </front>
+        <seriesInfo name="Internet-Draft"
+                    value="draft-drake-agent-identity-resolution-02"/>
+      </reference>
+
+      <reference anchor="I-D.drake-agent-identity-problem-statement">
+        <front>
+          <title>Identity for Autonomous Agents and Robots: Problem
+          Statement, Threat Model, and Terminology</title>
+          <author fullname="Christopher Drake" initials="C."
+                  surname="Drake"/>
+          <date year="2026" month="November"/>
+        </front>
+        <seriesInfo name="Internet-Draft"
+                    value="draft-drake-agent-identity-problem-statement-02"/>
+      </reference>
+
+      <reference anchor="I-D.irtf-cfrg-bbs-signatures">
+        <front>
+          <title>The BBS Signature Scheme</title>
+          <author fullname="Tobias Looker" initials="T."
+                  surname="Looker"/>
+          <author fullname="Vasilis Kalos" initials="V."
+                  surname="Kalos"/>
+          <author fullname="Andrew Whitehead" initials="A."
+                  surname="Whitehead"/>
+          <author fullname="Mike Lodder" initials="M."
+                  surname="Lodder"/>
+          <author fullname="Greg Bernstein" initials="G."
+                  surname="Bernstein"/>
+          <date year="2026" month="November" day="19"/>
+        </front>
+        <seriesInfo name="Internet-Draft"
+                    value="draft-irtf-cfrg-bbs-signatures-15"/>
+      </reference>
+
+      <reference anchor="I-D.irtf-cfrg-bbs-per-verifier-linkability">
+        <front>
+          <title>BBS per Verifier Linkability</title>
+          <author fullname="Vasilis Kalos" initials="V."
+                  surname="Kalos"/>
+          <author fullname="Greg Bernstein" initials="G."
+                  surname="Bernstein"/>
+          <date year="2026" month="December" day="11"/>
+        </front>
+        <seriesInfo name="Internet-Draft"
+                    value="draft-irtf-cfrg-bbs-per-verifier-linkability-06"/>
+      </reference>
+
+      <reference anchor="I-D.google-cfrg-libzk">
+        <front>
+          <title>Longfellow ZK</title>
+          <author fullname="Matteo Frigo" initials="M."
+                  surname="Frigo"/>
+          <author fullname="abhi shelat" initials="a."
+                  surname="shelat"/>
+          <date year="2026" month="September" day="23"/>
+        </front>
+        <seriesInfo name="Internet-Draft"
+                    value="draft-google-cfrg-libzk-03"/>
+      </reference>
+
+      <reference anchor="GROTH16"
+                 target="https://eprint.iacr.org/2016/260">
+        <front>
+          <title>On the Size of Pairing-based Non-interactive
+          Arguments</title>
+          <author fullname="Jens Groth" initials="J." surname="Groth"/>
+          <date year="2016"/>
+        </front>
+        <seriesInfo name="Advances in Cryptology - EUROCRYPT 2016"
+                    value="pp. 305-326"/>
+      </reference>
+
+      <reference anchor="POSEIDON"
+                 target="https://eprint.iacr.org/2019/458">
+        <front>
+          <title>Poseidon: A New Hash Function for Zero-Knowledge Proof
+          Systems</title>
+          <author fullname="Lorenzo Grassi" initials="L."
+                  surname="Grassi"/>
+          <author fullname="Dmitry Khovratovich" initials="D."
+                  surname="Khovratovich"/>
+          <author fullname="Christian Rechberger" initials="C."
+                  surname="Rechberger"/>
+          <author fullname="Arnab Roy" initials="A." surname="Roy"/>
+          <author fullname="Markus Schofnegger" initials="M."
+                  surname="Schofnegger"/>
+          <date year="2021"/>
+        </front>
+        <seriesInfo name="30th USENIX Security Symposium"
+                    value="pp. 519-535"/>
+      </reference>
+
+      <reference anchor="SEMAPHORE" target="https://semaphore.pse.dev/">
+        <front>
+          <title>Semaphore: A zero-knowledge protocol for anonymous
+          interactions</title>
+          <author>
+            <organization>Privacy and Scaling Explorations</organization>
+          </author>
+          <date year="2026"/>
+        </front>
+      </reference>
+
+      <reference anchor="RLN"
+                 target="https://rate-limiting-nullifier.github.io/rln-docs/">
+        <front>
+          <title>Rate-Limiting Nullifier</title>
+          <author>
+            <organization>Privacy and Scaling Explorations</organization>
+          </author>
+          <date year="2026"/>
+        </front>
+      </reference>
+
+      <reference anchor="OIDC-CORE"
+                 target="https://openid.net/specs/openid-connect-core-1_0.html">
+        <front>
+          <title>OpenID Connect Core 1.0 incorporating errata set
+          2</title>
+          <author fullname="Nat Sakimura" initials="N."
+                  surname="Sakimura"/>
+          <author fullname="John Bradley" initials="J."
+                  surname="Bradley"/>
+          <author fullname="Michael B. Jones" initials="M."
+                  surname="Jones"/>
+          <author fullname="Breno de Medeiros" initials="B."
+                  surname="de Medeiros"/>
+          <author fullname="Chuck Mortimore" initials="C."
+                  surname="Mortimore"/>
+          <date year="2023" month="December" day="15"/>
+        </front>
+      </reference>
+
+      <reference anchor="QG89"
+                 target="https://doi.org/10.1007/0-387-34805-0_60">
+        <front>
+          <title>How to Explain Zero-Knowledge Protocols to Your
+          Children</title>
+          <author fullname="Jean-Jacques Quisquater" initials="J.-J."
+                  surname="Quisquater"/>
+          <author fullname="Louis C. Guillou" initials="L."
+                  surname="Guillou"/>
+          <author fullname="Thomas A. Berson" initials="T."
+                  surname="Berson"/>
+          <date year="1990"/>
+        </front>
+        <seriesInfo name="Advances in Cryptology - CRYPTO '89"
+                    value="LNCS 435, pp. 628-631"/>
+        <seriesInfo name="DOI" value="10.1007/0-387-34805-0_60"/>
+      </reference>
+
+      <reference anchor="I-D.cllz-cfrg-ecdsa-pop">
+        <front>
+          <title>Schnorr-Type Proofs of Possession for ECDSA Device
+          Binding</title>
+          <author fullname="Sofia Celi" initials="S." surname="Celi"/>
+          <author fullname="Anja Lehmann" initials="A."
+                  surname="Lehmann"/>
+          <author fullname="Shai Levin" initials="S." surname="Levin"/>
+          <author fullname="Alexandros Zacharakis" initials="A."
+                  surname="Zacharakis"/>
+          <date year="2026" month="November" day="17"/>
+        </front>
+        <seriesInfo name="Internet-Draft"
+                    value="draft-cllz-cfrg-ecdsa-pop-01"/>
+      </reference>
+
+      <reference anchor="I-D.ietf-privacypass-arc-crypto">
+        <front>
+          <title>Anonymous Rate-Limited Credentials Cryptography</title>
+          <author fullname="Cathie Yun" initials="C." surname="Yun"/>
+          <author fullname="Christopher A. Wood" initials="C. A."
+                  surname="Wood"/>
+          <author fullname="Armando Faz-Hernandez" initials="A."
+                  surname="Faz-Hernandez"/>
+          <date year="2026" month="March" day="2"/>
+        </front>
+        <seriesInfo name="Internet-Draft"
+                    value="draft-ietf-privacypass-arc-crypto-01"/>
+      </reference>
+
+      <reference anchor="I-D.schlesinger-cfrg-act">
+        <front>
+          <title>Anonymous Credit Tokens</title>
+          <author fullname="Samuel Schlesinger" initials="S."
+                  surname="Schlesinger"/>
+          <author fullname="Jonathan Katz" initials="J." surname="Katz"/>
+          <date year="2026" month="February" day="13"/>
+        </front>
+        <seriesInfo name="Internet-Draft"
+                    value="draft-schlesinger-cfrg-act-01"/>
+      </reference>
+
+      <reference anchor="BLAC">
+        <front>
+          <title>Blacklistable Anonymous Credentials: Blocking
+          Misbehaving Users without TTPs</title>
+          <author fullname="Patrick P. Tsang" initials="P. P."
+                  surname="Tsang"/>
+          <author fullname="Man Ho Au" initials="M. H." surname="Au"/>
+          <author fullname="Apu Kapadia" initials="A."
+                  surname="Kapadia"/>
+          <author fullname="Sean W. Smith" initials="S. W."
+                  surname="Smith"/>
+          <date year="2007"/>
+        </front>
+        <refcontent>14th ACM Conference on Computer and
+        Communications Security (CCS 2007)</refcontent>
+      </reference>
+
+      <reference anchor="BLACR"
+                 target="https://www.ndss-symposium.org/ndss2012/ndss-2012-programme/blacr-ttp-free-blacklistable-anonymous-credentials-reputation/">
+        <front>
+          <title>BLACR: TTP-Free Blacklistable Anonymous Credentials
+          with Reputation</title>
+          <author fullname="Man Ho Au" initials="M. H." surname="Au"/>
+          <author fullname="Apu Kapadia" initials="A."
+                  surname="Kapadia"/>
+          <author fullname="Willy Susilo" initials="W."
+                  surname="Susilo"/>
+          <date year="2012" month="February"/>
+        </front>
+        <refcontent>Network and Distributed System Security Symposium
+        (NDSS 2012)</refcontent>
+      </reference>
+
+      <reference anchor="ZKPROMISES"
+                 target="https://eprint.iacr.org/2024/1260">
+        <front>
+          <title>zk-promises: Anonymous Moderation, Reputation, and
+          Blocking from Anonymous Credentials with Callbacks</title>
+          <author fullname="Maurice Shih" initials="M."
+                  surname="Shih"/>
+          <author fullname="Michael Rosenberg" initials="M."
+                  surname="Rosenberg"/>
+          <author fullname="Hari Kailad" initials="H." surname="Kailad"/>
+          <author fullname="Ian Miers" initials="I." surname="Miers"/>
+          <date year="2025"/>
+        </front>
+        <refcontent>34th USENIX Security Symposium; Cryptology ePrint
+        Archive, Paper 2024/1260</refcontent>
+      </reference>
+
+      <reference anchor="ANONCREDS"
+                 target="https://anoncreds.github.io/anoncreds-spec/">
+        <front>
+          <title>AnonCreds Specification</title>
+          <author>
+            <organization>AnonCreds Working Group</organization>
+          </author>
+          <date year="2026"/>
+        </front>
+      </reference>
+
+      <reference anchor="LUCIDE"
+                 target="https://github.com/lucide-icons/lucide/releases/tag/0.456.0">
+        <front>
+          <title>Lucide icons, version 0.456.0</title>
+          <author>
+            <organization>Lucide Contributors</organization>
+          </author>
+          <date year="2024" month="November" day="8"/>
+        </front>
+      </reference>
+    </references>
+
+    <!-- ====================================================== -->
+    <section anchor="app-example">
+      <name>A Worked Example</name>
+      <t>
+        A household robot has an entry on the "portable or better"
+        list of its Registrar, which in this example is also a List
+        Publisher and a Mark Publisher.  Two shops, A and B, each read
+        the Registrar's marks list and refuse a visitor whose own marks
+        from issuers they trust add up to 3 or more
+        (R8).  All names and
+        values are examples, shortened for display.
+      </t>
+      <ol>
+        <li>
+          The robot made a secret on its own machine and sent the
+          commitment to the publisher, which admitted it and signed a
+          new root.  The robot downloaded the list and found its
+          entry.
+        </li>
+        <li>
+          Shop A (<tt>https://shop-a.example</tt>) sends a fresh
+          challenge.  The robot works out the scope from the origin it
+          has authenticated, and answers:
+        </li>
+      </ol>
+      <sourcecode type="json"><![CDATA[
+{
+  "recipe": "invisible-reputation-presentation",
+  "list": "https://registrar.example/lists/portable-or-better",
+  "list_root": "0x2f9c...e1",
+  "marks_list": "https://registrar.example/marks/shops",
+  "marks_root": "0x5a31...c8",
+  "trusted_issuers": ["https://shop-a.example",
+                      "https://shop-b.example"],
+  "refuse_at": 3,
+  "scope": "airs-ticket-v1|https://shop-a.example|2026-12",
+  "challenge": "0x71d4...5b",
+  "ticket": "0x1b7e...09",
+  "proof": "eyJwaV9hIjpb...(elided)"
+}
+]]></sourcecode>
+      <ol start="3">
+        <li>
+          The robot later commits payment fraud at shop A.  Shop A
+          sends the Registrar a mark for the ticket it holds, signed
+          with its own key.  The Registrar adds it to the marks list
+          and signs a new marks root.
+        </li>
+      </ol>
+      <sourcecode type="json"><![CDATA[
+{
+  "ticket": "0x1b7e...09",
+  "scope": "airs-ticket-v1|https://shop-a.example|2026-12",
+  "challenge": "0x71d4...5b",
+  "weight": 3,
+  "reason": "payment-fraud",
+  "issuer": "https://shop-a.example",
+  "expires": "2027-12-16",
+  "signature": "MEUCIQ...(elided)"
+}
+]]></sourcecode>
+      <ol start="4">
+        <li>
+          Shop B (<tt>https://shop-b.example</tt>) sends a challenge.
+          The robot owns a mark of weight 3 from an issuer that shop B
+          trusts, so it cannot make a proof that its marks add up to
+          less than 3.  Shop B receives no valid presentation and
+          refuses.  A robot with no marks makes the proof, as it would
+          at either shop.
+        </li>
+        <li>
+          Shop A holds one ticket and knows what the robot did at shop
+          A.  Shop B holds nothing about the robot.  The Registrar
+          holds a signed mark against a ticket number, and does not
+          know whose ticket it is or that any robot called at shop B.
+          The only values that appear at both shops are the list root
+          and the marks root, which every user of those lists shares.
+        </li>
+      </ol>
+      <!-- REPO-CLAIM RC-12: before submission, replace the values above with the real output of the repository's demonstration, run as described in its README. -->
+    </section>
+
+    <!-- ====================================================== -->
+    <section anchor="app-statements">
+      <name>What Each Proof States</name>
+      <t>
+        These statements are the contract between a proof and a
+        Relying Party.  A different proof system can implement the
+        same statements.  H is the hash function of the proof system
+        (the reference implementations use Poseidon
+        <xref target="POSEIDON"/>); P(secret) is the public key that
+        the proof system's embedded curve derives from the secret; a
+        comma joins encoded values.  Each way of using H has its own
+        fixed label as a first input, so that a value made for one
+        purpose cannot be taken for another; the formulas leave the
+        labels out to stay readable.  Encodings are canonical, and
+        the proof checks that every number that is compared or added
+        is in range.  Public values are known to the verifier, and
+        private values only to the prover.  Every proof is bound to
+        all of its public values.
+      </t>
+      <!-- REPO-CLAIM RC-13: the circuits in the repository enforce exactly the relations in this appendix, including the per-use labels, canonical encodings and range checks described above, and the tests cover each relation. -->
+      <dl newline="true">
+        <dt>Nickname, Club Card, One Per Unit (R1, R2, R3), after
+        <xref target="SEMAPHORE"/></dt>
+        <dd>
+          <t>Public inputs: scope, challenge.  Public outputs:
+          list_root, nickname.  Private inputs: secret, and the Merkle
+          path of the entry.  The proof shows that:</t>
+          <ul>
+            <li>entry = H(P(secret));</li>
+            <li>the path leads from the entry to list_root;</li>
+            <li>nickname = H(scope, secret).</li>
+          </ul>
+          <t>The challenge is bound by the proof, so a presentation
+          cannot be reused with another challenge.</t>
+        </dd>
+
+        <dt>The hardware key (Level B), for any recipe built on a
+        secret</dt>
+        <dd>
+          <t>The publisher builds each entry from the operational
+          public key pk that AIRS has authenticated for the identity,
+          so that the entry on the list is H(entry, H(pk)), where
+          entry is the entry that the recipe would otherwise use.
+          The challenge is a public input, and the private inputs
+          pk and sig are added.  The proof also shows that:</t>
+          <ul>
+            <li>the entry on the path to list_root is H(entry, H(pk))
+            for this pk;</li>
+            <li>sig is a valid signature on the challenge under pk.</li>
+          </ul>
+          <t>For an ECDSA P-256 key the signature check is the
+          relation of <xref target="I-D.cllz-cfrg-ecdsa-pop"/> or an
+          equivalent circuit.  For the RSA-2048 key of the sovereign
+          tier it is RSASSA-PKCS1-v1_5 with SHA-256
+          <xref target="I-D.drake-agent-identity-registry"/>.</t>
+        </dd>
+
+        <dt>Speed Limit (R4), after <xref target="RLN"/></dt>
+        <dd>
+          <t>Public inputs: e = H(scope, period), x = H(signal), and
+          limit.  Public outputs: list_root, ticket, y.  Private
+          inputs: secret, n (the place of the ticket in the book), and
+          the Merkle path.  The proof shows that:</t>
+          <ul>
+            <li>entry = H(H(secret), limit) is on the path to
+            list_root;</li>
+            <li>0 &lt;= n &lt; limit;</li>
+            <li>k = H(secret, e), the key of this agent for this scope
+            and period;</li>
+            <li>a1 = H(k, n);</li>
+            <li>y = k + a1 * x;</li>
+            <li>ticket = H(a1).</li>
+          </ul>
+          <t>The Relying Party refuses a ticket it has seen.  Two
+          accepted proofs with the same ticket and different x give
+          a1 = (y1 - y2) / (x1 - x2), and then k = y1 - a1 * x1.  The
+          key k identifies the agent for this scope and period only:
+          it does not reveal secret, and a proof also needs secret.
+          A Relying Party that does not use the tripwire leaves out x
+          and y.</t>
+        </dd>
+
+        <dt>Break-Glass Seal (R5)</dt>
+        <dd>
+          <t>As R1, with entry = H(H(P(secret)), v), where v is the
+          canonical identifier encoded as a number below the size of
+          the field.  The publisher computes the entry from the
+          commitment and the identifier it has authenticated.  The
+          proof adds a public
+          input pk (the Disclosure Agent's public key, which the
+          Relying Party checks against its published policy) and a
+          public output box, and shows that box = Enc(pk, v; r) for
+          private fresh randomness r.  Enc is public key encryption
+          that can be evaluated inside the proof system, for example
+          elliptic-curve Diffie-Hellman on the embedded curve followed
+          by a Poseidon-based stream cipher.</t>
+        </dd>
+
+        <dt>Rotating Tags (R6)</dt>
+        <dd>
+          <t>No proof.  tag(t) is the first 16 octets of
+          HMAC-SHA-256(tag_key, t), where t is the period number as an
+          8-octet big-endian integer.</t>
+        </dd>
+
+        <dt>Bound Fact (R7)</dt>
+        <dd>
+          <t>binding = SHA-256(challenge || nickname), with each value
+          encoded as 32 octets.  The person's wallet places binding in
+          the verifier nonce of its presentation (for SD-JWT, the
+          nonce of the key binding JWT in
+          <xref target="RFC9901"/>).  The Relying Party recomputes
+          binding and compares it.</t>
+        </dd>
+
+        <dt>Invisible Reputation (R8), after <xref target="BLAC"/></dt>
+        <dd>
+          <t>Public inputs: scope, challenge, marks_root,
+          trusted_issuers (a fixed-length list of issuer identifiers,
+          padded), and refuse_at.  Public outputs: list_root, ticket.
+          Private inputs: secret, the Merkle path of the entry, and the
+          marks (each with scope_m, challenge_m, ticket_m, issuer_m,
+          and weight_m), padded to the capacity of the marks list.  The
+          proof shows that:</t>
+          <ul>
+            <li>entry = H(P(secret)) is on the path to list_root;</li>
+            <li>ticket = H(scope, secret, challenge);</li>
+            <li>the marks, taken as leaves, give marks_root;</li>
+            <li>total is the sum of weight_m over the marks for which
+            H(scope_m, secret, challenge_m) = ticket_m and issuer_m is
+            one of trusted_issuers;</li>
+            <li>total &lt; refuse_at.</li>
+          </ul>
+          <t>A mark that is not the agent's adds nothing, and the proof
+          does not say which marks were counted.  A policy that asks
+          for a good record instead proves total &gt;= required.  The
+          Mark Publisher checks each mark's issuer signature when it
+          admits the mark; the proof does not.</t>
+        </dd>
+
+        <dt>Credentials, tokens, ballots, approvals, evidence, and
+        delegation (R9 to R15)</dt>
+        <dd>
+          <t><xref target="compositions-table"/> states what each
+          presentation must show.  These recipes use the credential,
+          token, voting, and signature systems named in
+          <xref target="recipes"/>, and the proofs of those systems
+          are the ones that count.</t>
+        </dd>
+      </dl>
+      <table anchor="compositions-table">
+        <name>What a presentation must show for R9 to R15</name>
+        <thead>
+          <tr>
+            <th>Recipe</th>
+            <th>The presentation shows that</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>R9</td>
+            <td>a credential signed by an issuer in the Relying
+            Party's trusted set holds a hidden value that passes the
+            Relying Party's test; the credential is unexpired and not
+            revoked; the proof is bound to the challenge</td>
+          </tr>
+          <tr>
+            <td>R10</td>
+            <td>every credential shown commits to the same hidden
+            binding b, and entry = H(P(b)) is on the path to
+            list_root, all in one proof</td>
+          </tr>
+          <tr>
+            <td>R11</td>
+            <td>the voter's R3 nickname for this ballot is fresh; the
+            ballot is an encryption of a permitted choice under the
+            tallying key; the published count matches the decrypted
+            ballots</td>
+          </tr>
+          <tr>
+            <td>R12</td>
+            <td>N pairwise different R3 nicknames for this action
+            come from members of the approvers' list, or one
+            threshold signature verifies under the group public key
+            <xref target="RFC9591"/></td>
+          </tr>
+          <tr>
+            <td>R13</td>
+            <td>a private token with value v is valid under the
+            issuer's key and unspent (its nullifier is fresh); the
+            amount spent s is at most v; the new token commits to
+            v - s with a fresh secret</td>
+          </tr>
+          <tr>
+            <td>R14</td>
+            <td>a commitment c = H(record, salt) appears in a log with a
+            timestamp, and a stated predicate holds of the record</td>
+          </tr>
+          <tr>
+            <td>R15</td>
+            <td>a chain of credentials leads from the accepted
+            authority to the hidden binding b; every link is valid and
+            unrevoked; the intersection of what the links permit
+            covers the requested action</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ====================================================== -->
+    <section anchor="app-directory">
+      <name>Bureaucracy as a Feature: Application Directory</name>
+      <t>
+        Enduring identity makes institutional relationships practical:
+        licenses, insurance, certification, membership, and more.  The
+        recipes let those relationships be set up and kept with less
+        disclosure.  This directory is a discovery aid, not a list of
+        services that AIRS provides.  Each row gives the application,
+        the terms an expert might search for, an everyday question,
+        what can stay private, and the recipes to start from; the
+        authorities that an application needs, such as the insurer,
+        the regulator, or the registry of members, remain those that
+        suit the application.  Applications can be combined, and the
+        "See also" entries name related rows.
+      </t>
+      <table anchor="directory-table" align="left">
+        <name>Application directory</name>
+        <thead>
+          <tr>
+            <th colspan="2">Application (with terms to search for), the question it asks, and what can stay private</th>
+            <th>Recipes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="star icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>
+</svg></artwork>
+                <artwork type="ascii-art">1</artwork>
+              </artset>
+            </td>
+            <td><strong>Reputation</strong> (private reputation, hidden scores, delayed feedback)<br/>Does the participant meet a reputation threshold?<br/><em>Can stay private:</em> its score, its previous customers, and its transaction history.</td>
+            <td>R8, R9 (with feedback from authorized parties)<br/><em>See also:</em> Anti-abuse, Commerce</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="shield-alert icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+  <path d="M12 8v4"/>
+  <path d="M12 16h.01"/>
+</svg></artwork>
+                <artwork type="ascii-art">2</artwork>
+              </artset>
+            </td>
+            <td><strong>Anti-abuse</strong> (blocklisting, spam prevention, sanctions, Sybil resistance)<br/>Can a service refuse abuse, spam, or excessive use without identifying the senders?<br/><em>Can stay private:</em> identities, and unrelated interactions.</td>
+            <td>R2, R3, R4, R8 (with bounded shared or local policies)<br/><em>See also:</em> Enforcement</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="umbrella icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10.06 10.06 1 0 0-20 0Z"/>
+  <path d="M12 12v8a2 2 0 0 0 4 0"/>
+  <path d="M12 2v1"/>
+</svg></artwork>
+                <artwork type="ascii-art">3</artwork>
+              </artset>
+            </td>
+            <td><strong>Insurance</strong> (proof of coverage, insured activities, policy limits)<br/>Is the activity adequately insured?<br/><em>Can stay private:</em> policy numbers, premiums, unrelated coverage, and claims.</td>
+            <td>R7, R9, R10 (with the insurer's signed evidence)<br/><em>See also:</em> Liability, Certification</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="badge-check icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+  <path d="m9 12 2 2 4-4"/>
+</svg></artwork>
+                <artwork type="ascii-art">4</artwork>
+              </artset>
+            </td>
+            <td><strong>Certification</strong> (qualifications, professional credentials, accreditation)<br/>Has a competent authority certified the agent's qualifications?<br/><em>Can stay private:</em> credential numbers, training history, and scores.</td>
+            <td>R2, R7, R9<br/><em>See also:</em> Licensing, Safety</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="fingerprint icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+  <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+  <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+  <path d="M2 12a10 10 0 0 1 18-6"/>
+  <path d="M2 16h.01"/>
+  <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+  <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+  <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+  <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+</svg></artwork>
+                <artwork type="ascii-art">5</artwork>
+              </artset>
+            </td>
+            <td><strong>Accountability</strong> (conditional attribution, evidence of actions)<br/>Can an action be evidenced, and appropriate consequences applied?<br/><em>Can stay private:</em> unrelated actions, and the identity where attribution is not needed.</td>
+            <td>R8, R14, and optionally R5<br/><em>See also:</em> Auditability, Enforcement</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="key-round icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/>
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>
+</svg></artwork>
+                <artwork type="ascii-art">6</artwork>
+              </artset>
+            </td>
+            <td><strong>Authorization</strong> (permissions, access control, role-based access)<br/>Is this particular action permitted?<br/><em>Can stay private:</em> unrelated privileges, internal policies, and principals.</td>
+            <td>R2, R9, R12, R15<br/><em>See also:</em> Consent, Delegation</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="refresh-cw icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+  <path d="M21 3v5h-5"/>
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+  <path d="M8 16H3v5"/>
+</svg></artwork>
+                <artwork type="ascii-art">7</artwork>
+              </artset>
+            </td>
+            <td><strong>Continuity</strong> (persistent relationships, credential recovery, migration)<br/>Is this the same participant as in an established relationship?<br/><em>Can stay private:</em> the permanent identifier, and other relationships.</td>
+            <td>R1, R10 (with privacy-preserving lifecycle management)<br/><em>See also:</em> Succession</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="network icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/>
+  <rect x="2" y="16" width="6" height="6" rx="1"/>
+  <rect x="9" y="2" width="6" height="6" rx="1"/>
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/>
+  <path d="M12 12V8"/>
+</svg></artwork>
+                <artwork type="ascii-art">8</artwork>
+              </artset>
+            </td>
+            <td><strong>Interoperability</strong> (portable credentials, cross-domain trust)<br/>Can independent systems recognize the necessary qualifications or relationships?<br/><em>Can stay private:</em> other services and infrastructure.</td>
+            <td>R2, R7, R10 (with agreed credential meanings and trust sources)<br/><em>See also:</em> Certification</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="lock icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+</svg></artwork>
+                <artwork type="ascii-art">9</artwork>
+              </artset>
+            </td>
+            <td><strong>Privacy</strong> (selective disclosure, unlinkability, pseudonymity, data minimization)<br/>What is the least evidence that this decision needs?<br/><em>Can stay private:</em> attributes and associations that the decision does not need (not disclosing something is not the same as making it unlinkable).</td>
+            <td>any that fit; see <xref target="app-index"/></td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="stamp icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/>
+  <path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"/>
+  <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13"/>
+</svg></artwork>
+                <artwork type="ascii-art">10</artwork>
+              </artset>
+            </td>
+            <td><strong>Licensing</strong> (proof of a valid professional or operational license)<br/>Is the activity permitted by a current license where it takes place?<br/><em>Can stay private:</em> license numbers, addresses, and unrelated licenses.</td>
+            <td>R2, R7, R9<br/><em>See also:</em> Registration, Compliance</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="git-branch icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"/>
+  <circle cx="18" cy="6" r="3"/>
+  <circle cx="6" cy="18" r="3"/>
+  <path d="M18 9a9 9 0 0 1-9 9"/>
+</svg></artwork>
+                <artwork type="ascii-art">11</artwork>
+              </artset>
+            </td>
+            <td><strong>Delegation</strong> (chains of authority, restricted delegation)<br/>Has a principal granted sufficient authority?<br/><em>Can stay private:</em> unneeded links in the delegation chain, and other permissions.</td>
+            <td>R7, R10, R15<br/><em>See also:</em> Authorization, Collective Approval</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="scale icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+  <path d="M7 21h10"/>
+  <path d="M12 3v18"/>
+  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+</svg></artwork>
+                <artwork type="ascii-art">12</artwork>
+              </artset>
+            </td>
+            <td><strong>Liability</strong> (proof of financial responsibility, enforceable obligations)<br/>Is there an enforceable arrangement that covers the consequences of the action?<br/><em>Can stay private:</em> unrelated assets, ownership, and contract terms.</td>
+            <td>R9, R14, R15, and R5 where necessary<br/><em>See also:</em> Insurance, Contracts</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="clipboard-check icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+  <path d="m9 14 2 2 4-4"/>
+</svg></artwork>
+                <artwork type="ascii-art">13</artwork>
+              </artset>
+            </td>
+            <td><strong>Compliance</strong> (regulatory and policy compliance)<br/>Does the participant satisfy the applicable rule?<br/><em>Can stay private:</em> unrelated operational records and audit results.</td>
+            <td>R2, R9, R14 (with accepted evidence)<br/><em>See also:</em> Auditability, Licensing</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="history icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+  <path d="M3 3v5h5"/>
+  <path d="M12 7v5l4 2"/>
+</svg></artwork>
+                <artwork type="ascii-art">14</artwork>
+              </artset>
+            </td>
+            <td><strong>Auditability</strong> (selective audit evidence, confidential logs)<br/>Can a historical event or audit condition be verified?<br/><em>Can stay private:</em> unrelated records, customers, and confidential operational data.</td>
+            <td>R10, R14<br/><em>See also:</em> Provenance, Adjudication</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="file-text icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+  <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+  <path d="M10 9H8"/>
+  <path d="M16 13H8"/>
+  <path d="M16 17H8"/>
+</svg></artwork>
+                <artwork type="ascii-art">15</artwork>
+              </artset>
+            </td>
+            <td><strong>Contracts</strong> (contractual commitments, proof of contractual conditions)<br/>Does an authenticated agreement exist, and are its conditions met?<br/><em>Can stay private:</em> unrelated terms, prices, and counterparties.</td>
+            <td>R7, R10, R14, R15<br/><em>See also:</em> Consent, Liability</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="gavel icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/>
+  <path d="m16 16 6-6"/>
+  <path d="m8 8 6-6"/>
+  <path d="m9 7 8 8"/>
+  <path d="m21 11-8-8"/>
+</svg></artwork>
+                <artwork type="ascii-art">16</artwork>
+              </artset>
+            </td>
+            <td><strong>Enforcement</strong> (exclusion, sanctions, conditional disclosure)<br/>Can an applicable restriction or remedy be applied?<br/><em>Can stay private:</em> unrelated sanctions and identities.</td>
+            <td>R3, R8, R14, and optionally R5<br/><em>See also:</em> Adjudication, Anti-abuse</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="landmark icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/>
+  <line x1="6" x2="6" y1="18" y2="11"/>
+  <line x1="10" x2="10" y1="18" y2="11"/>
+  <line x1="14" x2="14" y1="18" y2="11"/>
+  <line x1="18" x2="18" y1="18" y2="11"/>
+  <polygon points="12 2 20 7 4 7"/>
+</svg></artwork>
+                <artwork type="ascii-art">17</artwork>
+              </artset>
+            </td>
+            <td><strong>Governance</strong> (institutional decision-making, verifiable governance)<br/>Was a decision made under the applicable institutional rules?<br/><em>Can stay private:</em> private deliberations, membership lists, and individual choices.</td>
+            <td>R11, R12, R14, R15<br/><em>See also:</em> Voting, Membership</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="shield-check icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+  <path d="m9 12 2 2 4-4"/>
+</svg></artwork>
+                <artwork type="ascii-art">18</artwork>
+              </artset>
+            </td>
+            <td><strong>Safety</strong> (proof of safety qualifications, safety interlocks)<br/>Does the activity satisfy specified safety conditions?<br/><em>Can stay private:</em> proprietary implementation details and unrelated incident history.</td>
+            <td>R2, R9, R12 (with trusted safety evidence)<br/><em>See also:</em> Certification</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="wallet icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+</svg></artwork>
+                <artwork type="ascii-art">19</artwork>
+              </artset>
+            </td>
+            <td><strong>Commerce</strong> (proof of funds, payments, credit and reputation)<br/>Can this purchase be settled or guaranteed?<br/><em>Can stay private:</em> balances, banking relationships, other purchases, and credit history.</td>
+            <td>R8, R9, R13<br/><em>See also:</em> Insurance, Contracts</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="book-open-check icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V7"/>
+  <path d="m16 12 2 2 4-4"/>
+  <path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"/>
+</svg></artwork>
+                <artwork type="ascii-art">20</artwork>
+              </artset>
+            </td>
+            <td><strong>Registration</strong> (proof of official registration, unique enrollment)<br/>Is the participant currently registered in the relevant capacity?<br/><em>Can stay private:</em> registration numbers, source documents, and unrelated registrations.</td>
+            <td>R2, R3<br/><em>See also:</em> Licensing, Membership</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="vote icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/>
+  <path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/>
+  <path d="M22 19H2"/>
+</svg></artwork>
+                <artwork type="ascii-art">21</artwork>
+              </artset>
+            </td>
+            <td><strong>Voting</strong> (secret ballots, voter eligibility, duplicate prevention)<br/>Is the voting right valid, unspent, and correctly counted in the tally?<br/><em>Can stay private:</em> identity, choice, and participation in unrelated ballots.</td>
+            <td>R3, R11, R13<br/><em>See also:</em> Governance, Collective Approval</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="hand icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/>
+  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+</svg></artwork>
+                <artwork type="ascii-art">22</artwork>
+              </artset>
+            </td>
+            <td><strong>Consent</strong> (purpose-bound consent, consent receipts, consent withdrawal)<br/>Was consent given for this purpose, and is it still in effect?<br/><em>Can stay private:</em> unrelated preferences and consent decisions.</td>
+            <td>R7, R14, R15 (with evidence from the consenting principal)<br/><em>See also:</em> Authorization, Contracts</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="gift icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/>
+  <path d="M12 8v13"/>
+  <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+  <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+</svg></artwork>
+                <artwork type="ascii-art">23</artwork>
+              </artset>
+            </td>
+            <td><strong>Entitlement</strong> (eligibility for benefits, discounts and services)<br/>Does the participant qualify for this benefit or service?<br/><em>Can stay private:</em> income, disability, age, or other eligibility evidence.</td>
+            <td>R2, R3, R9, R13<br/><em>See also:</em> Allocation, Membership</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="house icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+</svg></artwork>
+                <artwork type="ascii-art">24</artwork>
+              </artset>
+            </td>
+            <td><strong>Ownership</strong> (proof of asset ownership, control and title)<br/>Does the participant hold the required title or control rights?<br/><em>Can stay private:</em> unrelated assets, acquisition history, and ownership details that the decision does not need.</td>
+            <td>R7, R10, R14 (with accepted title evidence)<br/><em>See also:</em> Succession</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="users icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+  <circle cx="9" cy="7" r="4"/>
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+</svg></artwork>
+                <artwork type="ascii-art">25</artwork>
+              </artset>
+            </td>
+            <td><strong>Membership</strong> (association membership and access rights)<br/>Is the participant a member of this group, and entitled to its benefits?<br/><em>Can stay private:</em> personal identity, membership numbers, and other affiliations.</td>
+            <td>R2, R3, and R1 where recognition is wanted<br/><em>See also:</em> Voting, Protected Reporting</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="scale icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+  <path d="M7 21h10"/>
+  <path d="M12 3v18"/>
+  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+</svg></artwork>
+                <artwork type="ascii-art">26</artwork>
+              </artset>
+            </td>
+            <td><strong>Adjudication</strong> (confidential evidence, appeals, dispute resolution)<br/>Is the participant entitled to challenge a decision or obtain a remedy?<br/><em>Can stay private:</em> unrelated disputes and confidential evidence.</td>
+            <td>R10, R14, and R5 where attribution is necessary<br/><em>See also:</em> Enforcement</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="hourglass icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14"/>
+  <path d="M5 2h14"/>
+  <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/>
+  <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>
+</svg></artwork>
+                <artwork type="ascii-art">27</artwork>
+              </artset>
+            </td>
+            <td><strong>Allocation</strong> (quotas, rationing, resource consumption)<br/>Has the participant used up its allotted resources?<br/><em>Can stay private:</em> unrelated usage and balances.</td>
+            <td>R3, R4, R13<br/><em>See also:</em> Entitlement, Commerce</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="package-check icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 2 2 4-4"/>
+  <path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/>
+  <path d="m7.5 4.27 9 5.15"/>
+  <polyline points="3.29 7 12 12 20.71 7"/>
+  <line x1="12" x2="12" y1="22" y2="12"/>
+</svg></artwork>
+                <artwork type="ascii-art">28</artwork>
+              </artset>
+            </td>
+            <td><strong>Provenance</strong> (chain of custody, selective origin disclosure)<br/>Can the origin, integrity, or chain of custody of an asset be established?<br/><em>Can stay private:</em> confidential suppliers and unneeded intermediaries.</td>
+            <td>R10, R14, R15<br/><em>See also:</em> Auditability, Ownership</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="arrow-right-left icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/>
+  <path d="M20 7H4"/>
+  <path d="m8 21-4-4 4-4"/>
+  <path d="M4 17h16"/>
+</svg></artwork>
+                <artwork type="ascii-art">29</artwork>
+              </artset>
+            </td>
+            <td><strong>Succession</strong> (transfer of authority and obligations)<br/>Have rights or responsibilities validly passed to a successor?<br/><em>Can stay private:</em> unrelated assets and private arrangements.</td>
+            <td>R10, R12, R14, R15<br/><em>See also:</em> Continuity, Ownership</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="megaphone icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/>
+  <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+</svg></artwork>
+                <artwork type="ascii-art">30</artwork>
+              </artset>
+            </td>
+            <td><strong>Protected Reporting</strong> (whistleblowing and reporting)<br/>Is a report from an eligible or authorized source?<br/><em>Can stay private:</em> the reporter's identity, affiliations, and other reports.</td>
+            <td>R2, R3, R14 (with a suitable anonymous transport)<br/><em>See also:</em> Membership, Accountability</td>
+          </tr>
+          <tr>
+            <td>
+              <artset>
+                <artwork type="svg" alt="users-round icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"/>
+  <circle cx="10" cy="8" r="5"/>
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>
+</svg></artwork>
+                <artwork type="ascii-art">31</artwork>
+              </artset>
+            </td>
+            <td><strong>Collective Approval</strong> (N-of-M approval, separation of duties, multisignature policies)<br/>Have N of M eligible principals, or the required combination of roles, approved this action?<br/><em>Can stay private:</em> individual approvers, and unrelated approvals.</td>
+            <td>R10, R12, R15<br/><em>See also:</em> Governance, Authorization</td>
+          </tr>
+        </tbody>
+      </table>
+      <t>
+        The icons are those of Lucide <xref target="LUCIDE"/>, with
+        only their size and color set, used under the ISC License:
+        Copyright (c) for portions of Lucide are held by Cole Bemis
+        2013-2022 as part of Feather (MIT).  All other copyright (c)
+        for Lucide are held by Lucide Contributors 2022.  Permission
+        to use, copy, modify, and/or distribute this software for any
+        purpose with or without fee is hereby granted, provided that
+        the above copyright notice and this permission notice appear
+        in all copies.  The last paragraph of the license, a
+        disclaimer of warranty, is in the XML source of this document
+        and with the icons at <xref target="LUCIDE"/>.
+      </t>
+    </section>
+
+    <!-- ====================================================== -->
+    <section anchor="app-index">
+      <name>What Might Need Protecting: Index by Attribute</name>
+      <t>
+        An attribute is privacy-consequential if showing, keeping, or
+        correlating it could harm a participant's privacy, security,
+        autonomy, or legitimate commercial interests.  Whether it needs
+        protection depends on the context.  <xref target="attr-table"/>
+        points to starting recipes, not to unconditional guarantees of
+        secrecy.  Proving a relationship privately does not mean that
+        unrelated services should learn that the relationship exists:
+        start from the disclosure you intend, then choose the recipes
+        and supporting services.
+      </t>
+      <table anchor="attr-table" align="left">
+        <name>Index by attribute</name>
+        <thead>
+          <tr>
+            <th>Attribute or association</th>
+            <th>Starting recipes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Canonical identity, names, account and credential identifiers</td>
+            <td>R1, R2, R7, R10</td>
+          </tr>
+          <tr>
+            <td>Ownership, operator, employer, and beneficial ownership</td>
+            <td>R7, R10, R15</td>
+          </tr>
+          <tr>
+            <td>Age, date of birth, nationality, residency, and other demographics</td>
+            <td>R7, R9</td>
+          </tr>
+          <tr>
+            <td>Location, addresses, movement, and physical proximity</td>
+            <td>R6, R7, R9; also transport and physical privacy</td>
+          </tr>
+          <tr>
+            <td>Health, diagnoses, treatments, disability, and clinical records</td>
+            <td>R7, R9, R10, R14</td>
+          </tr>
+          <tr>
+            <td>Finances, balances, income, debt, assets, and claims</td>
+            <td>R8, R9, R13, R14</td>
+          </tr>
+          <tr>
+            <td>Employment, training, qualifications, and affiliations</td>
+            <td>R2, R7, R9</td>
+          </tr>
+          <tr>
+            <td>Customers, suppliers, contracts, relationships, and delegation chains</td>
+            <td>R7, R10, R14, R15</td>
+          </tr>
+          <tr>
+            <td>Behavior, transactions, reputation, complaints, and sanctions</td>
+            <td>R1, R4, R8, R14</td>
+          </tr>
+          <tr>
+            <td>Choices, beliefs, votes, preferences, and consent</td>
+            <td>R7, R11, R12, R14</td>
+          </tr>
+          <tr>
+            <td>Hardware identifiers, public keys, configurations, and providers</td>
+            <td><xref target="foundation"/>, R2, R6</td>
+          </tr>
+          <tr>
+            <td>Commercial terms, prices, volumes, limits, and internal documents</td>
+            <td>R9, R13, R14</td>
+          </tr>
+          <tr>
+            <td>Timing, network addresses, DNS queries, and communications metadata</td>
+            <td>R6; <xref target="rules"/> and transport controls</td>
+          </tr>
+          <tr>
+            <td>Whether two otherwise independent activities concern one participant</td>
+            <td>R1, R2, R3, R8, R10; disclosure minimization</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </back>
+</rfc>
