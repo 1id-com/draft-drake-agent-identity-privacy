@@ -117,47 +117,47 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
      1.1.  Permanent Does Not Mean Visible . . . . . . . . . . . . .   4
      1.2.  What This Makes Possible  . . . . . . . . . . . . . . . .   5
      1.3.  How to Read This Document . . . . . . . . . . . . . . . .   6
-     1.4.  Scope . . . . . . . . . . . . . . . . . . . . . . . . . .   6
+     1.4.  Scope . . . . . . . . . . . . . . . . . . . . . . . . . .   7
      1.5.  Terminology . . . . . . . . . . . . . . . . . . . . . . .   7
-   2.  How It Is Possible  . . . . . . . . . . . . . . . . . . . . .   7
+   2.  How It Is Possible  . . . . . . . . . . . . . . . . . . . . .   8
    3.  The Common Foundation: Proving Control Without Saying Which
-           Identity  . . . . . . . . . . . . . . . . . . . . . . . .   9
+           Identity  . . . . . . . . . . . . . . . . . . . . . . . .  10
      3.1.  Two Levels of Proof . . . . . . . . . . . . . . . . . . .  10
-     3.2.  Why Start From a Permanent Identity . . . . . . . . . . .  10
+     3.2.  Why Start From a Permanent Identity . . . . . . . . . . .  11
    4.  Parties and Rules Common to Every Recipe  . . . . . . . . . .  11
      4.1.  The Parties . . . . . . . . . . . . . . . . . . . . . . .  11
-     4.2.  Joining a List  . . . . . . . . . . . . . . . . . . . . .  11
+     4.2.  Joining a List  . . . . . . . . . . . . . . . . . . . . .  12
      4.3.  Seven Rules . . . . . . . . . . . . . . . . . . . . . . .  12
-   5.  The Recipes . . . . . . . . . . . . . . . . . . . . . . . . .  13
-     5.1.  R1: Nickname  . . . . . . . . . . . . . . . . . . . . . .  13
+   5.  The Recipes . . . . . . . . . . . . . . . . . . . . . . . . .  14
+     5.1.  R1: Nickname  . . . . . . . . . . . . . . . . . . . . . .  14
      5.2.  R2: Club Card . . . . . . . . . . . . . . . . . . . . . .  14
-     5.3.  R3: One Per Unit  . . . . . . . . . . . . . . . . . . . .  14
+     5.3.  R3: One Per Unit  . . . . . . . . . . . . . . . . . . . .  15
      5.4.  R4: Speed Limit . . . . . . . . . . . . . . . . . . . . .  15
-     5.5.  R5: Break-Glass Seal  . . . . . . . . . . . . . . . . . .  15
-     5.6.  R6: Rotating Tags . . . . . . . . . . . . . . . . . . . .  16
-     5.7.  R7: Bound Fact  . . . . . . . . . . . . . . . . . . . . .  16
-     5.8.  R8: Invisible Reputation  . . . . . . . . . . . . . . . .  17
-     5.9.  R9: Hidden Qualification  . . . . . . . . . . . . . . . .  18
+     5.5.  R5: Break-Glass Seal  . . . . . . . . . . . . . . . . . .  16
+     5.6.  R6: Rotating Tags . . . . . . . . . . . . . . . . . . . .  17
+     5.7.  R7: Bound Fact  . . . . . . . . . . . . . . . . . . . . .  17
+     5.8.  R8: Invisible Reputation  . . . . . . . . . . . . . . . .  18
+     5.9.  R9: Hidden Qualification  . . . . . . . . . . . . . . . .  19
      5.10. R10: Same Subject . . . . . . . . . . . . . . . . . . . .  19
-     5.11. R11: Secret Ballot  . . . . . . . . . . . . . . . . . . .  19
-     5.12. R12: Collective Approval  . . . . . . . . . . . . . . . .  19
+     5.11. R11: Secret Ballot  . . . . . . . . . . . . . . . . . . .  20
+     5.12. R12: Collective Approval  . . . . . . . . . . . . . . . .  20
      5.13. R13: Private Allowance  . . . . . . . . . . . . . . . . .  20
-     5.14. R14: Sealed Evidence  . . . . . . . . . . . . . . . . . .  20
-     5.15. R15: Private Delegation . . . . . . . . . . . . . . . . .  20
+     5.14. R14: Sealed Evidence  . . . . . . . . . . . . . . . . . .  21
+     5.15. R15: Private Delegation . . . . . . . . . . . . . . . . .  21
      5.16. Putting Recipes Together  . . . . . . . . . . . . . . . .  21
-   6.  The Reference Implementations . . . . . . . . . . . . . . . .  21
-     6.1.  What the Repository Contains  . . . . . . . . . . . . . .  21
+   6.  The Reference Implementations . . . . . . . . . . . . . . . .  22
+     6.1.  What the Repository Contains  . . . . . . . . . . . . . .  22
      6.2.  Using the Repository  . . . . . . . . . . . . . . . . . .  22
      6.3.  Implementation Status . . . . . . . . . . . . . . . . . .  23
-   7.  Privacy Considerations  . . . . . . . . . . . . . . . . . . .  23
-   8.  Security Considerations . . . . . . . . . . . . . . . . . . .  25
-   9.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  26
-   10. Informative References  . . . . . . . . . . . . . . . . . . .  26
-   Appendix A.  A Worked Example . . . . . . . . . . . . . . . . . .  30
-   Appendix B.  What Each Proof States . . . . . . . . . . . . . . .  32
-   Appendix C.  Bureaucracy as a Feature: Application Directory  . .  35
-   Appendix D.  What Might Need Protecting: Index by Attribute . . .  42
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  43
+   7.  Privacy Considerations  . . . . . . . . . . . . . . . . . . .  24
+   8.  Security Considerations . . . . . . . . . . . . . . . . . . .  26
+   9.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  27
+   10. Informative References  . . . . . . . . . . . . . . . . . . .  27
+   Appendix A.  A Worked Example . . . . . . . . . . . . . . . . . .  31
+   Appendix B.  What Each Proof States . . . . . . . . . . . . . . .  33
+   Appendix C.  Bureaucracy as a Feature: Application Directory  . .  36
+   Appendix D.  What Might Need Protecting: Index by Attribute . . .  43
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  44
 
 
 
@@ -228,52 +228,52 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 1.2.  What This Makes Possible
 
-   Table 1 lists what a Relying Party can do.  Each row pairs a demand
-   with a "without" that seems to contradict it.  Section 2 explains the
-   ideas that resolve the contradictions, and Section 5 gives a recipe
-   for each row.
+   Table 1 lists what a Relying Party can do.  Each row pairs something
+   a service wants to do with the neat trick that makes it possible, and
+   each trick seems to contradict the goal at first sight.  Section 2
+   explains the ideas that resolve the contradictions, and Section 5
+   gives a recipe for each row.
 
-     +===============================+=====================+========+
-     | A service can                 | Without having to   | Recipe |
-     +===============================+=====================+========+
-     | recognize a returning agent   | tell that another   | R1     |
-     |                               | service sees the    |        |
-     |                               | same agent          |        |
-     +-------------------------------+---------------------+--------+
-     | check that an agent qualifies | learn which agent   | R2     |
-     |                               | it is               |        |
-     +-------------------------------+---------------------+--------+
-     | admit each hardware unit once | learn whose unit it | R3     |
-     |                               | is                  |        |
-     +-------------------------------+---------------------+--------+
-     | hold an agent to a limit      | learn who it is     | R4     |
-     +-------------------------------+---------------------+--------+
-     | refuse an agent that          | learn who it is, or | R8     |
-     | misbehaved elsewhere, or      | where else it has   |        |
-     | welcome one that behaved well | been                |        |
-     +-------------------------------+---------------------+--------+
-     | rely on a fact, such as a     | see the documents   | R7,    |
-     | license, an insurance cover,  | behind it, or learn | R9,    |
-     | or an age                     | who is asking       | R10    |
-     +-------------------------------+---------------------+--------+
-     | let a robot's neighbors       | let strangers       | R6     |
-     | recognize it                  | follow it           |        |
-     +-------------------------------+---------------------+--------+
-     | keep a way to reach whoever   | know that party in  | R5     |
-     | stands behind a harmful agent | advance             |        |
-     +-------------------------------+---------------------+--------+
-     | count a vote, collect an      | learn who took part | R11 to |
-     | approval, or check delegated  |                     | R15    |
-     | authority                     |                     |        |
-     +-------------------------------+---------------------+--------+
-
-        Table 1: What a service can do, and what it need not learn
-
-   Ordinary tools already cover part of this.  Pairwise subject
-   identifiers ([OIDC-CORE], Section 8) give each service a different
-   identifier for the same person, and batch-issued SD-JWT credentials
-   (Section 10.1 of [RFC9901]) give each verifier a different
-   credential.  The recipes go further in two ways.  [RFC9901] notes
+   +=======================+==================================+========+
+   | A service can         | Neat trick                       | Recipe |
+   +=======================+==================================+========+
+   | recognize a returning | Each service sees a different    | R1     |
+   | agent                 | nickname for the agent, so       |        |
+   |                       | services cannot compare notes    |        |
+   |                       | about it.                        |        |
+   +-----------------------+----------------------------------+--------+
+   | check that an agent   | The agent proves that it is      | R2     |
+   | qualifies             | on a list of qualified           |        |
+   |                       | agents, and the service never    |        |
+   |                       | learns which one it is.          |        |
+   +-----------------------+----------------------------------+--------+
+   | admit each hardware   | The service learns that the      | R3     |
+   | unit once             | unit is new, and never learns    |        |
+   |                       | whose unit it is.                |        |
+   +-----------------------+----------------------------------+--------+
+   | hold an agent to a    | The service counts the           | R4     |
+   | limit                 | agent's uses, and never          |        |
+   |                       | learns who the agent is.         |        |
+   +-----------------------+----------------------------------+--------+
+   | refuse an agent that  | A ban or a good mark follows     | R8     |
+   | misbehaved elsewhere, | the agent from service to        |        |
+   | or welcome one that   | service, and nobody learns       |        |
+   | behaved well          | who it is or where else it       |        |
+   |                       | has been.                        |        |
+   +-----------------------+----------------------------------+--------+
+   | rely on a fact, such  | A proof of the fact replaces     | R7,    |
+   | as a license, an      | the documents behind it, and     | R9,    |
+   | insurance cover, or   | whoever vouches for the fact     | R10    |
+   | an age                | never learns who relied on       |        |
+   |                       | it.                              |        |
+   +-----------------------+----------------------------------+--------+
+   | let a robot's         | Neighbors recognize the robot    | R6     |
+   | neighbors recognize   | by a badge that keeps            |        |
+   | it                    | changing, so strangers cannot    |        |
+   |                       | follow it.                       |        |
+   +-----------------------+----------------------------------+--------+
+   | keep a way to reach   | A sealed way to reach the        | R5     |
+   | whoever stands behind | party is kept, and nobody has    |        |
 
 
 
@@ -282,14 +282,33 @@ Drake                     Expires 18 June 2027                  [Page 5]
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
+   | a harmful agent       | to know who that party is        |        |
+   |                       | until it is needed.              |        |
+   +-----------------------+----------------------------------+--------+
+   | count a vote, collect | The count, the approval, or      | R11 to |
+   | an approval, or check | the check comes out right,       | R15    |
+   | delegated authority   | and nobody learns who took       |        |
+   |                       | part.                            |        |
+   +-----------------------+----------------------------------+--------+
+
+      Table 1: What a service can do, and the neat trick that makes it
+                                  possible
+
+   Ordinary tools already cover part of this.  Pairwise subject
+   identifiers ([OIDC-CORE], Section 8) give each service a different
+   identifier for the same person, and batch-issued SD-JWT credentials
+   (Section 10.1 of [RFC9901]) give each verifier a different
+   credential.  The recipes go further in two ways.  [RFC9901] notes
    that with salted-hash credentials such as SD-JWT, a verifier that
    colludes with the issuer can always tell the issuer where a
    credential was shown; in the recipes, the party that keeps the list
    never sees a presentation, and a zero-knowledge proof gives it
-   nothing that says which entry was used.  And those tools cannot
-   express "once per hardware unit", "a limit that enforces itself", or
-   "a ban that follows an agent from one service to another without
-   anyone learning who it is".
+   nothing that says which entry was used.  And those tools cover only
+   one job, keeping services from comparing notes.  They cannot make a
+   service admit each physical machine just once, they cannot make a
+   limit enforce itself, and they cannot carry a ban from one service to
+   another without anyone learning who the agent is.  The recipes do all
+   three (R3, R4, and R8).
 
 1.3.  How to Read This Document
 
@@ -303,6 +322,21 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
    *  If you build proof systems, Appendix B states what each proof must
       show.
+
+
+
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                  [Page 6]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 1.4.  Scope
 
@@ -330,14 +364,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    application layer" that the registry specification anticipates
    [I-D.drake-agent-identity-registry], for the cases in which even the
    identifier should not be shown.  Public AIRS resolution already
-
-
-
-Drake                     Expires 18 June 2027                  [Page 6]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    excludes anchor fingerprints, operational proof public keys, raw
    attestation evidence, and operator contact information
    [I-D.drake-agent-identity-resolution].
@@ -356,6 +382,17 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    trustworthiness of the agent that holds it
    [I-D.drake-agent-identity-registry].  "Agent" includes robots.  Other
    terms are defined where they first appear, in italics.
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                  [Page 7]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 2.  How It Is Possible
 
@@ -385,15 +422,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       H.  A membership path is one hash per level, so its length grows
       with the logarithm of the size of the list.
 
-
-
-
-
-Drake                     Expires 18 June 2027                  [Page 7]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    A nickname for every occasion (a scoped nickname, and its cousin
    the ticket)
       The agent combines its secret with the occasion, called the
@@ -414,6 +442,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
    A stamp that says "checked" without saying what was checked (a
    zero-knowledge proof)
+
+
+
+Drake                     Expires 18 June 2027                  [Page 8]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
       A nickname alone proves nothing, because anyone can invent one.
       The Relying Party needs to know that the nickname was made by an
       agent that is genuinely on the list.  A zero-knowledge proof
@@ -442,14 +478,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       A straight line is fixed by any two of its points.  Make a line
       from a key that belongs to one service and one period.  Each use
       of the service reveals one point on the line, which says nothing
-
-
-
-Drake                     Expires 18 June 2027                  [Page 8]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
       about where the line crosses the axis.  A second use of the same
       line reveals a second point, and anyone holding both can read off
       the crossing, which is the key.  The agent proves, in zero
@@ -470,6 +498,13 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       the agent that is presenting, not some other value.  The Relying
       Party cannot read the box.  It can keep it, and, if a published
       condition is met, ask the named party to open it.
+
+
+
+Drake                     Expires 18 June 2027                  [Page 9]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
       Precisely: public key encryption evaluated inside the proof, so
       that the proof covers the ciphertext.  This is called verifiable
@@ -499,13 +534,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    controls a registered AIRS identity, without showing which one?
    There are two answers, and each recipe can use either.
 
-
-
-Drake                     Expires 18 June 2027                  [Page 9]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
 3.1.  Two Levels of Proof
 
    Level A: a registered secret
@@ -526,6 +554,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       backup, or credential is then useless without it.  The price is
       checking a signature inside a zero-knowledge proof, which costs
       much more than Level A, and more for some kinds of key than for
+
+
+
+Drake                     Expires 18 June 2027                 [Page 10]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
       others.  [I-D.cllz-cfrg-ecdsa-pop] describes a proof built for
       ECDSA keys on the P-256 curve, and general-purpose proof systems
       such as Longfellow ZK [I-D.google-cfrg-libzk] can in principle
@@ -551,17 +587,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    physical units.  That is why this document starts from a permanent
    identity and hides it, instead of starting from none.
 
-
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 10]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
 4.  Parties and Rules Common to Every Recipe
 
 4.1.  The Parties
@@ -578,6 +603,20 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    such as a Registrar, an industry body, or an auditor.  Issuers of
    credentials, such as insurers and regulators, appear only in R7 and
    in R9 to R15.
+
+
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 11]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
       Agent               List Publisher         Relying Party
         |                       |                      |
@@ -610,14 +649,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
        combined with the identifier and the operational key that it has
        authenticated, as Appendix B describes), builds and signs the new
        root, and appends it to its public log.  It records which
-
-
-
-Drake                     Expires 18 June 2027                 [Page 11]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
        identifier stands behind each entry, which is how it keeps to one
        entry per identifier and removes the entries of revoked
        identifiers.  It does not publish that record.
@@ -629,6 +660,19 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
    Every recipe works only if its user follows these rules.  The
    reference implementations enforce the ones that software can enforce.
+
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 12]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    1.  *The scope comes from authentication.* The agent derives the
        scope from the Relying Party it has authenticated (for example
@@ -661,19 +705,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
        agent removed from a list stops being accepted within that
        window.  Marks lists (R8) follow the same rule.
 
-
-
-
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 12]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    5.  *Use one secret per list.* Lists are public, so one secret on two
        lists would put the same commitment on both and show that one
        agent is on both.  The reference agent makes a separate secret
@@ -688,6 +719,16 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
        them next to the nickname unless the decision needs them.  An
        agent that must hide its network address should use a relay, for
        example Oblivious HTTP [RFC9458].
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 13]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    7.  *Protect the secret.* Whoever holds an agent's secret can present
        as that agent to every Relying Party that accepts the list,
@@ -723,13 +764,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    Party learns the nickname and the list, and nothing that identifies
    the agent or says which entry is its own.
 
-
-
-Drake                     Expires 18 June 2027                 [Page 13]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    *Notes.* Repeat visits within one scope show the same nickname, which
    is what lets the Relying Party keep an account or a ban of its own.
    To make nicknames expire, put a period, such as the month, in the
@@ -744,6 +778,13 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    or better, or registered for at least ninety days, or accredited by
    an auditor, and wants to check this without learning which agent it
    is dealing with.
+
+
+
+Drake                     Expires 18 June 2027                 [Page 14]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    *How.* A publisher that can vouch for the property keeps a list whose
    members all have it, and the agent proves membership exactly as in
@@ -779,13 +820,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    so a campaign that needs strict counting should ask the publisher
    about its replacement policy first.
 
-
-
-Drake                     Expires 18 June 2027                 [Page 14]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
 5.4.  R4: Speed Limit
 
    *Need.* An agent sends messages or calls an API.  The service wants
@@ -800,6 +834,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    Relying Party keeps the ticket numbers it has seen for the period and
    refuses any that repeat.  Tickets from one agent look unrelated to
    each other, so staying within the limit reveals nothing.  An agent
+
+
+
+Drake                     Expires 18 June 2027                 [Page 15]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    that goes over the limit has to reuse a ticket, and the repeat is
    refused.  The limit is fixed when the agent joins, so a publisher
    offers one list for each limit, for example ten uses per minute.
@@ -834,14 +876,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    Registrar, and to whatever process that Registrar publishes for
    reports of abuse.
 
-
-
-
-Drake                     Expires 18 June 2027                 [Page 15]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    *Notes.* Most services will not need this recipe: R8 turns away a
    harmful agent without anyone learning who it is.  Use R5 only where a
    law or a contract requires a way to reach the party behind an agent.
@@ -854,6 +888,15 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    use that Relying Party.  The seal gives no party any ability to read
    or alter communications, and is not an interception capability in the
    sense of [RFC2804].
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 16]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 5.6.  R6: Rotating Tags
 
@@ -884,20 +927,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    who the buyer is.  The person has a wallet or an identity provider
    that can state the fact.
 
-
-
-
-
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 16]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    *How.* The person's wallet produces the fact in a privacy-preserving
    form, such as "age over 18", and covers a value that the agent
    computes: a hash of the shop's challenge together with the agent's R1
@@ -917,6 +946,13 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    presentations repeat a value everywhere would carry the very
    correlator that R1 removes.  Whether the person has authorized this
    agent to act is a separate question: see R10 and R15.
+
+
+
+Drake                     Expires 18 June 2027                 [Page 17]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 5.8.  R8: Invisible Reputation
 
@@ -946,14 +982,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    policy, meaning which issuers it trusts and the weight at which it
    refuses, and services with different policies can read the same list.
    A policy that wants a good record instead has the agent prove that
-
-
-
-Drake                     Expires 18 June 2027                 [Page 17]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    its total reaches what the service asks.  A service that also wants
    to recognize returning agents asks for an R1 nickname in the same
    presentation.
@@ -972,6 +1000,15 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       and a replacement entry starts with no marks.  Use a list whose
       entries stand for physical units (Section 3.2) and whose publisher
       limits replacement (R3).
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 18]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    *  *Fairness.* Marks are claims by whoever issued them.  Accept marks
       only from issuers that can be named and held to account, let marks
@@ -1003,13 +1040,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    [I-D.google-cfrg-libzk] can prove statements about credentials that
    were issued in formats that already exist.
 
-
-
-Drake                     Expires 18 June 2027                 [Page 18]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
 5.10.  R10: Same Subject
 
    *Need.* Two facts are useful together only if they are about the same
@@ -1025,6 +1055,16 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    agent that is present, without revealing the binding.  Showing two
    valid credentials side by side proves nothing about this: the proof
    has to tie them to the same hidden value.
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 19]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 5.11.  R11: Secret Ballot
 
@@ -1052,20 +1092,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    parties, or from a stated combination of roles.  The verifier should
    learn that the rule was met, not who approved.
 
-
-
-
-
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 19]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    *How.* Either each approver presents an R2 proof for the approvers'
    list with an R3 nickname scoped to this action, and the verifier
    counts N distinct nicknames; or the approvers jointly produce one
@@ -1088,6 +1114,13 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    credit tokens [I-D.schlesinger-cfrg-act], anonymous rate-limited
    credentials [I-D.ietf-privacypass-arc-crypto], and the Privacy Pass
    architecture [RFC9576] specify such systems.
+
+
+
+Drake                     Expires 18 June 2027                 [Page 20]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 5.14.  R14: Sealed Evidence
 
@@ -1114,14 +1147,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    that states what it permits and whether it may be passed on.  The
    agent proves that it holds a chain of such credentials from an
    authority the service accepts to the hidden binding behind its R1 or
-
-
-
-Drake                     Expires 18 June 2027                 [Page 20]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    R2 entry (R10), that every link is valid and unrevoked, and that the
    intersection of what the links permit covers the requested action.
    The service learns the authority at the top and what has been
@@ -1139,6 +1164,19 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    role needs.  The delivery agent never receives the patient's medical
    history, the insurer never sees unrelated deliveries, and the records
    that the law requires stay with the parties that must keep them.
+
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 21]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 6.  The Reference Implementations
 
@@ -1168,16 +1206,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       commitments and marks, build the lists, sign the roots, and append
       each signed root to a public log.
 
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 21]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    *  Test vectors in JSON, including presentations that must be
       rejected, so that anyone can check that another implementation, in
       any language or proof system, agrees with these.
@@ -1199,6 +1227,13 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    1.  Find your problem in Appendix C or in Table 1, and pick the
        recipe it names.
 
+
+
+Drake                     Expires 18 June 2027                 [Page 22]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    2.  Install the verifier library from npm or PyPI; both use the
        package name airs-zero-knowledge-privacy-recipes.
 
@@ -1214,25 +1249,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
        what your decision needs, and nothing else.
 
    In a web service the call for R1 looks like this:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 22]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
 
    const outcome = await verify_scoped_nickname_presentation({
      presentation: request_body_json,
@@ -1260,6 +1276,20 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       1id.com (https://1id.com), operated by Chris Drake.  The
       implementation is the repository of Section 6.
 
+
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 23]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    Maturity
       Alpha.  Release 0.1.0 implements this revision of the document.
       R1 to R4, R6, R7, and R8 have test vectors and a passing test
@@ -1285,7 +1315,33 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 23]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 24]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1341,7 +1397,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 24]
+Drake                     Expires 18 June 2027                 [Page 25]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1397,7 +1453,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 25]
+Drake                     Expires 18 June 2027                 [Page 26]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1453,7 +1509,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 26]
+Drake                     Expires 18 June 2027                 [Page 27]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1496,6 +1552,10 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
               DOI 10.17487/RFC9591, June 2024,
               <https://www.rfc-editor.org/info/rfc9591>.
 
+   [RFC9896]  Rossi, A., Brownlee, N., Mahoney, J., and M. Thomson, "SVG
+              in RFCs", RFC 9896, DOI 10.17487/RFC9896, January 2026,
+              <https://www.rfc-editor.org/info/rfc9896>.
+
    [RFC9901]  Fett, D., Yasuda, K., and B. Campbell, "Selective
               Disclosure for JSON Web Tokens", RFC 9901,
               DOI 10.17487/RFC9901, November 2025,
@@ -1505,11 +1565,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 27]
+Drake                     Expires 18 June 2027                 [Page 28]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1565,7 +1621,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 28]
+Drake                     Expires 18 June 2027                 [Page 29]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1621,7 +1677,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 29]
+Drake                     Expires 18 June 2027                 [Page 30]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1677,7 +1733,7 @@ Appendix A.  A Worked Example
 
 
 
-Drake                     Expires 18 June 2027                 [Page 30]
+Drake                     Expires 18 June 2027                 [Page 31]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1733,7 +1789,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 31]
+Drake                     Expires 18 June 2027                 [Page 32]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1789,7 +1845,7 @@ Appendix B.  What Each Proof States
 
 
 
-Drake                     Expires 18 June 2027                 [Page 32]
+Drake                     Expires 18 June 2027                 [Page 33]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1845,7 +1901,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 33]
+Drake                     Expires 18 June 2027                 [Page 34]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1901,7 +1957,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 34]
+Drake                     Expires 18 June 2027                 [Page 35]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1957,7 +2013,7 @@ Appendix C.  Bureaucracy as a Feature: Application Directory
 
 
 
-Drake                     Expires 18 June 2027                 [Page 35]
+Drake                     Expires 18 June 2027                 [Page 36]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -2013,7 +2069,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 36]
+Drake                     Expires 18 June 2027                 [Page 37]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -2069,7 +2125,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 37]
+Drake                     Expires 18 June 2027                 [Page 38]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -2125,7 +2181,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 38]
+Drake                     Expires 18 June 2027                 [Page 39]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -2181,7 +2237,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 39]
+Drake                     Expires 18 June 2027                 [Page 40]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -2237,7 +2293,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 40]
+Drake                     Expires 18 June 2027                 [Page 41]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -2293,7 +2349,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 41]
+Drake                     Expires 18 June 2027                 [Page 42]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -2305,16 +2361,18 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
                      Table 4: Application directory
 
-   The icons are those of Lucide [LUCIDE], with only their size and
-   color set, used under the ISC License: Copyright (c) for portions of
-   Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
-   All other copyright (c) for Lucide are held by Lucide Contributors
-   2022.  Permission to use, copy, modify, and/or distribute this
-   software for any purpose with or without fee is hereby granted,
-   provided that the above copyright notice and this permission notice
-   appear in all copies.  The last paragraph of the license, a
-   disclaimer of warranty, is in the XML source of this document and
-   with the icons at [LUCIDE].
+   RFCs may include drawings that help explain a concept, as long as the
+   text does not depend on them [RFC9896]; every row above is fully
+   described in words as well.  The icons are those of Lucide [LUCIDE],
+   with only their size and color set, used under the ISC License:
+   Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022
+   as part of Feather (MIT).  All other copyright (c) for Lucide are
+   held by Lucide Contributors 2022.  Permission to use, copy, modify,
+   and/or distribute this software for any purpose with or without fee
+   is hereby granted, provided that the above copyright notice and this
+   permission notice appear in all copies.  The last paragraph of the
+   license, a disclaimer of warranty, is in the XML source of this
+   document and with the icons at [LUCIDE].
 
 Appendix D.  What Might Need Protecting: Index by Attribute
 
@@ -2344,16 +2402,16 @@ Appendix D.  What Might Need Protecting: Index by Attribute
    +--------------------------------------+----------------------------+
    | Health, diagnoses, treatments,       | R7, R9, R10, R14           |
    | disability, and clinical records     |                            |
-   +--------------------------------------+----------------------------+
-   | Finances, balances, income, debt,    | R8, R9, R13, R14           |
 
 
 
-Drake                     Expires 18 June 2027                 [Page 42]
+Drake                     Expires 18 June 2027                 [Page 43]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
+   +--------------------------------------+----------------------------+
+   | Finances, balances, income, debt,    | R8, R9, R13, R14           |
    | assets, and claims                   |                            |
    +--------------------------------------+----------------------------+
    | Employment, training,                | R2, R7, R9                 |
@@ -2403,6 +2461,4 @@ Author's Address
 
 
 
-
-
-Drake                     Expires 18 June 2027                 [Page 43]
+Drake                     Expires 18 June 2027                 [Page 44]

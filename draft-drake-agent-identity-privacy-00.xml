@@ -239,71 +239,82 @@
         <name>What This Makes Possible</name>
         <t>
           <xref target="paradox-table"/> lists what a Relying Party can
-          do.  Each row pairs a demand with a "without" that seems to
-          contradict it.  <xref target="how"/> explains the ideas that
+          do.  Each row pairs something a service wants to do with the
+          neat trick that makes it possible, and each trick seems to
+          contradict the goal at first sight.  <xref target="how"/> explains the ideas that
           resolve the contradictions, and <xref target="recipes"/> gives
           a recipe for each row.
         </t>
         <table anchor="paradox-table">
-          <name>What a service can do, and what it need not learn</name>
+          <name>What a service can do, and the neat trick that makes it possible</name>
           <thead>
             <tr>
               <th>A service can</th>
-              <th>Without having to</th>
+              <th>Neat trick</th>
               <th>Recipe</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>recognize a returning agent</td>
-              <td>tell that another service sees the same agent</td>
+              <td>Each service sees a different nickname for the agent, so
+              services cannot compare notes about it.</td>
               <td>R1</td>
             </tr>
             <tr>
               <td>check that an agent qualifies</td>
-              <td>learn which agent it is</td>
+              <td>The agent proves that it is on a list of qualified agents,
+              and the service never learns which one it is.</td>
               <td>R2</td>
             </tr>
             <tr>
               <td>admit each hardware unit once</td>
-              <td>learn whose unit it is</td>
+              <td>The service learns that the unit is new, and never learns
+              whose unit it is.</td>
               <td>R3</td>
             </tr>
             <tr>
               <td>hold an agent to a limit</td>
-              <td>learn who it is</td>
+              <td>The service counts the agent's uses, and never learns who
+              the agent is.</td>
               <td>R4</td>
             </tr>
             <tr>
               <td>refuse an agent that misbehaved elsewhere, or welcome
               one that behaved well</td>
-              <td>learn who it is, or where else it has been</td>
+              <td>A ban or a good mark follows the agent from service to
+              service, and nobody learns who it is or where else it has
+              been.</td>
               <td>R8</td>
             </tr>
             <tr>
               <td>rely on a fact, such as a license, an insurance cover,
               or an age</td>
-              <td>see the documents behind it, or learn who is
-              asking</td>
+              <td>A proof of the fact replaces the documents behind it, and
+              whoever vouches for the fact never learns who relied on
+              it.</td>
               <td>R7,
               R9,
               R10</td>
             </tr>
             <tr>
               <td>let a robot's neighbors recognize it</td>
-              <td>let strangers follow it</td>
+              <td>Neighbors recognize the robot by a badge that keeps
+              changing, so strangers cannot follow it.</td>
               <td>R6</td>
             </tr>
             <tr>
               <td>keep a way to reach whoever stands behind a harmful
               agent</td>
-              <td>know that party in advance</td>
+              <td>A sealed way to reach the party is kept, and nobody has to
+              know who that party is until it is needed.</td>
               <td>R5</td>
             </tr>
             <tr>
               <td>count a vote, collect an approval, or check delegated
               authority</td>
-              <td>learn who took part</td>
+              <td>The count, the approval, or the check comes out right,
+              and nobody learns who took part.</td>
               <td>R11 to
               R15</td>
             </tr>
@@ -322,9 +333,12 @@
           shown; in the recipes, the party that keeps the list never
           sees a presentation, and a zero-knowledge proof gives it
           nothing that says which entry was used.  And those tools
-          cannot express "once per hardware unit", "a limit that
-          enforces itself", or "a ban that follows an agent from one
-          service to another without anyone learning who it is".
+          cover only one job, keeping services from comparing notes.
+          They cannot make a service admit each physical machine just
+          once, they cannot make a limit enforce itself, and they
+          cannot carry a ban from one service to another without
+          anyone learning who the agent is.  The recipes do all three
+          (R3, R4, and R8).
         </t>
       </section>
 
@@ -1700,6 +1714,7 @@ remember_agent_by_nickname(outcome.nickname);
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9458.xml"/>
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9576.xml"/>
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9591.xml"/>
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9896.xml"/>
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml/reference.RFC.9901.xml"/>
 
       <reference anchor="I-D.drake-agent-identity-registry">
@@ -2731,7 +2746,10 @@ remember_agent_by_nickname(outcome.nickname);
         </tbody>
       </table>
       <t>
-        The icons are those of Lucide <xref target="LUCIDE"/>, with
+        RFCs may include drawings that help explain a concept, as long
+        as the text does not depend on them <xref target="RFC9896"/>;
+        every row above is fully described in words as well.  The icons
+        are those of Lucide <xref target="LUCIDE"/>, with
         only their size and color set, used under the ISC License:
         Copyright (c) for portions of Lucide are held by Cole Bemis
         2013-2022 as part of Feather (MIT).  All other copyright (c)

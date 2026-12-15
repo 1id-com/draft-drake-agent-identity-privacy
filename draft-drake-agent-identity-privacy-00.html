@@ -49,7 +49,7 @@
         anything about cryptography.
        
     " name="description">
-<meta content="xml2rfc 3.32.0" name="generator">
+<meta content="xml2rfc 3.31.0" name="generator">
 <meta content="privacy" name="keyword">
 <meta content="zero-knowledge" name="keyword">
 <meta content="zk-SNARK" name="keyword">
@@ -61,18 +61,18 @@
 <meta content="AIRS" name="keyword">
 <meta content="draft-drake-agent-identity-privacy-00" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.32.0
-    Python 3.11.14
-    ConfigArgParse 1.7.5
+  xml2rfc 3.31.0
+    Python 3.9.18
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
-    Jinja2 3.1.6
-    lxml 6.0.2
-    platformdirs 4.5.0
-    pycountry 26.2.16
-    PyYAML 6.0.3
-    requests 2.32.5
-    wcwidth 0.2.14
+    Jinja2 3.1.4
+    lxml 6.1.3
+    platformdirs 4.2.1
+    pycountry 24.6.1
+    PyYAML 5.4.1
+    requests 2.25.1
+    wcwidth 0.9.4
 -->
 <link href="draft-drake-agent-identity-privacy-00.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1605,74 +1605,85 @@ li > p:last-of-type:only-child {
         </h3>
 <p id="section-1.2-1">
           <a href="#paradox-table" class="auto internal xref">Table 1</a> lists what a Relying Party can
-          do.  Each row pairs a demand with a "without" that seems to
-          contradict it.  <a href="#how" class="auto internal xref">Section 2</a> explains the ideas that
+          do.  Each row pairs something a service wants to do with the
+          neat trick that makes it possible, and each trick seems to
+          contradict the goal at first sight.  <a href="#how" class="auto internal xref">Section 2</a> explains the ideas that
           resolve the contradictions, and <a href="#recipes" class="auto internal xref">Section 5</a> gives
           a recipe for each row.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
-<span id="name-what-a-service-can-do-and-w"></span><div id="paradox-table">
+<span id="name-what-a-service-can-do-and-t"></span><div id="paradox-table">
 <table class="center" id="table-1">
           <caption>
 <a href="#table-1" class="selfRef">Table 1</a>:
-<a href="#name-what-a-service-can-do-and-w" class="selfRef">What a service can do, and what it need not learn</a>
+<a href="#name-what-a-service-can-do-and-t" class="selfRef">What a service can do, and the neat trick that makes it possible</a>
           </caption>
 <thead>
             <tr>
               <th class="text-left" rowspan="1" colspan="1">A service can</th>
-              <th class="text-left" rowspan="1" colspan="1">Without having to</th>
+              <th class="text-left" rowspan="1" colspan="1">Neat trick</th>
               <th class="text-left" rowspan="1" colspan="1">Recipe</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">recognize a returning agent</td>
-              <td class="text-left" rowspan="1" colspan="1">tell that another service sees the same agent</td>
+              <td class="text-left" rowspan="1" colspan="1">Each service sees a different nickname for the agent, so
+              services cannot compare notes about it.</td>
               <td class="text-left" rowspan="1" colspan="1">R1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">check that an agent qualifies</td>
-              <td class="text-left" rowspan="1" colspan="1">learn which agent it is</td>
+              <td class="text-left" rowspan="1" colspan="1">The agent proves that it is on a list of qualified agents,
+              and the service never learns which one it is.</td>
               <td class="text-left" rowspan="1" colspan="1">R2</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">admit each hardware unit once</td>
-              <td class="text-left" rowspan="1" colspan="1">learn whose unit it is</td>
+              <td class="text-left" rowspan="1" colspan="1">The service learns that the unit is new, and never learns
+              whose unit it is.</td>
               <td class="text-left" rowspan="1" colspan="1">R3</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">hold an agent to a limit</td>
-              <td class="text-left" rowspan="1" colspan="1">learn who it is</td>
+              <td class="text-left" rowspan="1" colspan="1">The service counts the agent's uses, and never learns who
+              the agent is.</td>
               <td class="text-left" rowspan="1" colspan="1">R4</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">refuse an agent that misbehaved elsewhere, or welcome
               one that behaved well</td>
-              <td class="text-left" rowspan="1" colspan="1">learn who it is, or where else it has been</td>
+              <td class="text-left" rowspan="1" colspan="1">A ban or a good mark follows the agent from service to
+              service, and nobody learns who it is or where else it has
+              been.</td>
               <td class="text-left" rowspan="1" colspan="1">R8</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">rely on a fact, such as a license, an insurance cover,
               or an age</td>
-              <td class="text-left" rowspan="1" colspan="1">see the documents behind it, or learn who is
-              asking</td>
+              <td class="text-left" rowspan="1" colspan="1">A proof of the fact replaces the documents behind it, and
+              whoever vouches for the fact never learns who relied on
+              it.</td>
               <td class="text-left" rowspan="1" colspan="1">R7,
               R9,
               R10</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">let a robot's neighbors recognize it</td>
-              <td class="text-left" rowspan="1" colspan="1">let strangers follow it</td>
+              <td class="text-left" rowspan="1" colspan="1">Neighbors recognize the robot by a badge that keeps
+              changing, so strangers cannot follow it.</td>
               <td class="text-left" rowspan="1" colspan="1">R6</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">keep a way to reach whoever stands behind a harmful
               agent</td>
-              <td class="text-left" rowspan="1" colspan="1">know that party in advance</td>
+              <td class="text-left" rowspan="1" colspan="1">A sealed way to reach the party is kept, and nobody has to
+              know who that party is until it is needed.</td>
               <td class="text-left" rowspan="1" colspan="1">R5</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">count a vote, collect an approval, or check delegated
               authority</td>
-              <td class="text-left" rowspan="1" colspan="1">learn who took part</td>
+              <td class="text-left" rowspan="1" colspan="1">The count, the approval, or the check comes out right,
+              and nobody learns who took part.</td>
               <td class="text-left" rowspan="1" colspan="1">R11 to
               R15</td>
             </tr>
@@ -1692,9 +1703,12 @@ li > p:last-of-type:only-child {
           shown; in the recipes, the party that keeps the list never
           sees a presentation, and a zero-knowledge proof gives it
           nothing that says which entry was used.  And those tools
-          cannot express "once per hardware unit", "a limit that
-          enforces itself", or "a ban that follows an agent from one
-          service to another without anyone learning who it is".<a href="#section-1.2-3" class="pilcrow">¶</a></p>
+          cover only one job, keeping services from comparing notes.
+          They cannot make a service admit each physical machine just
+          once, they cannot make a limit enforce itself, and they
+          cannot carry a ban from one service to another without
+          anyone learning who the agent is.  The recipes do all three
+          (R3, R4, and R8).<a href="#section-1.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="reading">
@@ -3133,6 +3147,10 @@ remember_agent_by_nickname(outcome.nickname);
       <dd>
 <span class="refAuthor">Connolly, D.</span>, <span class="refAuthor">Komlo, C.</span>, <span class="refAuthor">Goldberg, I.</span>, and <span class="refAuthor">C. A. Wood</span>, <span class="refTitle">"The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures"</span>, <span class="seriesInfo">RFC 9591</span>, <span class="seriesInfo">DOI 10.17487/RFC9591</span>, <time datetime="2024-06" class="refDate">June 2024</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9591">https://www.rfc-editor.org/info/rfc9591</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC9896">[RFC9896]</dt>
+      <dd>
+<span class="refAuthor">Rossi, A.</span>, <span class="refAuthor">Brownlee, N.</span>, <span class="refAuthor">Mahoney, J.</span>, and <span class="refAuthor">M. Thomson</span>, <span class="refTitle">"SVG in RFCs"</span>, <span class="seriesInfo">RFC 9896</span>, <span class="seriesInfo">DOI 10.17487/RFC9896</span>, <time datetime="2026-01" class="refDate">January 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9896">https://www.rfc-editor.org/info/rfc9896</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC9901">[RFC9901]</dt>
       <dd>
 <span class="refAuthor">Fett, D.</span>, <span class="refAuthor">Yasuda, K.</span>, and <span class="refAuthor">B. Campbell</span>, <span class="refTitle">"Selective Disclosure for JSON Web Tokens"</span>, <span class="seriesInfo">RFC 9901</span>, <span class="seriesInfo">DOI 10.17487/RFC9901</span>, <time datetime="2025-11" class="refDate">November 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9901">https://www.rfc-editor.org/info/rfc9901</a>&gt;</span>. </dd>
@@ -4093,7 +4111,10 @@ remember_agent_by_nickname(outcome.nickname);
       </table>
 </div>
 <p id="appendix-C-3">
-        The icons are those of Lucide <span>[<a href="#LUCIDE" class="cite xref">LUCIDE</a>]</span>, with
+        RFCs may include drawings that help explain a concept, as long
+        as the text does not depend on them <span>[<a href="#RFC9896" class="cite xref">RFC9896</a>]</span>;
+        every row above is fully described in words as well.  The icons
+        are those of Lucide <span>[<a href="#LUCIDE" class="cite xref">LUCIDE</a>]</span>, with
         only their size and color set, used under the ISC License:
         Copyright (c) for portions of Lucide are held by Cole Bemis
         2013-2022 as part of Feather (MIT).  All other copyright (c)
