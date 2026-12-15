@@ -23,18 +23,6 @@
   comprehension, and should otherwise link to the canonical definition.
 -->
 <!--
-  BEFORE SUBMISSION (then delete this comment and every REPO-CLAIM comment
-  in this file).  This draft describes the open-source reference repository
-  in the present tense, so the repository must exist, and must match
-  Section 6 and Appendices A and B, on the day this draft is submitted.
-  Each statement that depends on the repository is marked by a REPO-CLAIM
-  comment with a number (RC-01 and so on).  Every number is listed, with
-  the evidence that makes it true, in
-  draft-drake-agent-identity-privacy-00_REPO_CONTRACT.md in this folder.
-  The values in Appendix A must be replaced by the real output of the
-  repository's demonstration.
--->
-<!--
   submissionType is deliberately not set: RFC 7991 section 2.45.12 makes
   "IETF" the default.  Writing it out makes the Datatracker's idnits3
   report SUBMISSION_TYPE_UNEXPECTED for any draft that has no stream there
@@ -156,9 +144,10 @@
       <t>
         The trick is a handful of ideas, each simple enough to explain
         with a story: a sealed fingerprint, a tamper-sealed guest list,
-        a nickname for every occasion, a zero-knowledge proof (told as
-        the cave story), a self-enforcing tripwire, a lockbox with a
-        receipt, and a rotating badge.  This document explains each in
+        a nickname for every occasion, a zero-knowledge proof (proving
+        that you know a secret without revealing it), a self-enforcing
+        tripwire, a lockbox with a receipt, and a rotating badge.  This
+        document explains each in
         everyday terms, as a recipe that a Relying Party (any service
         that checks an identifier) can follow, and points to
         open-source reference implementations.  Its application
@@ -196,7 +185,7 @@
         </t>
         <aside>
           <t>
-            Two clubs have never heard of each other.  Each member holds
+            Two clubs have no dealings with each other.  Each member holds
             a secret card.  At the door a member shows a stamped slip
             that says only "member in good standing" and carries a fresh
             ticket number.  Nobody can trace the number back to the card,
@@ -208,12 +197,15 @@
             that night's ticket number to a public noticeboard:
             "7f3a: not welcome."  Nobody can tell whose ticket 7f3a
             was, and Club A has never learned a name to go with it.
-            From then on, everyone who enters any club
-            that reads the board proves at the door that none of the
+            From then on, everyone who enters a club
+            that heeds the board proves at the door that none of the
             numbers on it is theirs.  The owner of 7f3a cannot make that
             proof.  Everyone else can, and shows nothing but success.
+            The door checks the proof against the board's tamper seal,
+            so a member cannot slip in by pretending that the notice
+            was never pinned up.
             So both clubs turn the troublemaker away.  Club B has never
-            heard of Club A, nobody has learned a name, and the keeper
+            dealt with Club A, nobody has learned a name, and the keeper
             of the noticeboard has no idea who comes and goes.
           </t>
           <t>
@@ -227,9 +219,9 @@
           </t>
         </aside>
         <t>
-          What makes the bans stick is the permanent identifier.  A
-          list that counts or bans admits one entry for each physical
-          anchor (<xref target="scarcity"/>), so an agent that is turned
+          What makes the bans stick is the permanent identifier.  At
+          the higher trust tiers a list admits one entry for each
+          physical anchor (<xref target="scarcity"/>), so an agent that is turned
           away cannot cheaply come back as a stranger, and nobody had
           to learn its name to make that so.
         </t>
@@ -258,41 +250,42 @@
             <tr>
               <td>recognize a returning agent</td>
               <td>Each service sees a different nickname for the agent, so
-              services cannot compare notes about it.</td>
+              the nicknames give services no way to compare notes about
+              it.</td>
               <td>R1</td>
             </tr>
             <tr>
               <td>check that an agent qualifies</td>
               <td>The agent proves that it is on a list of qualified agents,
-              and the service never learns which one it is.</td>
+              and nothing in the proof says which one it is.</td>
               <td>R2</td>
             </tr>
             <tr>
               <td>admit each hardware unit once</td>
-              <td>The service learns that the unit is new, and never learns
-              whose unit it is.</td>
+              <td>The service learns that the unit is new, and nothing in
+              the proof says whose unit it is.</td>
               <td>R3</td>
             </tr>
             <tr>
               <td>hold an agent to a limit</td>
-              <td>The service counts the agent's uses, and never learns who
-              the agent is.</td>
+              <td>The service counts the agent's uses, and nothing in the
+              proofs says who the agent is.</td>
               <td>R4</td>
             </tr>
             <tr>
               <td>refuse an agent that misbehaved elsewhere, or welcome
               one that behaved well</td>
               <td>A ban or a good mark follows the agent from service to
-              service, and nobody learns who it is or where else it has
-              been.</td>
+              service, and nothing in the proof says who the agent is or
+              where else it has been.</td>
               <td>R8</td>
             </tr>
             <tr>
               <td>rely on a fact, such as a license, an insurance cover,
               or an age</td>
               <td>A proof of the fact replaces the documents behind it, and
-              whoever vouches for the fact never learns who relied on
-              it.</td>
+              the check itself does not tell whoever vouches for the
+              fact who relied on it.</td>
               <td>R7,
               R9,
               R10</td>
@@ -300,7 +293,8 @@
             <tr>
               <td>let a robot's neighbors recognize it</td>
               <td>Neighbors recognize the robot by a badge that keeps
-              changing, so strangers cannot follow it.</td>
+              changing, so strangers cannot use the badge to follow
+              it.</td>
               <td>R6</td>
             </tr>
             <tr>
@@ -314,7 +308,7 @@
               <td>count a vote, collect an approval, or check delegated
               authority</td>
               <td>The count, the approval, or the check comes out right,
-              and nobody learns who took part.</td>
+              and nothing in the proofs says who took part.</td>
               <td>R11 to
               R15</td>
             </tr>
@@ -421,8 +415,10 @@
           A tier describes the evidence behind a key, not the reputation
           or trustworthiness of the agent that holds it
           <xref target="I-D.drake-agent-identity-registry"/>.  "Agent"
-          includes robots.  Other terms are defined where they first
-          appear, in italics.
+          includes robots.  R1 to R15 are the recipes of
+          <xref target="recipes"/>; the problem statement numbers its
+          own requirements separately.  Other terms are defined where
+          they first appear, in italics.
         </t>
       </section>
     </section>
@@ -506,12 +502,13 @@
             one.  The Relying Party needs to know that the nickname
             was made by an agent that is genuinely on the list.  A
             zero-knowledge proof provides exactly that, and nothing
-            more.  The classic picture is a ring-shaped cave with a
-            locked door across the middle
-            <xref target="QG89"/>.  The prover walks in by one path,
+            more.  The classic picture, from a paper that explains the
+            idea to children <xref target="QG89"/>, is a ring-shaped
+            cave with a door across the middle that opens only to a
+            magic word.  The prover walks in by one path,
             out of the verifier's sight, and the verifier then calls
             out which path to come back by.  A prover who knows the
-            word that opens the door can always do it.  A prover who
+            word can always do it.  A prover who
             does not know it succeeds only by luck, half the time, so
             after enough rounds the verifier is convinced, yet has
             learned nothing about the word.  A <em>zk-SNARK</em> is the
@@ -652,7 +649,6 @@
               Level B for ECDSA P-256 keys and, marked experimental, for
               the RSA-2048 key of the sovereign tier
               <xref target="I-D.drake-agent-identity-registry"/>.
-              <!-- REPO-CLAIM RC-24: the repository provides Level B (the hardware-key proof of Appendix B) for ECDSA P-256 keys, and for the RSA-2048 sovereign-tier key marked experimental. -->
             </t>
           </dd>
         </dl>
@@ -661,7 +657,11 @@
       <section anchor="scarcity">
         <name>Why Start From a Permanent Identity</name>
         <t>
-          Unlinkability must not mean resettability.  A service that
+          Suppose a ticket office sells each customer one ticket, and
+          can tell customers apart only by the accounts they open.  One
+          agent can open a thousand accounts, so the limit means
+          nothing.  Unlinkability must not mean resettability.  A
+          service that
           bans an agent, limits it, or counts it once is counting on the
           agent being unable to become someone new.  A system without an
           anchor for that must either let a banned user return under a
@@ -731,22 +731,29 @@
             its commitment, and sends the commitment to the publisher,
             authenticated by the proof of possession that AIRS already
             defines (<xref target="RFC9421"/> signatures under the
-            agent's enrolled key).  The secret never leaves the
-            machine.
+            agent's enrolled key, covering the list and the
+            commitment).  The secret never leaves the machine.
           </li>
           <li>
             The publisher checks that the agent qualifies for the list
-            (for a trust-tier list, by the tier that the agent's
-            Registrar asserts) and that the list has no entry for that
-            canonical identifier.  It adds the commitment (for a list
+            and that the list has no entry for that canonical
+            identifier.  For a trust-tier list, it checks the tier of
+            the binding that the agent has just used, which the
+            credential carries as <tt>aid.trust_tier</tt>, and not the
+            public summary <tt>maxActiveTrustTier</tt>
+            <xref target="I-D.drake-agent-identity-resolution"/>.  It
+            adds the commitment (for a list
             that supports R5 or
             Level B, combined with the identifier and the operational
             key that it has authenticated, as
-            <xref target="app-statements"/> describes), builds and signs
-            the new root, and appends it to its public log.  It
+            <xref target="app-statements"/> describes), builds the new
+            root, signs it together with the list's name, version,
+            number of entries, and time of issue, and appends it to its
+            public log.  It
             records which identifier stands behind each entry, which
             is how it keeps to one entry per identifier and removes
-            the entries of revoked identifiers.  It does not publish
+            the entry of an identifier that stops qualifying for the
+            list.  It does not publish
             that record.
           </li>
           <li>
@@ -762,7 +769,6 @@
           Every recipe works only if its user follows these rules.
           The reference implementations enforce the ones that software
           can enforce.
-          <!-- REPO-CLAIM RC-21: rules 1 to 5 and 7 are each enforced in code and each has a test; rule 6 is the Relying Party's own behavior. -->
         </t>
         <ol>
           <li>
@@ -773,14 +779,18 @@
             never from a value that the Relying Party supplies.
             Otherwise a hostile Relying Party could learn the agent's
             nickname at another service by naming that service's
-            scope.
-            <!-- REPO-CLAIM RC-09: the prover derives the scope from the authenticated origin and has no way to accept a scope from the verifier. -->
+            scope.  Servers that enforce one limit together should
+            answer under one authenticated origin, so that they all
+            derive the same scope.
           </li>
           <li>
             <strong>Every presentation answers a fresh
             challenge.</strong>  The Relying Party accepts a
             presentation only for the random challenge it has just
-            sent.  The proof covers the challenge, so a recorded
+            sent.  It makes each challenge for one session and one
+            requested action, and accepts it only once, recording that
+            use in the same step as its decision.  The proof covers
+            the challenge, so a recorded
             presentation is useless to anyone else and cannot be
             forwarded to another Relying Party.  Where there is no
             live exchange, as in email, bind the presentation to the
@@ -796,7 +806,6 @@
             each extra list it asks about narrows the crowd.  The
             reference prover and verifier both enforce a configurable
             minimum, 100 by default.
-            <!-- REPO-CLAIM RC-08: prover and verifier both enforce a configurable minimum list size, default 100. -->
           </li>
           <li>
             <strong>Use the newest root, accept a short window.</strong>
@@ -807,7 +816,6 @@
             a list stops being accepted within that window.  Marks
             lists (R8) follow the
             same rule.
-            <!-- REPO-CLAIM RC-20: the verifier's default maximum root age is 86400 seconds, and the prover always proves against the newest root it holds. -->
           </li>
           <li>
             <strong>Use one secret per list.</strong>  Lists are
@@ -817,15 +825,16 @@
             Proofs from different lists therefore cannot be tied
             together; a Relying Party that needs two properties at
             once should ask a publisher for a list that carries both.
-            <!-- REPO-CLAIM RC-19: the reference agent creates a separate secret for each list. -->
           </li>
           <li>
             <strong>Keep only what the decision needs.</strong>  Store
             the nickname, the list, and the decision, not the proof.
             A proof does not hide the network address, the time, a
-            typed account name, or anything else the agent says, and
+            typed account name, a client certificate, a tracking
+            header, or anything else the agent says or sends, and
             each can re-link visits, so do not collect them next to
-            the nickname unless the decision needs them.  An agent
+            the nickname unless the decision needs them, and check the
+            logs and error reports too.  An agent
             that must hide its network address should use a relay,
             for example Oblivious HTTP <xref target="RFC9458"/>.
           </li>
@@ -839,7 +848,6 @@
             never in a log or an unprotected backup; the reference
             implementations seal it at rest to a hardware key where
             one is available.
-            <!-- REPO-CLAIM RC-16: the reference agent seals the secret at rest to a hardware key where one is available. -->
           </li>
         </ol>
       </section>
@@ -945,7 +953,10 @@
           agent replace a lost secret gives the same unit one nickname
           before the replacement and another after it, so a campaign
           that needs strict counting should ask the publisher about
-          its replacement policy first.
+          its replacement policy first.  An agent can avoid the gap by
+          restoring the same secret from a protected backup, and a
+          publisher can close it by keeping a replacement entry off the
+          campaign's list until the campaign ends.
         </t>
       </section>
 
@@ -971,14 +982,15 @@
           ticket, and the repeat is refused.  The limit is fixed when
           the agent joins, so a publisher offers one list for each
           limit, for example ten uses per minute.
-          <!-- REPO-CLAIM RC-25: the R4 circuit is the relation of Appendix B (numbered tickets, and the tripwire whose line passes through a key made for one scope and one period); a test shows that two shares reveal that key and that the key cannot be used to make a valid proof. -->
         </t>
         <t>
           <strong>Notes.</strong>  Where many servers answer for one
           service and cannot compare ticket lists at once, add the
           tripwire (<xref target="how"/>): each use also carries one
-          point on a line, so a reused ticket gives a second point,
-          which reveals a key that is good only for this service and
+          point on a line, placed by the service's own fresh challenge
+          so that the agent cannot choose it.  A reused ticket then
+          gives a second point, which reveals a key that is good only
+          for this service and
           this period.  The Relying Party can then refuse every ticket
           that agent could make for the rest of the period.  That key
           cannot be used to present as the agent, because every proof
@@ -1007,7 +1019,8 @@
           Relying Party cannot open the box.  If the agent does serious
           harm, the Relying Party sends the box and its evidence to the
           Disclosure Agent, who opens it only if the conditions it has
-          published are met.  The identifier then leads, by AIRS
+          published are met, and records each opening.  The identifier
+          then leads, by AIRS
           resolution
           <xref target="I-D.drake-agent-identity-resolution"/>, to the
           agent's current Registrar, and to whatever process that
@@ -1022,7 +1035,10 @@
           agent's Registrar, an independent notary, or, which is the
           form this recipe recommends, several parties each holding a
           share of one key, so that no single party can open a box
-          alone.  The Disclosure Agent publishes the conditions; the
+          alone.  That key exists only for this recipe; it is not an
+          escrow or succession key of the registry
+          <xref target="I-D.drake-agent-identity-registry"/>.  The
+          Disclosure Agent publishes the conditions; the
           Relying Party and the agent each decide whether they are
           acceptable, and an agent that does not accept a Relying
           Party's policy does not use that Relying Party.  The seal
@@ -1053,7 +1069,6 @@
           R1 or
           R2 presentation
           instead of relying on the tag.
-          <!-- REPO-CLAIM RC-15: the tag is the first 16 octets of HMAC-SHA-256 over the period number, with test vectors. -->
         </t>
         <t>
           <strong>Notes.</strong>  The robot shares the tag key only
@@ -1120,10 +1135,12 @@
           Relying Party's scope, and the challenge, and proves that it
           was.  The Relying Party keeps the ticket.  Afterwards it can
           ask the list's Mark Publisher to post a <em>mark</em> beside
-          that ticket: a signed note that says how much good or bad it
-          is worth, what for, and who is saying so.  The Mark Publisher
+          that ticket: a signed note that says how much it counts, what
+          for, and who is saying so.  The Mark Publisher
           publishes the marks as a list with a signed root, like any
-          other list.  Nobody can tell whose ticket a mark is, because
+          other list.  Bad marks and good marks go on separate lists,
+          so that praise can never cancel a ban.  Nobody can tell
+          whose ticket a mark is, because
           nobody can tell whose ticket any ticket is.
         </t>
         <t>
@@ -1138,13 +1155,12 @@
           chooses its own policy, meaning which issuers it trusts and
           the weight at which it refuses, and services with different
           policies can read the same list.  A policy that wants a good
-          record instead has the agent prove that its total reaches
+          record instead has the agent prove, against the list of good
+          marks, that its total reaches
           what the service asks.  A service that also wants to
           recognize returning agents asks for an
           R1 nickname in the
           same presentation.
-          <!-- REPO-CLAIM RC-22: the repository includes a Mark Publisher (authenticated mark intake, signed marks list with a root, expiry) and the R8 prover and verifier. -->
-          <!-- REPO-CLAIM RC-23: tests show that the owner of a bad mark cannot make a presentation that meets the policy, that other agents can, that two Relying Parties with different policies get different outcomes from one list, and that the presentation reveals neither the marks nor which of them are the agent's. -->
         </t>
         <ul>
           <li>
@@ -1175,8 +1191,19 @@
             named and held to account, let marks expire, and let an
             agent contest a mark that it owns: it can prove to the
             issuer that the mark is its own without showing anything
-            else.  <xref target="privacy"/> discusses the risks of
-            shared reputation.
+            else.  The Mark Publisher should take a mark only from an
+            authenticated issuer and only for that issuer's own scope,
+            and keep one mark for each ticket, so that one misdeed
+            counts once.  <xref target="privacy"/> discusses the risks
+            of shared reputation.
+          </li>
+          <li>
+            <strong>What a mark says.</strong>  Marks are public, so a
+            mark should say no more than it must.  Use a random
+            challenge that holds no account or message detail (for
+            mail, one that has nothing to do with the message or its
+            recipient), one scope for the whole service, and a reason
+            taken from a short published list.
           </li>
           <li>
             <strong>Precedent.</strong>  The idea is that of
@@ -1235,7 +1262,9 @@
           about the agent that is present, without revealing the
           binding.  Showing two valid credentials side by side proves
           nothing about this: the proof has to tie them to the same
-          hidden value.
+          hidden value.  The tie means something only if each issuer
+          checked, when it issued its credential, that the binding
+          belongs to the agent that the credential is about.
         </t>
       </section>
 
@@ -1248,10 +1277,16 @@
           voted, and anyone should be able to check the count.
         </t>
         <t>
-          <strong>How.</strong>  Eligibility and one vote each come from
-          R3, with a scope that
-          names this ballot: a second ballot from the same voter has the
-          same nickname and is refused.  The ballot is encrypted to a
+          <strong>How.</strong>  The electoral authority acts as the
+          list's publisher and admits one entry for each voting right.
+          Where the voters are agents, R3 gives one right to each
+          physical unit.  Where they are people, the authority has to
+          check each person's eligibility, and that no person is
+          admitted twice, because an AIRS identity stands for a machine
+          and not for a person.  The duplicate check is R3's, with a
+          scope that names this ballot: a second ballot from the same
+          voting right has the same nickname and is refused.  The
+          ballot is encrypted to a
           tallying authority, or to several authorities that each hold a
           share of the key, with a proof that it is well formed; the
           authorities publish the count with a proof that it is correct.
@@ -1282,7 +1317,9 @@
           them signed <xref target="RFC9591"/>.  The first form hides
           the approvers from everyone who sees the proofs; the second
           hides which approvers signed from everyone who sees only the
-          signature.
+          signature.  The approvers' list must admit one entry for each
+          independent party, because a party that held several entries
+          could approve alone.
         </t>
       </section>
 
@@ -1317,7 +1354,9 @@
           and without the record being altered in the meantime.
         </t>
         <t>
-          <strong>How.</strong>  The party commits to the record, and a
+          <strong>How.</strong>  The party commits to the record, with a
+          fresh random salt so that nobody can test a guess at the
+          record against the commitment, and a
           witness, such as a counter-signing service or a public log in
           the style of <xref target="RFC9162"/>, timestamps or logs the
           commitment.  Later the party proves a statement about the
@@ -1342,7 +1381,9 @@
           whether it may be passed on.  The agent proves that it holds a
           chain of such credentials from an authority the service
           accepts to the hidden binding behind its R1 or R2 entry (R10),
-          that every link is valid and unrevoked, and that the
+          that each link's delegate is the next link's delegator, that
+          every link except the last may be passed on, that every link
+          is valid and unrevoked, and that the
           intersection of what the links permit covers the requested
           action.  The service learns the authority at the top and what
           has been permitted; the parties in the middle stay hidden.
@@ -1382,8 +1423,6 @@
         README opens with the application directory of
         <xref target="app-directory"/>, each row linked to its recipe.
       </t>
-      <!-- REPO-CLAIM RC-01: the repository is public at the URL above under an open-source license, and its README links to this document. -->
-      <!-- REPO-CLAIM RC-27: the README opens with the application directory of Appendix C, and each row links to the directory of the recipes it names. -->
 
       <section anchor="repo-contents">
         <name>What the Repository Contains</name>
@@ -1396,7 +1435,6 @@
             agents, a verifier library for Relying Parties, and a test
             suite.  <xref target="app-statements"/> states what each
             circuit proves.
-            <!-- REPO-CLAIM RC-02: all eight recipe directories for R1 to R8 exist, named as listed in the contract, each holding the statement, prover, verifier, and tests. -->
           </li>
           <li>
             A directory for each of R9 to R15, holding a worked
@@ -1404,27 +1442,22 @@
             their own: each links the credential, token, voting, or
             signature library that the recipe names, and shows it
             working with an R1 or R2 presentation.
-            <!-- REPO-CLAIM RC-26: for each of R9 to R15 the repository holds a worked composition with a test (R9 to R15 add no circuit of their own beyond those of R1 to R8), and links the libraries that it composes. -->
           </li>
           <li>
             A List Publisher and a Mark Publisher: small services that
             admit commitments and marks, build the lists, sign the
             roots, and append each signed root to a public log.
-            <!-- REPO-CLAIM RC-03: the publisher service implements Joining a List steps 1 and 2 and the public root log. -->
-            <!-- REPO-CLAIM RC-14: the publisher refuses a second entry for the same canonical identifier on one list. -->
           </li>
           <li>
             Test vectors in JSON, including presentations that must be
             rejected, so that anyone can check that another
             implementation, in any language or proof system, agrees
             with these.
-            <!-- REPO-CLAIM RC-04: test vectors exist for every recipe of R1 to R8, include presentations that must be rejected, and are checked in CI. -->
           </li>
           <li>
             Proving and verification parameters for each circuit, with
             a record of where they came from and how to check them
             (<xref target="security"/>).
-            <!-- REPO-CLAIM RC-10: each parameter set has a provenance record and a verification script. -->
           </li>
           <li>
             A demonstration in which one agent visits two Relying
@@ -1433,12 +1466,10 @@
             Relying Party and each publisher received, so that the
             absence of any shared value can be seen rather than taken
             on trust.  <xref target="app-example"/> shows its output.
-            <!-- REPO-CLAIM RC-05: the demonstration exists, runs the two visits and the mark, and prints what each Relying Party and each publisher received. -->
           </li>
           <li>
             Libraries for JavaScript and TypeScript, which run in
             Node.js and in browsers, and for Python.
-            <!-- REPO-CLAIM RC-06: prover and verifier libraries exist for JavaScript and TypeScript and for Python and pass the same test vectors. -->
           </li>
         </ul>
       </section>
@@ -1454,7 +1485,6 @@
           <li>
             Install the verifier library from npm or PyPI; both use the
             package name <tt>airs-zero-knowledge-privacy-recipes</tt>.
-            <!-- REPO-CLAIM RC-17: the packages are published on npm and PyPI under the name shown. -->
           </li>
           <li>
             Choose the publishers whose lists you trust.  The library
@@ -1490,7 +1520,17 @@ if (!outcome.is_valid) {
 }
 remember_agent_by_nickname(outcome.nickname);
 ]]></sourcecode>
-        <!-- REPO-CLAIM RC-07: the function name, option names, and result fields in this example are the real API of the JavaScript verifier. -->
+        <t>
+          Before relying on the integration, test it with two agents
+          and two services.  At one service the same agent should get
+          the same nickname throughout a period, and at the other a
+          different one.  Read the complete requests and logs,
+          failures included, for anything that could link visits.  Then
+          replay a request, change its audience, and present an
+          expired root: each should be refused.  For R3 and R4, send
+          the same ticket to two servers at once and check that the
+          benefit is granted only once.
+        </t>
       </section>
 
       <section anchor="implementation-status" removeInRFC="true">
@@ -1515,8 +1555,6 @@ remember_agent_by_nickname(outcome.nickname);
           <dt>Contact</dt>
           <dd>cnd@1id.com</dd>
         </dl>
-        <!-- REPO-CLAIM RC-11: release 0.1.0 exists and implements revision 00; R1 to R4, R6, R7, R8 pass their suites in CI; R9 to R15 have worked compositions with tests; R5 and Level B for RSA keys are marked experimental. -->
-        <!-- REPO-CLAIM RC-18: the license of the repository is Apache-2.0 and every dependency license is compatible with it (see the contract for the GPL-3.0 tooling question). -->
       </section>
     </section>
 
@@ -1529,6 +1567,8 @@ remember_agent_by_nickname(outcome.nickname);
         pseudonymity techniques in the sense of Section 6.1.2 of that
         document.  <xref target="who-table"/> summarizes who learns
         what when the rules of <xref target="rules"/> are followed.
+        Each row is one role, and a party that holds several roles
+        learns what each of them learns.
       </t>
       <table anchor="who-table">
         <name>Who learns what</name>
@@ -1561,9 +1601,10 @@ remember_agent_by_nickname(outcome.nickname);
           </tr>
           <tr>
             <td>Mark Publisher (R8)</td>
-            <td>The marks it was sent, and who sent them</td>
-            <td>Which agent any ticket belongs to; whether, when, or
-            where any agent presented</td>
+            <td>The marks it was sent, each naming the issuing service,
+            its scope, and the visit's challenge, and who sent them</td>
+            <td>Which agent any ticket belongs to; anything about a
+            visit that was not marked</td>
           </tr>
           <tr>
             <td>Anyone who reads a list</td>
@@ -1603,7 +1644,10 @@ remember_agent_by_nickname(outcome.nickname);
         of what is known about the person out of its records.  The
         nickname identifies the agent at that service, not the person; a
         Relying Party that wants to tie the two together has to ask for
-        more than the recipes require.
+        more than the recipes require.  A service that keeps the
+        result of a check, and not the documents behind it, also has
+        less to protect, and less to lose, if its records are stolen or
+        leaked.
       </t>
       <t>
         A recipe controls only the values it defines.  A name typed
@@ -1621,9 +1665,12 @@ remember_agent_by_nickname(outcome.nickname);
         publish which issuers it trusts and what each kind of mark
         weighs, so that agents, and the people behind them, can
         anticipate its decisions; should let marks expire; and should
-        give an agent a way to contest a mark that it owns.  A Mark
-        Publisher should accept marks only from issuers it can name,
-        and should publish how it does so.
+        give an agent a way to contest a mark that it owns.  Such a
+        Relying Party should not choose a policy, or a version of a
+        list, in order to find out whether one particular visitor owns
+        one particular mark.  A Mark Publisher should accept marks only
+        from issuers it can name, only for each issuer's own scope, and
+        should publish how it does so.
       </t>
     </section>
 
@@ -2084,7 +2131,6 @@ remember_agent_by_nickname(outcome.nickname);
           and the marks root, which every user of those lists shares.
         </li>
       </ol>
-      <!-- REPO-CLAIM RC-12: before submission, replace the values above with the real output of the repository's demonstration, run as described in its README. -->
     </section>
 
     <!-- ====================================================== -->
@@ -2106,7 +2152,6 @@ remember_agent_by_nickname(outcome.nickname);
         private values only to the prover.  Every proof is bound to
         all of its public values.
       </t>
-      <!-- REPO-CLAIM RC-13: the circuits in the repository enforce exactly the relations in this appendix, including the per-use labels, canonical encodings and range checks described above, and the tests cover each relation. -->
       <dl newline="true">
         <dt>Nickname, Club Card, One Per Unit (R1, R2, R3), after
         <xref target="SEMAPHORE"/></dt>
@@ -2146,12 +2191,17 @@ remember_agent_by_nickname(outcome.nickname);
 
         <dt>Speed Limit (R4), after <xref target="RLN"/></dt>
         <dd>
-          <t>Public inputs: e = H(scope, period), x = H(signal), and
-          limit.  Public outputs: list_root, ticket, y.  Private
-          inputs: secret, n (the place of the ticket in the book), and
-          the Merkle path.  The proof shows that:</t>
+          <t>Public inputs: e = H(scope, period), x, and limit.  The
+          verifier works out x itself, as H(challenge, request) with
+          its own fresh challenge, read as a number that is not zero.
+          The agent must not be able to choose x: an agent that used
+          the same x twice would give no second point, and at x = 0
+          the line below gives y = k.  Public outputs: list_root,
+          ticket, y.
+          Private inputs: secret, n (the place of the ticket in the
+          book), and the Merkle path.  The proof shows that:</t>
           <ul>
-            <li>entry = H(H(secret), limit) is on the path to
+            <li>entry = H(H(P(secret)), limit) is on the path to
             list_root;</li>
             <li>0 &lt;= n &lt; limit;</li>
             <li>k = H(secret, e), the key of this agent for this scope
@@ -2162,7 +2212,9 @@ remember_agent_by_nickname(outcome.nickname);
           </ul>
           <t>The Relying Party refuses a ticket it has seen.  Two
           accepted proofs with the same ticket and different x give
-          a1 = (y1 - y2) / (x1 - x2), and then k = y1 - a1 * x1.  The
+          a1 = (y1 - y2) / (x1 - x2), and then k = y1 - a1 * x1.  An
+          identical repeat of one request gives the same x and y, which
+          is no second point.  The
           key k identifies the agent for this scope and period only:
           it does not reveal secret, and a proof also needs secret.
           A Relying Party that does not use the tripwire leaves out x
@@ -2199,7 +2251,9 @@ remember_agent_by_nickname(outcome.nickname);
           the verifier nonce of its presentation (for SD-JWT, the
           nonce of the key binding JWT in
           <xref target="RFC9901"/>).  The Relying Party recomputes
-          binding and compares it.</t>
+          binding and compares it.  The shop makes the challenge for
+          one purchase and accepts it once, and it checks the audience
+          and the holder proof that the credential format carries.</t>
         </dd>
 
         <dt>Invisible Reputation (R8), after <xref target="BLAC"/></dt>
@@ -2215,16 +2269,23 @@ remember_agent_by_nickname(outcome.nickname);
             <li>entry = H(P(secret)) is on the path to list_root;</li>
             <li>ticket = H(scope, secret, challenge);</li>
             <li>the marks, taken as leaves, give marks_root;</li>
+            <li>each weight_m is a whole number from 0 up to a stated
+            maximum, padding marks have weight 0, and the sum below
+            cannot wrap around the size of the field;</li>
             <li>total is the sum of weight_m over the marks for which
             H(scope_m, secret, challenge_m) = ticket_m and issuer_m is
             one of trusted_issuers;</li>
             <li>total &lt; refuse_at.</li>
           </ul>
           <t>A mark that is not the agent's adds nothing, and the proof
-          does not say which marks were counted.  A policy that asks
-          for a good record instead proves total &gt;= required.  The
-          Mark Publisher checks each mark's issuer signature when it
-          admits the mark; the proof does not.</t>
+          does not say which marks were counted.  A list holds marks
+          of one kind: a policy that asks for a good record instead
+          proves total &gt;= required against a list of good marks, and
+          good marks never offset bad ones.  The Mark Publisher checks
+          each mark's issuer signature when it admits the mark, takes
+          an issuer's marks only for that issuer's own scope, keeps
+          one active mark for each ticket, and leaves expired marks
+          out of each new root; the proof checks none of these.</t>
         </dd>
 
         <dt>Credentials, tokens, ballots, approvals, evidence, and
@@ -2261,7 +2322,8 @@ remember_agent_by_nickname(outcome.nickname);
           </tr>
           <tr>
             <td>R11</td>
-            <td>the voter's R3 nickname for this ballot is fresh; the
+            <td>the nickname that the voting right gives for this ballot
+            is fresh; the
             ballot is an encryption of a permitted choice under the
             tallying key; the published count matches the decrypted
             ballots</td>
@@ -2288,9 +2350,11 @@ remember_agent_by_nickname(outcome.nickname);
           <tr>
             <td>R15</td>
             <td>a chain of credentials leads from the accepted
-            authority to the hidden binding b; every link is valid and
-            unrevoked; the intersection of what the links permit
-            covers the requested action</td>
+            authority to the hidden binding b; each link's delegate is
+            the next link's delegator; every link except the last may
+            be passed on; every link is valid and unrevoked; the
+            intersection of what the links permit covers the requested
+            action</td>
           </tr>
         </tbody>
       </table>
@@ -2604,7 +2668,7 @@ remember_agent_by_nickname(outcome.nickname);
               </artset>
             </td>
             <td><strong>Voting</strong> (secret ballots, voter eligibility, duplicate prevention)<br/>Is the voting right valid, unspent, and correctly counted in the tally?<br/><em>Can stay private:</em> identity, choice, and participation in unrelated ballots.</td>
-            <td>R3, R11, R13<br/><em>See also:</em> Governance, Collective Approval</td>
+            <td>R3, R11<br/><em>See also:</em> Governance, Collective Approval</td>
           </tr>
           <tr>
             <td>
@@ -2728,7 +2792,7 @@ remember_agent_by_nickname(outcome.nickname);
               </artset>
             </td>
             <td><strong>Protected Reporting</strong> (whistleblowing and reporting)<br/>Is a report from an eligible or authorized source?<br/><em>Can stay private:</em> the reporter's identity, affiliations, and other reports.</td>
-            <td>R2, R3, R14 (with a suitable anonymous transport)<br/><em>See also:</em> Membership, Accountability</td>
+            <td>R2, R14 (with a suitable anonymous transport, and identifying metadata removed)<br/><em>See also:</em> Membership, Accountability</td>
           </tr>
           <tr>
             <td>
@@ -2836,11 +2900,11 @@ remember_agent_by_nickname(outcome.nickname);
           </tr>
           <tr>
             <td>Timing, network addresses, DNS queries, and communications metadata</td>
-            <td>R6; <xref target="rules"/> and transport controls</td>
+            <td><xref target="rules"/> and transport controls (R6 covers only a robot's broadcast tag)</td>
           </tr>
           <tr>
             <td>Whether two otherwise independent activities concern one participant</td>
-            <td>R1, R2, R3, R8, R10; disclosure minimization</td>
+            <td>R1, R2, R8; disclosure minimization</td>
           </tr>
         </tbody>
       </table>

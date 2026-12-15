@@ -60,14 +60,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
    The trick is a handful of ideas, each simple enough to explain with a
    story: a sealed fingerprint, a tamper-sealed guest list, a nickname
-   for every occasion, a zero-knowledge proof (told as the cave story),
-   a self-enforcing tripwire, a lockbox with a receipt, and a rotating
-   badge.  This document explains each in everyday terms, as a recipe
-   that a Relying Party (any service that checks an identifier) can
-   follow, and points to open-source reference implementations.  Its
-   application directory helps Relying Parties discover privacy-
-   preserving solutions to everyday problems, without needing to know
-   anything about cryptography.
+   for every occasion, a zero-knowledge proof (proving that you know a
+   secret without revealing it), a self-enforcing tripwire, a lockbox
+   with a receipt, and a rotating badge.  This document explains each in
+   everyday terms, as a recipe that a Relying Party (any service that
+   checks an identifier) can follow, and points to open-source reference
+   implementations.  Its application directory helps Relying Parties
+   discover privacy-preserving solutions to everyday problems, without
+   needing to know anything about cryptography.
 
 Status of This Memo
 
@@ -127,37 +127,37 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    4.  Parties and Rules Common to Every Recipe  . . . . . . . . . .  11
      4.1.  The Parties . . . . . . . . . . . . . . . . . . . . . . .  11
      4.2.  Joining a List  . . . . . . . . . . . . . . . . . . . . .  12
-     4.3.  Seven Rules . . . . . . . . . . . . . . . . . . . . . . .  12
+     4.3.  Seven Rules . . . . . . . . . . . . . . . . . . . . . . .  13
    5.  The Recipes . . . . . . . . . . . . . . . . . . . . . . . . .  14
      5.1.  R1: Nickname  . . . . . . . . . . . . . . . . . . . . . .  14
-     5.2.  R2: Club Card . . . . . . . . . . . . . . . . . . . . . .  14
+     5.2.  R2: Club Card . . . . . . . . . . . . . . . . . . . . . .  15
      5.3.  R3: One Per Unit  . . . . . . . . . . . . . . . . . . . .  15
-     5.4.  R4: Speed Limit . . . . . . . . . . . . . . . . . . . . .  15
+     5.4.  R4: Speed Limit . . . . . . . . . . . . . . . . . . . . .  16
      5.5.  R5: Break-Glass Seal  . . . . . . . . . . . . . . . . . .  16
      5.6.  R6: Rotating Tags . . . . . . . . . . . . . . . . . . . .  17
      5.7.  R7: Bound Fact  . . . . . . . . . . . . . . . . . . . . .  17
      5.8.  R8: Invisible Reputation  . . . . . . . . . . . . . . . .  18
      5.9.  R9: Hidden Qualification  . . . . . . . . . . . . . . . .  19
-     5.10. R10: Same Subject . . . . . . . . . . . . . . . . . . . .  19
+     5.10. R10: Same Subject . . . . . . . . . . . . . . . . . . . .  20
      5.11. R11: Secret Ballot  . . . . . . . . . . . . . . . . . . .  20
-     5.12. R12: Collective Approval  . . . . . . . . . . . . . . . .  20
-     5.13. R13: Private Allowance  . . . . . . . . . . . . . . . . .  20
+     5.12. R12: Collective Approval  . . . . . . . . . . . . . . . .  21
+     5.13. R13: Private Allowance  . . . . . . . . . . . . . . . . .  21
      5.14. R14: Sealed Evidence  . . . . . . . . . . . . . . . . . .  21
-     5.15. R15: Private Delegation . . . . . . . . . . . . . . . . .  21
-     5.16. Putting Recipes Together  . . . . . . . . . . . . . . . .  21
+     5.15. R15: Private Delegation . . . . . . . . . . . . . . . . .  22
+     5.16. Putting Recipes Together  . . . . . . . . . . . . . . . .  22
    6.  The Reference Implementations . . . . . . . . . . . . . . . .  22
      6.1.  What the Repository Contains  . . . . . . . . . . . . . .  22
-     6.2.  Using the Repository  . . . . . . . . . . . . . . . . . .  22
-     6.3.  Implementation Status . . . . . . . . . . . . . . . . . .  23
-   7.  Privacy Considerations  . . . . . . . . . . . . . . . . . . .  24
-   8.  Security Considerations . . . . . . . . . . . . . . . . . . .  26
-   9.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  27
-   10. Informative References  . . . . . . . . . . . . . . . . . . .  27
-   Appendix A.  A Worked Example . . . . . . . . . . . . . . . . . .  31
-   Appendix B.  What Each Proof States . . . . . . . . . . . . . . .  33
-   Appendix C.  Bureaucracy as a Feature: Application Directory  . .  36
-   Appendix D.  What Might Need Protecting: Index by Attribute . . .  43
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  44
+     6.2.  Using the Repository  . . . . . . . . . . . . . . . . . .  23
+     6.3.  Implementation Status . . . . . . . . . . . . . . . . . .  24
+   7.  Privacy Considerations  . . . . . . . . . . . . . . . . . . .  25
+   8.  Security Considerations . . . . . . . . . . . . . . . . . . .  28
+   9.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  29
+   10. Informative References  . . . . . . . . . . . . . . . . . . .  29
+   Appendix A.  A Worked Example . . . . . . . . . . . . . . . . . .  33
+   Appendix B.  What Each Proof States . . . . . . . . . . . . . . .  34
+   Appendix C.  Bureaucracy as a Feature: Application Directory  . .  39
+   Appendix D.  What Might Need Protecting: Index by Attribute . . .  45
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  46
 
 
 
@@ -187,8 +187,8 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
    The whole idea fits in a story.
 
-      |  Two clubs have never heard of each other.  Each member holds a
-      |  secret card.  At the door a member shows a stamped slip that
+      |  Two clubs have no dealings with each other.  Each member holds
+      |  a secret card.  At the door a member shows a stamped slip that
       |  says only "member in good standing" and carries a fresh ticket
       |  number.  Nobody can trace the number back to the card, and the
       |  two clubs see numbers that have nothing to do with each other.
@@ -198,12 +198,15 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       |  night's ticket number to a public noticeboard: "7f3a: not
       |  welcome."  Nobody can tell whose ticket 7f3a was, and Club A
       |  has never learned a name to go with it.  From then on, everyone
-      |  who enters any club that reads the board proves at the door
-      |  that none of the numbers on it is theirs.  The owner of 7f3a
-      |  cannot make that proof.  Everyone else can, and shows nothing
-      |  but success.  So both clubs turn the troublemaker away.  Club B
-      |  has never heard of Club A, nobody has learned a name, and the
-      |  keeper of the noticeboard has no idea who comes and goes.
+      |  who enters a club that heeds the board proves at the door that
+      |  none of the numbers on it is theirs.  The owner of 7f3a cannot
+      |  make that proof.  Everyone else can, and shows nothing but
+      |  success.  The door checks the proof against the board's tamper
+      |  seal, so a member cannot slip in by pretending that the notice
+      |  was never pinned up.  So both clubs turn the troublemaker away.
+      |  Club B has never dealt with Club A, nobody has learned a name,
+      |  and the keeper of the noticeboard has no idea who comes and
+      |  goes.
       |  
       |  Mail servers can do the same with email.  Each message carries
       |  its own ticket and a proof of good standing.  A server that
@@ -213,10 +216,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       |  sender's identifier, and nothing in the proofs of two messages
       |  links them.
 
-   What makes the bans stick is the permanent identifier.  A list that
-   counts or bans admits one entry for each physical anchor
-   (Section 3.2), so an agent that is turned away cannot cheaply come
-   back as a stranger, and nobody had to learn its name to make that so.
+
 
 
 
@@ -226,6 +226,11 @@ Drake                     Expires 18 June 2027                  [Page 4]
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
+   What makes the bans stick is the permanent identifier.  At the higher
+   trust tiers a list admits one entry for each physical anchor
+   (Section 3.2), so an agent that is turned away cannot cheaply come
+   back as a stranger, and nobody had to learn its name to make that so.
+
 1.2.  What This Makes Possible
 
    Table 1 lists what a Relying Party can do.  Each row pairs something
@@ -234,46 +239,41 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    explains the ideas that resolve the contradictions, and Section 5
    gives a recipe for each row.
 
-   +=======================+==================================+========+
-   | A service can         | Neat trick                       | Recipe |
-   +=======================+==================================+========+
-   | recognize a returning | Each service sees a different    | R1     |
-   | agent                 | nickname for the agent, so       |        |
-   |                       | services cannot compare notes    |        |
-   |                       | about it.                        |        |
-   +-----------------------+----------------------------------+--------+
-   | check that an agent   | The agent proves that it is      | R2     |
-   | qualifies             | on a list of qualified           |        |
-   |                       | agents, and the service never    |        |
-   |                       | learns which one it is.          |        |
-   +-----------------------+----------------------------------+--------+
-   | admit each hardware   | The service learns that the      | R3     |
-   | unit once             | unit is new, and never learns    |        |
-   |                       | whose unit it is.                |        |
-   +-----------------------+----------------------------------+--------+
-   | hold an agent to a    | The service counts the           | R4     |
-   | limit                 | agent's uses, and never          |        |
-   |                       | learns who the agent is.         |        |
-   +-----------------------+----------------------------------+--------+
-   | refuse an agent that  | A ban or a good mark follows     | R8     |
-   | misbehaved elsewhere, | the agent from service to        |        |
-   | or welcome one that   | service, and nobody learns       |        |
-   | behaved well          | who it is or where else it       |        |
-   |                       | has been.                        |        |
-   +-----------------------+----------------------------------+--------+
-   | rely on a fact, such  | A proof of the fact replaces     | R7,    |
-   | as a license, an      | the documents behind it, and     | R9,    |
-   | insurance cover, or   | whoever vouches for the fact     | R10    |
-   | an age                | never learns who relied on       |        |
-   |                       | it.                              |        |
-   +-----------------------+----------------------------------+--------+
-   | let a robot's         | Neighbors recognize the robot    | R6     |
-   | neighbors recognize   | by a badge that keeps            |        |
-   | it                    | changing, so strangers cannot    |        |
-   |                       | follow it.                       |        |
-   +-----------------------+----------------------------------+--------+
-   | keep a way to reach   | A sealed way to reach the        | R5     |
-   | whoever stands behind | party is kept, and nobody has    |        |
+    +=======================+================================+========+
+    | A service can         | Neat trick                     | Recipe |
+    +=======================+================================+========+
+    | recognize a returning | Each service sees a different  | R1     |
+    | agent                 | nickname for the agent, so the |        |
+    |                       | nicknames give services no way |        |
+    |                       | to compare notes about it.     |        |
+    +-----------------------+--------------------------------+--------+
+    | check that an agent   | The agent proves that it is on | R2     |
+    | qualifies             | a list of qualified agents,    |        |
+    |                       | and nothing in the proof says  |        |
+    |                       | which one it is.               |        |
+    +-----------------------+--------------------------------+--------+
+    | admit each hardware   | The service learns that the    | R3     |
+    | unit once             | unit is new, and nothing in    |        |
+    |                       | the proof says whose unit it   |        |
+    |                       | is.                            |        |
+    +-----------------------+--------------------------------+--------+
+    | hold an agent to a    | The service counts the agent's | R4     |
+    | limit                 | uses, and nothing in the       |        |
+    |                       | proofs says who the agent is.  |        |
+    +-----------------------+--------------------------------+--------+
+    | refuse an agent that  | A ban or a good mark follows   | R8     |
+    | misbehaved elsewhere, | the agent from service to      |        |
+    | or welcome one that   | service, and nothing in the    |        |
+    | behaved well          | proof says who the agent is or |        |
+    |                       | where else it has been.        |        |
+    +-----------------------+--------------------------------+--------+
+    | rely on a fact, such  | A proof of the fact replaces   | R7,    |
+    | as a license, an      | the documents behind it, and   | R9,    |
+    | insurance cover, or   | the check itself does not tell | R10    |
+    | an age                | whoever vouches for the fact   |        |
+    |                       | who relied on it.              |        |
+    +-----------------------+--------------------------------+--------+
+    | let a robot's         | Neighbors recognize the robot  | R6     |
 
 
 
@@ -282,17 +282,23 @@ Drake                     Expires 18 June 2027                  [Page 5]
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
-   | a harmful agent       | to know who that party is        |        |
-   |                       | until it is needed.              |        |
-   +-----------------------+----------------------------------+--------+
-   | count a vote, collect | The count, the approval, or      | R11 to |
-   | an approval, or check | the check comes out right,       | R15    |
-   | delegated authority   | and nobody learns who took       |        |
-   |                       | part.                            |        |
-   +-----------------------+----------------------------------+--------+
+    | neighbors recognize   | by a badge that keeps          |        |
+    | it                    | changing, so strangers cannot  |        |
+    |                       | use the badge to follow it.    |        |
+    +-----------------------+--------------------------------+--------+
+    | keep a way to reach   | A sealed way to reach the      | R5     |
+    | whoever stands behind | party is kept, and nobody has  |        |
+    | a harmful agent       | to know who that party is      |        |
+    |                       | until it is needed.            |        |
+    +-----------------------+--------------------------------+--------+
+    | count a vote, collect | The count, the approval, or    | R11 to |
+    | an approval, or check | the check comes out right, and | R15    |
+    | delegated authority   | nothing in the proofs says who |        |
+    |                       | took part.                     |        |
+    +-----------------------+--------------------------------+--------+
 
-      Table 1: What a service can do, and the neat trick that makes it
-                                  possible
+       Table 1: What a service can do, and the neat trick that makes
+                                it possible
 
    Ordinary tools already cover part of this.  Pairwise subject
    identifiers ([OIDC-CORE], Section 8) give each service a different
@@ -322,12 +328,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
    *  If you build proof systems, Appendix B states what each proof must
       show.
-
-
-
-
-
-
 
 
 
@@ -380,10 +380,10 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    hypervisor or cloud service), and declared (a software key).  A tier
    describes the evidence behind a key, not the reputation or
    trustworthiness of the agent that holds it
-   [I-D.drake-agent-identity-registry].  "Agent" includes robots.  Other
-   terms are defined where they first appear, in italics.
-
-
+   [I-D.drake-agent-identity-registry].  "Agent" includes robots.  R1 to
+   R15 are the recipes of Section 5; the problem statement numbers its
+   own requirements separately.  Other terms are defined where they
+   first appear, in italics.
 
 
 
@@ -453,16 +453,17 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       A nickname alone proves nothing, because anyone can invent one.
       The Relying Party needs to know that the nickname was made by an
       agent that is genuinely on the list.  A zero-knowledge proof
-      provides exactly that, and nothing more.  The classic picture is a
-      ring-shaped cave with a locked door across the middle [QG89].  The
-      prover walks in by one path, out of the verifier's sight, and the
-      verifier then calls out which path to come back by.  A prover who
-      knows the word that opens the door can always do it.  A prover who
-      does not know it succeeds only by luck, half the time, so after
-      enough rounds the verifier is convinced, yet has learned nothing
-      about the word.  A _zk-SNARK_ is the same convincing squeezed into
-      one short message that anyone can check later, with no back-and-
-      forth.
+      provides exactly that, and nothing more.  The classic picture,
+      from a paper that explains the idea to children [QG89], is a ring-
+      shaped cave with a door across the middle that opens only to a
+      magic word.  The prover walks in by one path, out of the
+      verifier's sight, and the verifier then calls out which path to
+      come back by.  A prover who knows the word can always do it.  A
+      prover who does not know it succeeds only by luck, half the time,
+      so after enough rounds the verifier is convinced, yet has learned
+      nothing about the word.  A _zk-SNARK_ is the same convincing
+      squeezed into one short message that anyone can check later, with
+      no back-and-forth.
 
       Precisely: a zk-SNARK is a short, quick-to-check, non-interactive
       proof that the prover knows private values satisfying a stated
@@ -492,12 +493,11 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       through the agent's secret.
 
    A lockbox with a receipt (a sealed identifier)
-      The agent puts its identifier into a box that only a named third
-      party can open.  It gives the box to the Relying Party with a
-      zero-knowledge proof that the box really holds the identifier of
-      the agent that is presenting, not some other value.  The Relying
-      Party cannot read the box.  It can keep it, and, if a published
-      condition is met, ask the named party to open it.
+
+
+
+
+
 
 
 
@@ -505,6 +505,13 @@ Drake                     Expires 18 June 2027                  [Page 9]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
+
+      The agent puts its identifier into a box that only a named third
+      party can open.  It gives the box to the Relying Party with a
+      zero-knowledge proof that the box really holds the identifier of
+      the agent that is presenting, not some other value.  The Relying
+      Party cannot read the box.  It can keep it, and, if a published
+      condition is met, ask the named party to open it.
 
       Precisely: public key encryption evaluated inside the proof, so
       that the proof covers the ciphertext.  This is called verifiable
@@ -546,14 +553,7 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       the protection of the secret (rule 7 of Section 4.3).
 
    Level B: the hardware key
-      The proof also shows that a fresh signature on the challenge, made
-      by the identity's operational key, verifies under that key.  The
-      key stays hidden inside the proof, and the publisher built the
-      entry from the key that AIRS had authenticated, so only someone
-      who controls the hardware can make the proof.  A copied secret,
-      backup, or credential is then useless without it.  The price is
-      checking a signature inside a zero-knowledge proof, which costs
-      much more than Level A, and more for some kinds of key than for
+
 
 
 
@@ -562,6 +562,14 @@ Drake                     Expires 18 June 2027                 [Page 10]
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
+      The proof also shows that a fresh signature on the challenge, made
+      by the identity's operational key, verifies under that key.  The
+      key stays hidden inside the proof, and the publisher built the
+      entry from the key that AIRS had authenticated, so only someone
+      who controls the hardware can make the proof.  A copied secret,
+      backup, or credential is then useless without it.  The price is
+      checking a signature inside a zero-knowledge proof, which costs
+      much more than Level A, and more for some kinds of key than for
       others.  [I-D.cllz-cfrg-ecdsa-pop] describes a proof built for
       ECDSA keys on the P-256 curve, and general-purpose proof systems
       such as Longfellow ZK [I-D.google-cfrg-libzk] can in principle
@@ -571,21 +579,24 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 3.2.  Why Start From a Permanent Identity
 
-   Unlinkability must not mean resettability.  A service that bans an
-   agent, limits it, or counts it once is counting on the agent being
-   unable to become someone new.  A system without an anchor for that
-   must either let a banned user return under a new name or learn enough
-   about its users to stop them.  AIRS supplies the missing piece: at
-   the sovereign and portable tiers each accepted physical anchor backs
-   at most one identity [I-D.drake-agent-identity-registry], so a list
-   whose entries stand for those anchors admits each unit once.  A ban,
-   a limit, or a count tied to such an entry is not shed by making a new
-   secret: the list has one entry for the unit, and the publisher's
-   replacement policy decides whether, and how often, that entry can be
-   replaced (R3).  Lists built from the lower tiers still give
-   unlinkability and proof of qualification, but they do not count
-   physical units.  That is why this document starts from a permanent
-   identity and hides it, instead of starting from none.
+   Suppose a ticket office sells each customer one ticket, and can tell
+   customers apart only by the accounts they open.  One agent can open a
+   thousand accounts, so the limit means nothing.  Unlinkability must
+   not mean resettability.  A service that bans an agent, limits it, or
+   counts it once is counting on the agent being unable to become
+   someone new.  A system without an anchor for that must either let a
+   banned user return under a new name or learn enough about its users
+   to stop them.  AIRS supplies the missing piece: at the sovereign and
+   portable tiers each accepted physical anchor backs at most one
+   identity [I-D.drake-agent-identity-registry], so a list whose entries
+   stand for those anchors admits each unit once.  A ban, a limit, or a
+   count tied to such an entry is not shed by making a new secret: the
+   list has one entry for the unit, and the publisher's replacement
+   policy decides whether, and how often, that entry can be replaced
+   (R3).  Lists built from the lower tiers still give unlinkability and
+   proof of qualification, but they do not count physical units.  That
+   is why this document starts from a permanent identity and hides it,
+   instead of starting from none.
 
 4.  Parties and Rules Common to Every Recipe
 
@@ -599,17 +610,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    presentations.  Figure 1 shows who talks to whom.  Nothing in it
    tells the publisher where an agent presented, and nothing tells a
    Relying Party which entry is the agent's.  A publisher can be any
-   party whose lists the Relying Parties it serves are willing to trust,
-   such as a Registrar, an industry body, or an auditor.  Issuers of
-   credentials, such as insurers and regulators, appear only in R7 and
-   in R9 to R15.
-
-
-
-
-
-
-
 
 
 
@@ -617,6 +617,11 @@ Drake                     Expires 18 June 2027                 [Page 11]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
+
+   party whose lists the Relying Parties it serves are willing to trust,
+   such as a Registrar, an industry body, or an auditor.  Issuers of
+   credentials, such as insurers and regulators, appear only in R7 and
+   in R9 to R15.
 
       Agent               List Publisher         Relying Party
         |                       |                      |
@@ -639,32 +644,27 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    1.  The agent creates a secret on its own machine, works out its
        commitment, and sends the commitment to the publisher,
        authenticated by the proof of possession that AIRS already
-       defines ([RFC9421] signatures under the agent's enrolled key).
-       The secret never leaves the machine.
+       defines ([RFC9421] signatures under the agent's enrolled key,
+       covering the list and the commitment).  The secret never leaves
+       the machine.
 
-   2.  The publisher checks that the agent qualifies for the list (for a
-       trust-tier list, by the tier that the agent's Registrar asserts)
-       and that the list has no entry for that canonical identifier.  It
-       adds the commitment (for a list that supports R5 or Level B,
-       combined with the identifier and the operational key that it has
-       authenticated, as Appendix B describes), builds and signs the new
-       root, and appends it to its public log.  It records which
+   2.  The publisher checks that the agent qualifies for the list and
+       that the list has no entry for that canonical identifier.  For a
+       trust-tier list, it checks the tier of the binding that the agent
+       has just used, which the credential carries as aid.trust_tier,
+       and not the public summary maxActiveTrustTier
+       [I-D.drake-agent-identity-resolution].  It adds the commitment
+       (for a list that supports R5 or Level B, combined with the
+       identifier and the operational key that it has authenticated, as
+       Appendix B describes), builds the new root, signs it together
+       with the list's name, version, number of entries, and time of
+       issue, and appends it to its public log.  It records which
        identifier stands behind each entry, which is how it keeps to one
-       entry per identifier and removes the entries of revoked
-       identifiers.  It does not publish that record.
+       entry per identifier and removes the entry of an identifier that
+       stops qualifying for the list.  It does not publish that record.
 
    3.  The agent downloads the list, finds its entry, and keeps its path
        to the root, refreshing it when the root changes.
-
-4.3.  Seven Rules
-
-   Every recipe works only if its user follows these rules.  The
-   reference implementations enforce the ones that software can enforce.
-
-
-
-
-
 
 
 
@@ -674,22 +674,31 @@ Drake                     Expires 18 June 2027                 [Page 12]
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
+4.3.  Seven Rules
+
+   Every recipe works only if its user follows these rules.  The
+   reference implementations enforce the ones that software can enforce.
+
    1.  *The scope comes from authentication.* The agent derives the
        scope from the Relying Party it has authenticated (for example
        the origin of the TLS connection, plus a period if nicknames
        should expire), never from a value that the Relying Party
        supplies.  Otherwise a hostile Relying Party could learn the
        agent's nickname at another service by naming that service's
+       scope.  Servers that enforce one limit together should answer
+       under one authenticated origin, so that they all derive the same
        scope.
 
    2.  *Every presentation answers a fresh challenge.* The Relying Party
        accepts a presentation only for the random challenge it has just
-       sent.  The proof covers the challenge, so a recorded presentation
-       is useless to anyone else and cannot be forwarded to another
-       Relying Party.  Where there is no live exchange, as in email,
-       bind the presentation to the message, its recipient, and the time
-       instead, and keep a record of what has been accepted for as long
-       as the presentation would be valid.
+       sent.  It makes each challenge for one session and one requested
+       action, and accepts it only once, recording that use in the same
+       step as its decision.  The proof covers the challenge, so a
+       recorded presentation is useless to anyone else and cannot be
+       forwarded to another Relying Party.  Where there is no live
+       exchange, as in email, bind the presentation to the message, its
+       recipient, and the time instead, and keep a record of what has
+       been accepted for as long as the presentation would be valid.
 
    3.  *There must be enough company.* A proof hides the agent among the
        members of the list: with three members, among three.  A Relying
@@ -712,15 +721,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
        tied together; a Relying Party that needs two properties at once
        should ask a publisher for a list that carries both.
 
-   6.  *Keep only what the decision needs.* Store the nickname, the
-       list, and the decision, not the proof.  A proof does not hide the
-       network address, the time, a typed account name, or anything else
-       the agent says, and each can re-link visits, so do not collect
-       them next to the nickname unless the decision needs them.  An
-       agent that must hide its network address should use a relay, for
-       example Oblivious HTTP [RFC9458].
-
-
 
 
 
@@ -729,6 +729,16 @@ Drake                     Expires 18 June 2027                 [Page 13]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
+
+   6.  *Keep only what the decision needs.* Store the nickname, the
+       list, and the decision, not the proof.  A proof does not hide the
+       network address, the time, a typed account name, a client
+       certificate, a tracking header, or anything else the agent says
+       or sends, and each can re-link visits, so do not collect them
+       next to the nickname unless the decision needs them, and check
+       the logs and error reports too.  An agent that must hide its
+       network address should use a relay, for example Oblivious HTTP
+       [RFC9458].
 
    7.  *Protect the secret.* Whoever holds an agent's secret can present
        as that agent to every Relying Party that accepts the list,
@@ -768,6 +778,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    is what lets the Relying Party keep an account or a ban of its own.
    To make nicknames expire, put a period, such as the month, in the
    scope: the agent then has a new nickname each period, and the Relying
+
+
+
+Drake                     Expires 18 June 2027                 [Page 14]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    Party's history of it starts again.  A service that needs to admit
    qualified agents but not to recognize them can leave the nickname out
    (R2).
@@ -778,13 +796,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    or better, or registered for at least ninety days, or accredited by
    an auditor, and wants to check this without learning which agent it
    is dealing with.
-
-
-
-Drake                     Expires 18 June 2027                 [Page 14]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
 
    *How.* A publisher that can vouch for the property keeps a list whose
    members all have it, and the agent proves membership exactly as in
@@ -818,7 +829,18 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    unit.  A publisher that lets an agent replace a lost secret gives the
    same unit one nickname before the replacement and another after it,
    so a campaign that needs strict counting should ask the publisher
-   about its replacement policy first.
+   about its replacement policy first.  An agent can avoid the gap by
+   restoring the same secret from a protected backup, and a publisher
+   can close it by keeping a replacement entry off the campaign's list
+   until the campaign ends.
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 15]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 5.4.  R4: Speed Limit
 
@@ -834,28 +856,21 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    Relying Party keeps the ticket numbers it has seen for the period and
    refuses any that repeat.  Tickets from one agent look unrelated to
    each other, so staying within the limit reveals nothing.  An agent
-
-
-
-Drake                     Expires 18 June 2027                 [Page 15]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    that goes over the limit has to reuse a ticket, and the repeat is
    refused.  The limit is fixed when the agent joins, so a publisher
    offers one list for each limit, for example ten uses per minute.
 
    *Notes.* Where many servers answer for one service and cannot compare
    ticket lists at once, add the tripwire (Section 2): each use also
-   carries one point on a line, so a reused ticket gives a second point,
-   which reveals a key that is good only for this service and this
-   period.  The Relying Party can then refuse every ticket that agent
-   could make for the rest of the period.  That key cannot be used to
-   present as the agent, because every proof also needs the agent's
-   secret.  Going over the limit costs the agent the rest of that
-   period, and nothing more; for a longer penalty, use R8.  Uses within
-   the limit cannot be linked to each other.
+   carries one point on a line, placed by the service's own fresh
+   challenge so that the agent cannot choose it.  A reused ticket then
+   gives a second point, which reveals a key that is good only for this
+   service and this period.  The Relying Party can then refuse every
+   ticket that agent could make for the rest of the period.  That key
+   cannot be used to present as the agent, because every proof also
+   needs the agent's secret.  Going over the limit costs the agent the
+   rest of that period, and nothing more; for a longer penalty, use R8.
+   Uses within the limit cannot be linked to each other.
 
 5.5.  R5: Break-Glass Seal
 
@@ -870,26 +885,11 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    holds the identifier behind the entry that is presenting.  The
    Relying Party cannot open the box.  If the agent does serious harm,
    the Relying Party sends the box and its evidence to the Disclosure
-   Agent, who opens it only if the conditions it has published are met.
-   The identifier then leads, by AIRS resolution
-   [I-D.drake-agent-identity-resolution], to the agent's current
-   Registrar, and to whatever process that Registrar publishes for
-   reports of abuse.
-
-   *Notes.* Most services will not need this recipe: R8 turns away a
-   harmful agent without anyone learning who it is.  Use R5 only where a
-   law or a contract requires a way to reach the party behind an agent.
-   The Disclosure Agent may be the agent's Registrar, an independent
-   notary, or, which is the form this recipe recommends, several parties
-   each holding a share of one key, so that no single party can open a
-   box alone.  The Disclosure Agent publishes the conditions; the
-   Relying Party and the agent each decide whether they are acceptable,
-   and an agent that does not accept a Relying Party's policy does not
-   use that Relying Party.  The seal gives no party any ability to read
-   or alter communications, and is not an interception capability in the
-   sense of [RFC2804].
-
-
+   Agent, who opens it only if the conditions it has published are met,
+   and records each opening.  The identifier then leads, by AIRS
+   resolution [I-D.drake-agent-identity-resolution], to the agent's
+   current Registrar, and to whatever process that Registrar publishes
+   for reports of abuse.
 
 
 
@@ -897,6 +897,21 @@ Drake                     Expires 18 June 2027                 [Page 16]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
+
+   *Notes.* Most services will not need this recipe: R8 turns away a
+   harmful agent without anyone learning who it is.  Use R5 only where a
+   law or a contract requires a way to reach the party behind an agent.
+   The Disclosure Agent may be the agent's Registrar, an independent
+   notary, or, which is the form this recipe recommends, several parties
+   each holding a share of one key, so that no single party can open a
+   box alone.  That key exists only for this recipe; it is not an escrow
+   or succession key of the registry
+   [I-D.drake-agent-identity-registry].  The Disclosure Agent publishes
+   the conditions; the Relying Party and the agent each decide whether
+   they are acceptable, and an agent that does not accept a Relying
+   Party's policy does not use that Relying Party.  The seal gives no
+   party any ability to read or alter communications, and is not an
+   interception capability in the sense of [RFC2804].
 
 5.6.  R6: Rotating Tags
 
@@ -931,6 +946,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    form, such as "age over 18", and covers a value that the agent
    computes: a hash of the shop's challenge together with the agent's R1
    nickname at this shop (Appendix B).  The shop checks the fact, and
+
+
+
+Drake                     Expires 18 June 2027                 [Page 17]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    checks that the covered value is the one it expects.  The fact is
    then good for this agent, at this shop, at this moment, and for
    nothing else; it cannot be lent to another agent or replayed at
@@ -947,13 +970,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    correlator that R1 removes.  Whether the person has authorized this
    agent to act is a separate question: see R10 and R15.
 
-
-
-Drake                     Expires 18 June 2027                 [Page 17]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
 5.8.  R8: Invisible Reputation
 
    *Need.* A service wants to refuse an agent that has misbehaved,
@@ -967,9 +983,10 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    the Relying Party's scope, and the challenge, and proves that it was.
    The Relying Party keeps the ticket.  Afterwards it can ask the list's
    Mark Publisher to post a _mark_ beside that ticket: a signed note
-   that says how much good or bad it is worth, what for, and who is
-   saying so.  The Mark Publisher publishes the marks as a list with a
-   signed root, like any other list.  Nobody can tell whose ticket a
+   that says how much it counts, what for, and who is saying so.  The
+   Mark Publisher publishes the marks as a list with a signed root, like
+   any other list.  Bad marks and good marks go on separate lists, so
+   that praise can never cancel a ban.  Nobody can tell whose ticket a
    mark is, because nobody can tell whose ticket any ticket is.
 
    From then on, a presentation anywhere that reads the marks carries
@@ -981,10 +998,17 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    only that the policy is met.  Each Relying Party chooses its own
    policy, meaning which issuers it trusts and the weight at which it
    refuses, and services with different policies can read the same list.
-   A policy that wants a good record instead has the agent prove that
-   its total reaches what the service asks.  A service that also wants
-   to recognize returning agents asks for an R1 nickname in the same
-   presentation.
+   A policy that wants a good record instead has the agent prove,
+   against the list of good marks, that its total reaches what the
+   service asks.  A service that also wants to recognize returning
+   agents asks for an R1 nickname in the same presentation.
+
+
+
+Drake                     Expires 18 June 2027                 [Page 18]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    *  *Cost.* The proof covers the whole list, so the agent's work grows
       with the number of marks.  Marks that expire after a stated time
@@ -1001,20 +1025,20 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       entries stand for physical units (Section 3.2) and whose publisher
       limits replacement (R3).
 
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 18]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    *  *Fairness.* Marks are claims by whoever issued them.  Accept marks
       only from issuers that can be named and held to account, let marks
       expire, and let an agent contest a mark that it owns: it can prove
       to the issuer that the mark is its own without showing anything
-      else.  Section 7 discusses the risks of shared reputation.
+      else.  The Mark Publisher should take a mark only from an
+      authenticated issuer and only for that issuer's own scope, and
+      keep one mark for each ticket, so that one misdeed counts once.
+      Section 7 discusses the risks of shared reputation.
+
+   *  *What a mark says.* Marks are public, so a mark should say no more
+      than it must.  Use a random challenge that holds no account or
+      message detail (for mail, one that has nothing to do with the
+      message or its recipient), one scope for the whole service, and a
+      reason taken from a short published list.
 
    *  *Precedent.* The idea is that of blacklistable anonymous
       credentials [BLAC] and, with scores, [BLACR]; [ZKPROMISES] is a
@@ -1034,6 +1058,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    service trusts, that the value passes the service's test (at least,
    at most, between, not yet expired), and that the credential has not
    been revoked.  Credential systems built for this exist: AnonCreds
+
+
+
+Drake                     Expires 18 June 2027                 [Page 19]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    [ANONCREDS] supports proofs about hidden values, BBS proofs
    [I-D.irtf-cfrg-bbs-signatures] reveal chosen attributes and hide the
    rest, and general-purpose proofs such as Longfellow ZK
@@ -1054,17 +1086,9 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    the one behind its R1 or R2 entry, so that all of them are about the
    agent that is present, without revealing the binding.  Showing two
    valid credentials side by side proves nothing about this: the proof
-   has to tie them to the same hidden value.
-
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 19]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
+   has to tie them to the same hidden value.  The tie means something
+   only if each issuer checked, when it issued its credential, that the
+   binding belongs to the agent that the credential is about.
 
 5.11.  R11: Secret Ballot
 
@@ -1073,9 +1097,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    able to tell how anyone voted, and anyone should be able to check the
    count.
 
-   *How.* Eligibility and one vote each come from R3, with a scope that
-   names this ballot: a second ballot from the same voter has the same
-   nickname and is refused.  The ballot is encrypted to a tallying
+   *How.* The electoral authority acts as the list's publisher and
+   admits one entry for each voting right.  Where the voters are agents,
+   R3 gives one right to each physical unit.  Where they are people, the
+   authority has to check each person's eligibility, and that no person
+   is admitted twice, because an AIRS identity stands for a machine and
+   not for a person.  The duplicate check is R3's, with a scope that
+   names this ballot: a second ballot from the same voting right has the
+   same nickname and is refused.  The ballot is encrypted to a tallying
    authority, or to several authorities that each hold a share of the
    key, with a proof that it is well formed; the authorities publish the
    count with a proof that it is correct.  Established verifiable voting
@@ -1084,6 +1113,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    it voted can sell its vote or be forced to prove it.  Designs that
    prevent this exist and are harder, and a vote whose stakes invite
    coercion should use one.
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 20]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 5.12.  R12: Collective Approval
 
@@ -1098,7 +1135,9 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    threshold signature, which looks like an ordinary signature and does
    not say which of them signed [RFC9591].  The first form hides the
    approvers from everyone who sees the proofs; the second hides which
-   approvers signed from everyone who sees only the signature.
+   approvers signed from everyone who sees only the signature.  The
+   approvers' list must admit one entry for each independent party,
+   because a party that held several entries could approve alone.
 
 5.13.  R13: Private Allowance
 
@@ -1115,13 +1154,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    credentials [I-D.ietf-privacypass-arc-crypto], and the Privacy Pass
    architecture [RFC9576] specify such systems.
 
-
-
-Drake                     Expires 18 June 2027                 [Page 20]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
 5.14.  R14: Sealed Evidence
 
    *Need.* A party must be able to prove later that something happened,
@@ -1129,12 +1161,22 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    publishing the record, and without the record being altered in the
    meantime.
 
-   *How.* The party commits to the record, and a witness, such as a
-   counter-signing service or a public log in the style of [RFC9162],
-   timestamps or logs the commitment.  Later the party proves a
-   statement about the committed record, for example that it existed
-   before a stated time, was signed by a stated party, and holds a value
-   in a stated range, without showing the rest.
+   *How.* The party commits to the record, with a fresh random salt so
+   that nobody can test a guess at the record against the commitment,
+   and a witness, such as a counter-signing service or a public log in
+   the style of [RFC9162], timestamps or logs the commitment.  Later the
+   party proves a statement about the committed record, for example that
+   it existed before a stated time, was signed by a stated party, and
+   holds a value in a stated range, without showing the rest.
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 21]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 5.15.  R15: Private Delegation
 
@@ -1147,10 +1189,12 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    that states what it permits and whether it may be passed on.  The
    agent proves that it holds a chain of such credentials from an
    authority the service accepts to the hidden binding behind its R1 or
-   R2 entry (R10), that every link is valid and unrevoked, and that the
-   intersection of what the links permit covers the requested action.
-   The service learns the authority at the top and what has been
-   permitted; the parties in the middle stay hidden.
+   R2 entry (R10), that each link's delegate is the next link's
+   delegator, that every link except the last may be passed on, that
+   every link is valid and unrevoked, and that the intersection of what
+   the links permit covers the requested action.  The service learns the
+   authority at the top and what has been permitted; the parties in the
+   middle stay hidden.
 
 5.16.  Putting Recipes Together
 
@@ -1165,19 +1209,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    history, the insurer never sees unrelated deliveries, and the records
    that the law requires stay with the parties that must keep them.
 
-
-
-
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 21]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
 6.  The Reference Implementations
 
    The recipes have reference implementations in an open-source
@@ -1190,6 +1221,18 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    recipe.
 
 6.1.  What the Repository Contains
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 22]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    *  A directory for each of R1 to R8 under recipes/, named for the
       recipe (for example recipes/r1-scoped-nickname-presentation),
@@ -1227,13 +1270,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    1.  Find your problem in Appendix C or in Table 1, and pick the
        recipe it names.
 
-
-
-Drake                     Expires 18 June 2027                 [Page 22]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    2.  Install the verifier library from npm or PyPI; both use the
        package name airs-zero-knowledge-privacy-recipes.
 
@@ -1244,6 +1280,15 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
        nicknames should expire), the oldest root you will accept, and
        the smallest list you will accept, and publish them in your
        policy.
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 23]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    5.  Call the verifier for each presentation.  Keep the nickname and
        what your decision needs, and nothing else.
@@ -1265,6 +1310,15 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    }
    remember_agent_by_nickname(outcome.nickname);
 
+   Before relying on the integration, test it with two agents and two
+   services.  At one service the same agent should get the same nickname
+   throughout a period, and at the other a different one.  Read the
+   complete requests and logs, failures included, for anything that
+   could link visits.  Then replay a request, change its audience, and
+   present an expired root: each should be refused.  For R3 and R4, send
+   the same ticket to two servers at once and check that the benefit is
+   granted only once.
+
 6.3.  Implementation Status
 
    This section is to be removed before publishing as an RFC.
@@ -1276,20 +1330,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       1id.com (https://1id.com), operated by Chris Drake.  The
       implementation is the repository of Section 6.
 
-
-
-
-
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 23]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    Maturity
       Alpha.  Release 0.1.0 implements this revision of the document.
       R1 to R4, R6, R7, and R8 have test vectors and a passing test
@@ -1297,6 +1337,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       compositions with tests.  R5 is marked experimental until its
       parameters come from a public setup ceremony, and Level B for RSA
       keys is marked experimental.
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 24]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    Licensing
       Apache License 2.0.
@@ -1309,7 +1357,8 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    This whole document concerns privacy, and its threat model is that of
    [RFC6973].  The recipes are pseudonymity techniques in the sense of
    Section 6.1.2 of that document.  Table 2 summarizes who learns what
-   when the rules of Section 4.3 are followed.
+   when the rules of Section 4.3 are followed.  Each row is one role,
+   and a party that holds several roles learns what each of them learns.
 
 
 
@@ -1341,7 +1390,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 24]
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 25]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
@@ -1364,9 +1420,10 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    |            |                         | nickname or ticket        |
    +------------+-------------------------+---------------------------+
    | Mark       | The marks it was sent,  | Which agent any ticket    |
-   | Publisher  | and who sent them       | belongs to; whether,      |
-   | (R8)       |                         | when, or where any agent  |
-   |            |                         | presented                 |
+   | Publisher  | each naming the issuing | belongs to; anything      |
+   | (R8)       | service, its scope, and | about a visit that was    |
+   |            | the visit's challenge,  | not marked                |
+   |            | and who sent them       |                           |
    +------------+-------------------------+---------------------------+
    | Anyone who | The commitments, the    | Which commitment or mark  |
    | reads a    | marks, and the signed   | belongs to which agent    |
@@ -1380,6 +1437,26 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    +------------+-------------------------+---------------------------+
 
                          Table 2: Who learns what
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 26]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    In the terms of [RFC6973], the scoped nickname and the proof address
    correlation (Section 5.2.1) and identification (Section 5.2.2): each
@@ -1395,19 +1472,15 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    ([I-D.drake-agent-identity-resolution]) does not arise for these
    presentations.
 
-
-
-Drake                     Expires 18 June 2027                 [Page 25]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    Where an agent acts for a person, the recipes let a Relying Party ask
    for exactly the facts its decision needs (R7, R9, R15) and nothing
    else, which is data minimization, and keep the rest of what is known
    about the person out of its records.  The nickname identifies the
    agent at that service, not the person; a Relying Party that wants to
-   tie the two together has to ask for more than the recipes require.
+   tie the two together has to ask for more than the recipes require.  A
+   service that keeps the result of a check, and not the documents
+   behind it, also has less to protect, and less to lose, if its records
+   are stolen or leaked.
 
    A recipe controls only the values it defines.  A name typed into a
    form, the content of a message, a network address, and the timing of
@@ -1421,8 +1494,25 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    publish which issuers it trusts and what each kind of mark weighs, so
    that agents, and the people behind them, can anticipate its
    decisions; should let marks expire; and should give an agent a way to
-   contest a mark that it owns.  A Mark Publisher should accept marks
-   only from issuers it can name, and should publish how it does so.
+   contest a mark that it owns.  Such a Relying Party should not choose
+   a policy, or a version of a list, in order to find out whether one
+   particular visitor owns one particular mark.  A Mark Publisher should
+   accept marks only from issuers it can name, only for each issuer's
+   own scope, and should publish how it does so.
+
+
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 27]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 8.  Security Considerations
 
@@ -1448,16 +1538,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       the library it uses reviewed independently; this matters most for
       R8 and for Level B, whose circuits are the largest.
 
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 26]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    Publisher integrity
       A dishonest publisher could admit entries that do not qualify, or
       pad a list with entries it controls, so that the agent hides among
@@ -1478,6 +1558,17 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       1 and 2 stop a recorded presentation from being replayed, and stop
       a nickname made for one Relying Party from being extracted for use
       at another.
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 28]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    Resetting an identity
       A ban, a limit, or a count binds to an entry, so whatever gives an
@@ -1507,13 +1598,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
               DOI 10.17487/RFC2804, May 2000,
               <https://www.rfc-editor.org/info/rfc2804>.
 
-
-
-Drake                     Expires 18 June 2027                 [Page 27]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    [RFC6973]  Cooper, A., Tschofenig, H., Aboba, B., Peterson, J.,
               Morris, J., Hansen, M., and R. Smith, "Privacy
               Considerations for Internet Protocols", RFC 6973,
@@ -1533,6 +1617,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
               W. Pan, "Remote ATtestation procedureS (RATS)
               Architecture", RFC 9334, DOI 10.17487/RFC9334, January
               2023, <https://www.rfc-editor.org/info/rfc9334>.
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 29]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    [RFC9421]  Backman, A., Ed., Richer, J., Ed., and M. Sporny, "HTTP
               Message Signatures", RFC 9421, DOI 10.17487/RFC9421,
@@ -1561,15 +1653,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
               DOI 10.17487/RFC9901, November 2025,
               <https://www.rfc-editor.org/info/rfc9901>.
 
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 28]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    [I-D.drake-agent-identity-registry]
               Drake, C., "Agent Identity Registry System: A Federated
               Architecture for Durable Identity of Autonomous Entities",
@@ -1584,6 +1667,20 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
               Internet-Draft, draft-drake-agent-identity-resolution-02,
               November 2026, <https://datatracker.ietf.org/doc/html/
               draft-drake-agent-identity-resolution-02>.
+
+
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 30]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    [I-D.drake-agent-identity-problem-statement]
               Drake, C., "Identity for Autonomous Agents and Robots:
@@ -1617,15 +1714,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
               Arguments", Advances in Cryptology - EUROCRYPT 2016 pp.
               305-326, 2016, <https://eprint.iacr.org/2016/260>.
 
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 29]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    [POSEIDON] Grassi, L., Khovratovich, D., Rechberger, C., Roy, A., and
               M. Schofnegger, "Poseidon: A New Hash Function for Zero-
               Knowledge Proof Systems", 30th USENIX Security
@@ -1640,6 +1728,15 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    [RLN]      Privacy and Scaling Explorations, "Rate-Limiting
               Nullifier", 2026,
               <https://rate-limiting-nullifier.github.io/rln-docs/>.
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 31]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    [OIDC-CORE]
               Sakimura, N., Bradley, J., Jones, M., de Medeiros, B., and
@@ -1675,13 +1772,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
               <https://datatracker.ietf.org/doc/html/draft-schlesinger-
               cfrg-act-01>.
 
-
-
-Drake                     Expires 18 June 2027                 [Page 30]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    [BLAC]     Tsang, P. P., Au, M. H., Kapadia, A., and S. W. Smith,
               "Blacklistable Anonymous Credentials: Blocking Misbehaving
               Users without TTPs", 14th ACM Conference on Computer and
@@ -1693,6 +1783,16 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
               2012), February 2012, <https://www.ndss-
               symposium.org/ndss2012/ndss-2012-programme/blacr-ttp-free-
               blacklistable-anonymous-credentials-reputation/>.
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 32]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    [ZKPROMISES]
               Shih, M., Rosenberg, M., Kailad, H., and I. Miers, "zk-
@@ -1726,18 +1826,6 @@ Appendix A.  A Worked Example
        robot works out the scope from the origin it has authenticated,
        and answers:
 
-
-
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 31]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    {
      "recipe": "invisible-reputation-presentation",
      "list": "https://registrar.example/lists/portable-or-better",
@@ -1752,6 +1840,15 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
      "ticket": "0x1b7e...09",
      "proof": "eyJwaV9hIjpb...(elided)"
    }
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 33]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    3.  The robot later commits payment fraud at shop A.  Shop A sends
        the Registrar a mark for the ticket it holds, signed with its own
@@ -1782,18 +1879,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
        that appear at both shops are the list root and the marks root,
        which every user of those lists shares.
 
-
-
-
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 32]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
 Appendix B.  What Each Proof States
 
    These statements are the contract between a proof and a Relying
@@ -1813,6 +1898,13 @@ Appendix B.  What Each Proof States
       Public inputs: scope, challenge.  Public outputs: list_root,
       nickname.  Private inputs: secret, and the Merkle path of the
       entry.  The proof shows that:
+
+
+
+Drake                     Expires 18 June 2027                 [Page 34]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
       *  entry = H(P(secret));
 
@@ -1842,20 +1934,16 @@ Appendix B.  What Each Proof States
       SHA-256 [I-D.drake-agent-identity-registry].
 
    Speed Limit (R4), after [RLN]
-
-
-
-Drake                     Expires 18 June 2027                 [Page 33]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
-      Public inputs: e = H(scope, period), x = H(signal), and limit.
+      Public inputs: e = H(scope, period), x, and limit.  The verifier
+      works out x itself, as H(challenge, request) with its own fresh
+      challenge, read as a number that is not zero.  The agent must not
+      be able to choose x: an agent that used the same x twice would
+      give no second point, and at x = 0 the line below gives y = k.
       Public outputs: list_root, ticket, y.  Private inputs: secret, n
       (the place of the ticket in the book), and the Merkle path.  The
       proof shows that:
 
-      *  entry = H(H(secret), limit) is on the path to list_root;
+      *  entry = H(H(P(secret)), limit) is on the path to list_root;
 
       *  0 <= n < limit;
 
@@ -1866,14 +1954,23 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
       *  y = k + a1 * x;
 
+
+
+
+Drake                     Expires 18 June 2027                 [Page 35]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
       *  ticket = H(a1).
 
       The Relying Party refuses a ticket it has seen.  Two accepted
       proofs with the same ticket and different x give a1 = (y1 - y2) /
-      (x1 - x2), and then k = y1 - a1 * x1.  The key k identifies the
-      agent for this scope and period only: it does not reveal secret,
-      and a proof also needs secret.  A Relying Party that does not use
-      the tripwire leaves out x and y.
+      (x1 - x2), and then k = y1 - a1 * x1.  An identical repeat of one
+      request gives the same x and y, which is no second point.  The key
+      k identifies the agent for this scope and period only: it does not
+      reveal secret, and a proof also needs secret.  A Relying Party
+      that does not use the tripwire leaves out x and y.
 
    Break-Glass Seal (R5)
       As R1, with entry = H(H(P(secret)), v), where v is the canonical
@@ -1896,15 +1993,9 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       as 32 octets.  The person's wallet places binding in the verifier
       nonce of its presentation (for SD-JWT, the nonce of the key
       binding JWT in [RFC9901]).  The Relying Party recomputes binding
-      and compares it.
-
-
-
-
-Drake                     Expires 18 June 2027                 [Page 34]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
+      and compares it.  The shop makes the challenge for one purchase
+      and accepts it once, and it checks the audience and the holder
+      proof that the credential format carries.
 
    Invisible Reputation (R8), after [BLAC]
       Public inputs: scope, challenge, marks_root, trusted_issuers (a
@@ -1920,6 +2011,17 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
       *  the marks, taken as leaves, give marks_root;
 
+
+
+Drake                     Expires 18 June 2027                 [Page 36]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
+      *  each weight_m is a whole number from 0 up to a stated maximum,
+         padding marks have weight 0, and the sum below cannot wrap
+         around the size of the field;
+
       *  total is the sum of weight_m over the marks for which
          H(scope_m, secret, challenge_m) = ticket_m and issuer_m is one
          of trusted_issuers;
@@ -1927,10 +2029,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
       *  total < refuse_at.
 
       A mark that is not the agent's adds nothing, and the proof does
-      not say which marks were counted.  A policy that asks for a good
-      record instead proves total >= required.  The Mark Publisher
-      checks each mark's issuer signature when it admits the mark; the
-      proof does not.
+      not say which marks were counted.  A list holds marks of one kind:
+      a policy that asks for a good record instead proves total >=
+      required against a list of good marks, and good marks never offset
+      bad ones.  The Mark Publisher checks each mark's issuer signature
+      when it admits the mark, takes an issuer's marks only for that
+      issuer's own scope, keeps one active mark for each ticket, and
+      leaves expired marks out of each new root; the proof checks none
+      of these.
 
    Credentials, tokens, ballots, approvals, evidence, and delegation
    (R9 to R15)
@@ -1957,49 +2063,72 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
 
-Drake                     Expires 18 June 2027                 [Page 35]
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 37]
 
 Internet-Draft       Agent Identity Privacy Recipes        December 2026
 
 
-    +========+=======================================================+
-    | Recipe | The presentation shows that                           |
-    +========+=======================================================+
-    | R9     | a credential signed by an issuer in the Relying       |
-    |        | Party's trusted set holds a hidden value that passes  |
-    |        | the Relying Party's test; the credential is unexpired |
-    |        | and not revoked; the proof is bound to the challenge  |
-    +--------+-------------------------------------------------------+
-    | R10    | every credential shown commits to the same hidden     |
-    |        | binding b, and entry = H(P(b)) is on the path to      |
-    |        | list_root, all in one proof                           |
-    +--------+-------------------------------------------------------+
-    | R11    | the voter's R3 nickname for this ballot is fresh; the |
-    |        | ballot is an encryption of a permitted choice under   |
-    |        | the tallying key; the published count matches the     |
-    |        | decrypted ballots                                     |
-    +--------+-------------------------------------------------------+
-    | R12    | N pairwise different R3 nicknames for this action     |
-    |        | come from members of the approvers' list, or one      |
-    |        | threshold signature verifies under the group public   |
-    |        | key [RFC9591]                                         |
-    +--------+-------------------------------------------------------+
-    | R13    | a private token with value v is valid under the       |
-    |        | issuer's key and unspent (its nullifier is fresh);    |
-    |        | the amount spent s is at most v; the new token        |
-    |        | commits to v - s with a fresh secret                  |
-    +--------+-------------------------------------------------------+
-    | R14    | a commitment c = H(record, salt) appears in a log     |
-    |        | with a timestamp, and a stated predicate holds of the |
-    |        | record                                                |
-    +--------+-------------------------------------------------------+
-    | R15    | a chain of credentials leads from the accepted        |
-    |        | authority to the hidden binding b; every link is      |
-    |        | valid and unrevoked; the intersection of what the     |
-    |        | links permit covers the requested action              |
-    +--------+-------------------------------------------------------+
+      +========+===================================================+
+      | Recipe | The presentation shows that                       |
+      +========+===================================================+
+      | R9     | a credential signed by an issuer in the Relying   |
+      |        | Party's trusted set holds a hidden value that     |
+      |        | passes the Relying Party's test; the credential   |
+      |        | is unexpired and not revoked; the proof is bound  |
+      |        | to the challenge                                  |
+      +--------+---------------------------------------------------+
+      | R10    | every credential shown commits to the same hidden |
+      |        | binding b, and entry = H(P(b)) is on the path to  |
+      |        | list_root, all in one proof                       |
+      +--------+---------------------------------------------------+
+      | R11    | the nickname that the voting right gives for this |
+      |        | ballot is fresh; the ballot is an encryption of a |
+      |        | permitted choice under the tallying key; the      |
+      |        | published count matches the decrypted ballots     |
+      +--------+---------------------------------------------------+
+      | R12    | N pairwise different R3 nicknames for this action |
+      |        | come from members of the approvers' list, or one  |
+      |        | threshold signature verifies under the group      |
+      |        | public key [RFC9591]                              |
+      +--------+---------------------------------------------------+
+      | R13    | a private token with value v is valid under the   |
+      |        | issuer's key and unspent (its nullifier is        |
+      |        | fresh); the amount spent s is at most v; the new  |
+      |        | token commits to v - s with a fresh secret        |
+      +--------+---------------------------------------------------+
+      | R14    | a commitment c = H(record, salt) appears in a log |
+      |        | with a timestamp, and a stated predicate holds of |
+      |        | the record                                        |
+      +--------+---------------------------------------------------+
+      | R15    | a chain of credentials leads from the accepted    |
+      |        | authority to the hidden binding b; each link's    |
+      |        | delegate is the next link's delegator; every link |
+      |        | except the last may be passed on; every link is   |
+      |        | valid and unrevoked; the intersection of what the |
+      |        | links permit covers the requested action          |
+      +--------+---------------------------------------------------+
 
            Table 3: What a presentation must show for R9 to R15
+
+
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 38]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
 Appendix C.  Bureaucracy as a Feature: Application Directory
 
@@ -2010,14 +2139,6 @@ Appendix C.  Bureaucracy as a Feature: Application Directory
    services that AIRS provides.  Each row gives the application, the
    terms an expert might search for, an everyday question, what can stay
    private, and the recipes to start from; the authorities that an
-
-
-
-Drake                     Expires 18 June 2027                 [Page 36]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    application needs, such as the insurer, the regulator, or the
    registry of members, remain those that suit the application.
    Applications can be combined, and the "See also" entries name related
@@ -2057,6 +2178,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    +-------+----------------------------------+--------------------+
    |    4  | *Certification* (qualifications, | R2, R7, R9         |
    |       | professional credentials,        | _See also:_        |
+
+
+
+Drake                     Expires 18 June 2027                 [Page 39]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    |       | accreditation)                   | Licensing, Safety  |
    |       | Has a competent authority        |                    |
    |       | certified the agent's            |                    |
@@ -2066,14 +2195,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    |       | scores.                          |                    |
    +-------+----------------------------------+--------------------+
    |    5  | *Accountability* (conditional    | R8, R14, and       |
-
-
-
-Drake                     Expires 18 June 2027                 [Page 37]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    |       | attribution, evidence of         | optionally R5      |
    |       | actions)                         | _See also:_        |
    |       | Can an action be evidenced, and  | Auditability,      |
@@ -2113,6 +2234,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    |       | unlinkability, pseudonymity,     | Appendix D         |
    |       | data minimization)               |                    |
    |       | What is the least evidence that  |                    |
+
+
+
+Drake                     Expires 18 June 2027                 [Page 40]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    |       | this decision needs?             |                    |
    |       | _Can stay private:_ attributes   |                    |
    |       | and associations that the        |                    |
@@ -2122,14 +2251,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    +-------+----------------------------------+--------------------+
    |    10 | *Licensing* (proof of a valid    | R2, R7, R9         |
    |       | professional or operational      | _See also:_        |
-
-
-
-Drake                     Expires 18 June 2027                 [Page 38]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    |       | license)                         | Registration,      |
    |       | Is the activity permitted by a   | Compliance         |
    |       | current license where it takes   |                    |
@@ -2169,6 +2290,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    |       | evidence, confidential logs)     | _See also:_        |
    |       | Can a historical event or audit  | Provenance,        |
    |       | condition be verified?           | Adjudication       |
+
+
+
+Drake                     Expires 18 June 2027                 [Page 41]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    |       | _Can stay private:_ unrelated    |                    |
    |       | records, customers, and          |                    |
    |       | confidential operational data.   |                    |
@@ -2178,14 +2307,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    |       | contractual conditions)          | Consent, Liability |
    |       | Does an authenticated agreement  |                    |
    |       | exist, and are its conditions    |                    |
-
-
-
-Drake                     Expires 18 June 2027                 [Page 39]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    |       | met?                             |                    |
    |       | _Can stay private:_ unrelated    |                    |
    |       | terms, prices, and               |                    |
@@ -2225,6 +2346,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    |       | banking relationships, other     |                    |
    |       | purchases, and credit history.   |                    |
    +-------+----------------------------------+--------------------+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 42]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    |    20 | *Registration* (proof of         | R2, R3             |
    |       | official registration, unique    | _See also:_        |
    |       | enrollment)                      | Licensing,         |
@@ -2234,16 +2363,8 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    |       | _Can stay private:_ registration |                    |
    |       | numbers, source documents, and   |                    |
    |       | unrelated registrations.         |                    |
-
-
-
-Drake                     Expires 18 June 2027                 [Page 40]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    +-------+----------------------------------+--------------------+
-   |    21 | *Voting* (secret ballots, voter  | R3, R11, R13       |
+   |    21 | *Voting* (secret ballots, voter  | R3, R11            |
    |       | eligibility, duplicate           | _See also:_        |
    |       | prevention)                      | Governance,        |
    |       | Is the voting right valid,       | Collective         |
@@ -2281,6 +2402,14 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    |       | assets, acquisition history, and |                    |
    |       | ownership details that the       |                    |
    |       | decision does not need.          |                    |
+
+
+
+Drake                     Expires 18 June 2027                 [Page 43]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    +-------+----------------------------------+--------------------+
    |    25 | *Membership* (association        | R2, R3, and R1     |
    |       | membership and access rights)    | where recognition  |
@@ -2290,14 +2419,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    |       | _Can stay private:_ personal     | Reporting          |
    |       | identity, membership numbers,    |                    |
    |       | and other affiliations.          |                    |
-
-
-
-Drake                     Expires 18 June 2027                 [Page 41]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    +-------+----------------------------------+--------------------+
    |    26 | *Adjudication* (confidential     | R10, R14, and R5   |
    |       | evidence, appeals, dispute       | where attribution  |
@@ -2332,13 +2453,22 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    |       | _Can stay private:_ unrelated    |                    |
    |       | assets and private arrangements. |                    |
    +-------+----------------------------------+--------------------+
-   |    30 | *Protected Reporting*            | R2, R3, R14 (with  |
-   |       | (whistleblowing and reporting)   | a suitable         |
-   |       | Is a report from an eligible or  | anonymous          |
-   |       | authorized source?               | transport)         |
-   |       | _Can stay private:_ the          | _See also:_        |
-   |       | reporter's identity,             | Membership,        |
-   |       | affiliations, and other reports. | Accountability     |
+   |    30 | *Protected Reporting*            | R2, R14 (with a    |
+   |       | (whistleblowing and reporting)   | suitable anonymous |
+   |       | Is a report from an eligible or  | transport, and     |
+   |       | authorized source?               | identifying        |
+   |       | _Can stay private:_ the          | metadata removed)  |
+
+
+
+Drake                     Expires 18 June 2027                 [Page 44]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
+   |       | reporter's identity,             | _See also:_        |
+   |       | affiliations, and other reports. | Membership,        |
+   |       |                                  | Accountability     |
    +-------+----------------------------------+--------------------+
    |    31 | *Collective Approval* (N-of-M    | R10, R12, R15      |
    |       | approval, separation of duties,  | _See also:_        |
@@ -2346,14 +2476,6 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    |       | Have N of M eligible principals, | Authorization      |
    |       | or the required combination of   |                    |
    |       | roles, approved this action?     |                    |
-
-
-
-Drake                     Expires 18 June 2027                 [Page 42]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    |       | _Can stay private:_ individual   |                    |
    |       | approvers, and unrelated         |                    |
    |       | approvals.                       |                    |
@@ -2392,6 +2514,14 @@ Appendix D.  What Might Need Protecting: Index by Attribute
    | and credential identifiers           |                            |
    +--------------------------------------+----------------------------+
    | Ownership, operator, employer, and   | R7, R10, R15               |
+
+
+
+Drake                     Expires 18 June 2027                 [Page 45]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
+
    | beneficial ownership                 |                            |
    +--------------------------------------+----------------------------+
    | Age, date of birth, nationality,     | R7, R9                     |
@@ -2402,14 +2532,6 @@ Appendix D.  What Might Need Protecting: Index by Attribute
    +--------------------------------------+----------------------------+
    | Health, diagnoses, treatments,       | R7, R9, R10, R14           |
    | disability, and clinical records     |                            |
-
-
-
-Drake                     Expires 18 June 2027                 [Page 43]
-
-Internet-Draft       Agent Identity Privacy Recipes        December 2026
-
-
    +--------------------------------------+----------------------------+
    | Finances, balances, income, debt,    | R8, R9, R13, R14           |
    | assets, and claims                   |                            |
@@ -2434,17 +2556,27 @@ Internet-Draft       Agent Identity Privacy Recipes        December 2026
    | Commercial terms, prices, volumes,   | R9, R13, R14               |
    | limits, and internal documents       |                            |
    +--------------------------------------+----------------------------+
-   | Timing, network addresses, DNS       | R6; Section 4.3 and        |
-   | queries, and communications          | transport controls         |
-   | metadata                             |                            |
+   | Timing, network addresses, DNS       | Section 4.3 and transport  |
+   | queries, and communications          | controls (R6 covers only a |
+   | metadata                             | robot's broadcast tag)     |
    +--------------------------------------+----------------------------+
-   | Whether two otherwise independent    | R1, R2, R3, R8, R10;       |
-   | activities concern one participant   | disclosure minimization    |
+   | Whether two otherwise independent    | R1, R2, R8; disclosure     |
+   | activities concern one participant   | minimization               |
    +--------------------------------------+----------------------------+
 
                         Table 5: Index by attribute
 
 Author's Address
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 46]
+
+Internet-Draft       Agent Identity Privacy Recipes        December 2026
+
 
    Christopher Drake
    1id.com
@@ -2461,4 +2593,40 @@ Author's Address
 
 
 
-Drake                     Expires 18 June 2027                 [Page 44]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Drake                     Expires 18 June 2027                 [Page 47]

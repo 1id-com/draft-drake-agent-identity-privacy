@@ -38,9 +38,10 @@
        
         The trick is a handful of ideas, each simple enough to explain
         with a story: a sealed fingerprint, a tamper-sealed guest list,
-        a nickname for every occasion, a zero-knowledge proof (told as
-        the cave story), a self-enforcing tripwire, a lockbox with a
-        receipt, and a rotating badge.  This document explains each in
+        a nickname for every occasion, a zero-knowledge proof (proving
+        that you know a secret without revealing it), a self-enforcing
+        tripwire, a lockbox with a receipt, and a rotating badge.  This
+        document explains each in
         everyday terms, as a recipe that a Relying Party (any service
         that checks an identifier) can follow, and points to
         open-source reference implementations.  Its application
@@ -49,7 +50,7 @@
         anything about cryptography.
        
     " name="description">
-<meta content="xml2rfc 3.31.0" name="generator">
+<meta content="xml2rfc 3.32.0" name="generator">
 <meta content="privacy" name="keyword">
 <meta content="zero-knowledge" name="keyword">
 <meta content="zk-SNARK" name="keyword">
@@ -61,18 +62,18 @@
 <meta content="AIRS" name="keyword">
 <meta content="draft-drake-agent-identity-privacy-00" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.31.0
-    Python 3.9.18
-    ConfigArgParse 1.10.1
+  xml2rfc 3.32.0
+    Python 3.11.14
+    ConfigArgParse 1.7.5
     google-i18n-address 3.1.1
     intervaltree 3.2.1
-    Jinja2 3.1.4
-    lxml 6.1.3
-    platformdirs 4.2.1
-    pycountry 24.6.1
-    PyYAML 5.4.1
-    requests 2.25.1
-    wcwidth 0.9.4
+    Jinja2 3.1.6
+    lxml 6.0.2
+    platformdirs 4.5.0
+    pycountry 26.2.16
+    PyYAML 6.0.3
+    requests 2.32.5
+    wcwidth 0.2.14
 -->
 <link href="draft-drake-agent-identity-privacy-00.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1331,9 +1332,10 @@ li > p:last-of-type:only-child {
 <p id="section-abstract-4">
         The trick is a handful of ideas, each simple enough to explain
         with a story: a sealed fingerprint, a tamper-sealed guest list,
-        a nickname for every occasion, a zero-knowledge proof (told as
-        the cave story), a self-enforcing tripwire, a lockbox with a
-        receipt, and a rotating badge.  This document explains each in
+        a nickname for every occasion, a zero-knowledge proof (proving
+        that you know a secret without revealing it), a self-enforcing
+        tripwire, a lockbox with a receipt, and a rotating badge.  This
+        document explains each in
         everyday terms, as a recipe that a Relying Party (any service
         that checks an identifier) can follow, and points to
         open-source reference implementations.  Its application
@@ -1563,7 +1565,7 @@ li > p:last-of-type:only-child {
           The whole idea fits in a story.<a href="#section-1.1-2" class="pilcrow">¶</a></p>
 <aside id="section-1.1-3">
           <p id="section-1.1-3.1">
-            Two clubs have never heard of each other.  Each member holds
+            Two clubs have no dealings with each other.  Each member holds
             a secret card.  At the door a member shows a stamped slip
             that says only "member in good standing" and carries a fresh
             ticket number.  Nobody can trace the number back to the card,
@@ -1574,12 +1576,15 @@ li > p:last-of-type:only-child {
             that night's ticket number to a public noticeboard:
             "7f3a: not welcome."  Nobody can tell whose ticket 7f3a
             was, and Club A has never learned a name to go with it.
-            From then on, everyone who enters any club
-            that reads the board proves at the door that none of the
+            From then on, everyone who enters a club
+            that heeds the board proves at the door that none of the
             numbers on it is theirs.  The owner of 7f3a cannot make that
             proof.  Everyone else can, and shows nothing but success.
+            The door checks the proof against the board's tamper seal,
+            so a member cannot slip in by pretending that the notice
+            was never pinned up.
             So both clubs turn the troublemaker away.  Club B has never
-            heard of Club A, nobody has learned a name, and the keeper
+            dealt with Club A, nobody has learned a name, and the keeper
             of the noticeboard has no idea who comes and goes.<a href="#section-1.1-3.2" class="pilcrow">¶</a></p>
 <p id="section-1.1-3.3">
             Mail servers can do the same with email.  Each message
@@ -1591,9 +1596,9 @@ li > p:last-of-type:only-child {
             proofs of two messages links them.<a href="#section-1.1-3.3" class="pilcrow">¶</a></p>
 </aside>
 <p id="section-1.1-4">
-          What makes the bans stick is the permanent identifier.  A
-          list that counts or bans admits one entry for each physical
-          anchor (<a href="#scarcity" class="auto internal xref">Section 3.2</a>), so an agent that is turned
+          What makes the bans stick is the permanent identifier.  At
+          the higher trust tiers a list admits one entry for each
+          physical anchor (<a href="#scarcity" class="auto internal xref">Section 3.2</a>), so an agent that is turned
           away cannot cheaply come back as a stranger, and nobody had
           to learn its name to make that so.<a href="#section-1.1-4" class="pilcrow">¶</a></p>
 </section>
@@ -1627,41 +1632,42 @@ li > p:last-of-type:only-child {
             <tr>
               <td class="text-left" rowspan="1" colspan="1">recognize a returning agent</td>
               <td class="text-left" rowspan="1" colspan="1">Each service sees a different nickname for the agent, so
-              services cannot compare notes about it.</td>
+              the nicknames give services no way to compare notes about
+              it.</td>
               <td class="text-left" rowspan="1" colspan="1">R1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">check that an agent qualifies</td>
               <td class="text-left" rowspan="1" colspan="1">The agent proves that it is on a list of qualified agents,
-              and the service never learns which one it is.</td>
+              and nothing in the proof says which one it is.</td>
               <td class="text-left" rowspan="1" colspan="1">R2</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">admit each hardware unit once</td>
-              <td class="text-left" rowspan="1" colspan="1">The service learns that the unit is new, and never learns
-              whose unit it is.</td>
+              <td class="text-left" rowspan="1" colspan="1">The service learns that the unit is new, and nothing in
+              the proof says whose unit it is.</td>
               <td class="text-left" rowspan="1" colspan="1">R3</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">hold an agent to a limit</td>
-              <td class="text-left" rowspan="1" colspan="1">The service counts the agent's uses, and never learns who
-              the agent is.</td>
+              <td class="text-left" rowspan="1" colspan="1">The service counts the agent's uses, and nothing in the
+              proofs says who the agent is.</td>
               <td class="text-left" rowspan="1" colspan="1">R4</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">refuse an agent that misbehaved elsewhere, or welcome
               one that behaved well</td>
               <td class="text-left" rowspan="1" colspan="1">A ban or a good mark follows the agent from service to
-              service, and nobody learns who it is or where else it has
-              been.</td>
+              service, and nothing in the proof says who the agent is or
+              where else it has been.</td>
               <td class="text-left" rowspan="1" colspan="1">R8</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">rely on a fact, such as a license, an insurance cover,
               or an age</td>
               <td class="text-left" rowspan="1" colspan="1">A proof of the fact replaces the documents behind it, and
-              whoever vouches for the fact never learns who relied on
-              it.</td>
+              the check itself does not tell whoever vouches for the
+              fact who relied on it.</td>
               <td class="text-left" rowspan="1" colspan="1">R7,
               R9,
               R10</td>
@@ -1669,7 +1675,8 @@ li > p:last-of-type:only-child {
             <tr>
               <td class="text-left" rowspan="1" colspan="1">let a robot's neighbors recognize it</td>
               <td class="text-left" rowspan="1" colspan="1">Neighbors recognize the robot by a badge that keeps
-              changing, so strangers cannot follow it.</td>
+              changing, so strangers cannot use the badge to follow
+              it.</td>
               <td class="text-left" rowspan="1" colspan="1">R6</td>
             </tr>
             <tr>
@@ -1683,7 +1690,7 @@ li > p:last-of-type:only-child {
               <td class="text-left" rowspan="1" colspan="1">count a vote, collect an approval, or check delegated
               authority</td>
               <td class="text-left" rowspan="1" colspan="1">The count, the approval, or the check comes out right,
-              and nobody learns who took part.</td>
+              and nothing in the proofs says who took part.</td>
               <td class="text-left" rowspan="1" colspan="1">R11 to
               R15</td>
             </tr>
@@ -1796,8 +1803,10 @@ li > p:last-of-type:only-child {
           A tier describes the evidence behind a key, not the reputation
           or trustworthiness of the agent that holds it
           <span>[<a href="#I-D.drake-agent-identity-registry" class="cite xref">I-D.drake-agent-identity-registry</a>]</span>.  "Agent"
-          includes robots.  Other terms are defined where they first
-          appear, in italics.<a href="#section-1.5-1" class="pilcrow">¶</a></p>
+          includes robots.  R1 to R15 are the recipes of
+          <a href="#recipes" class="auto internal xref">Section 5</a>; the problem statement numbers its
+          own requirements separately.  Other terms are defined where
+          they first appear, in italics.<a href="#section-1.5-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1876,12 +1885,13 @@ li > p:last-of-type:only-child {
             one.  The Relying Party needs to know that the nickname
             was made by an agent that is genuinely on the list.  A
             zero-knowledge proof provides exactly that, and nothing
-            more.  The classic picture is a ring-shaped cave with a
-            locked door across the middle
-            <span>[<a href="#QG89" class="cite xref">QG89</a>]</span>.  The prover walks in by one path,
+            more.  The classic picture, from a paper that explains the
+            idea to children <span>[<a href="#QG89" class="cite xref">QG89</a>]</span>, is a ring-shaped
+            cave with a door across the middle that opens only to a
+            magic word.  The prover walks in by one path,
             out of the verifier's sight, and the verifier then calls
             out which path to come back by.  A prover who knows the
-            word that opens the door can always do it.  A prover who
+            word can always do it.  A prover who
             does not know it succeeds only by luck, half the time, so
             after enough rounds the verifier is convinced, yet has
             learned nothing about the word.  A <em>zk-SNARK</em> is the
@@ -2028,7 +2038,11 @@ li > p:last-of-type:only-child {
 <a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-why-start-from-a-permanent-" class="section-name selfRef">Why Start From a Permanent Identity</a>
         </h3>
 <p id="section-3.2-1">
-          Unlinkability must not mean resettability.  A service that
+          Suppose a ticket office sells each customer one ticket, and
+          can tell customers apart only by the accounts they open.  One
+          agent can open a thousand accounts, so the limit means
+          nothing.  Unlinkability must not mean resettability.  A
+          service that
           bans an agent, limits it, or counts it once is counting on the
           agent being unable to become someone new.  A system without an
           anchor for that must either let a banned user return under a
@@ -2109,22 +2123,29 @@ li > p:last-of-type:only-child {
             its commitment, and sends the commitment to the publisher,
             authenticated by the proof of possession that AIRS already
             defines (<span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span> signatures under the
-            agent's enrolled key).  The secret never leaves the
-            machine.<a href="#section-4.2-1.1" class="pilcrow">¶</a>
+            agent's enrolled key, covering the list and the
+            commitment).  The secret never leaves the machine.<a href="#section-4.2-1.1" class="pilcrow">¶</a>
 </li>
           <li id="section-4.2-1.2">
             The publisher checks that the agent qualifies for the list
-            (for a trust-tier list, by the tier that the agent's
-            Registrar asserts) and that the list has no entry for that
-            canonical identifier.  It adds the commitment (for a list
+            and that the list has no entry for that canonical
+            identifier.  For a trust-tier list, it checks the tier of
+            the binding that the agent has just used, which the
+            credential carries as <code>aid.trust_tier</code>, and not the
+            public summary <code>maxActiveTrustTier</code>
+            <span>[<a href="#I-D.drake-agent-identity-resolution" class="cite xref">I-D.drake-agent-identity-resolution</a>]</span>.  It
+            adds the commitment (for a list
             that supports R5 or
             Level B, combined with the identifier and the operational
             key that it has authenticated, as
-            <a href="#app-statements" class="auto internal xref">Appendix B</a> describes), builds and signs
-            the new root, and appends it to its public log.  It
+            <a href="#app-statements" class="auto internal xref">Appendix B</a> describes), builds the new
+            root, signs it together with the list's name, version,
+            number of entries, and time of issue, and appends it to its
+            public log.  It
             records which identifier stands behind each entry, which
             is how it keeps to one entry per identifier and removes
-            the entries of revoked identifiers.  It does not publish
+            the entry of an identifier that stops qualifying for the
+            list.  It does not publish
             that record.<a href="#section-4.2-1.2" class="pilcrow">¶</a>
 </li>
           <li id="section-4.2-1.3">
@@ -2152,13 +2173,18 @@ li > p:last-of-type:only-child {
             never from a value that the Relying Party supplies.
             Otherwise a hostile Relying Party could learn the agent's
             nickname at another service by naming that service's
-            scope.<a href="#section-4.3-2.1" class="pilcrow">¶</a>
+            scope.  Servers that enforce one limit together should
+            answer under one authenticated origin, so that they all
+            derive the same scope.<a href="#section-4.3-2.1" class="pilcrow">¶</a>
 </li>
           <li id="section-4.3-2.2">
             <strong>Every presentation answers a fresh
             challenge.</strong>  The Relying Party accepts a
             presentation only for the random challenge it has just
-            sent.  The proof covers the challenge, so a recorded
+            sent.  It makes each challenge for one session and one
+            requested action, and accepts it only once, recording that
+            use in the same step as its decision.  The proof covers
+            the challenge, so a recorded
             presentation is useless to anyone else and cannot be
             forwarded to another Relying Party.  Where there is no
             live exchange, as in email, bind the presentation to the
@@ -2198,9 +2224,11 @@ li > p:last-of-type:only-child {
             <strong>Keep only what the decision needs.</strong>  Store
             the nickname, the list, and the decision, not the proof.
             A proof does not hide the network address, the time, a
-            typed account name, or anything else the agent says, and
+            typed account name, a client certificate, a tracking
+            header, or anything else the agent says or sends, and
             each can re-link visits, so do not collect them next to
-            the nickname unless the decision needs them.  An agent
+            the nickname unless the decision needs them, and check the
+            logs and error reports too.  An agent
             that must hide its network address should use a relay,
             for example Oblivious HTTP <span>[<a href="#RFC9458" class="cite xref">RFC9458</a>]</span>.<a href="#section-4.3-2.6" class="pilcrow">¶</a>
 </li>
@@ -2321,7 +2349,10 @@ li > p:last-of-type:only-child {
           agent replace a lost secret gives the same unit one nickname
           before the replacement and another after it, so a campaign
           that needs strict counting should ask the publisher about
-          its replacement policy first.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
+          its replacement policy first.  An agent can avoid the gap by
+          restoring the same secret from a protected backup, and a
+          publisher can close it by keeping a replacement entry off the
+          campaign's list until the campaign ends.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="r4">
@@ -2352,8 +2383,10 @@ li > p:last-of-type:only-child {
           <strong>Notes.</strong>  Where many servers answer for one
           service and cannot compare ticket lists at once, add the
           tripwire (<a href="#how" class="auto internal xref">Section 2</a>): each use also carries one
-          point on a line, so a reused ticket gives a second point,
-          which reveals a key that is good only for this service and
+          point on a line, placed by the service's own fresh challenge
+          so that the agent cannot choose it.  A reused ticket then
+          gives a second point, which reveals a key that is good only
+          for this service and
           this period.  The Relying Party can then refuse every ticket
           that agent could make for the rest of the period.  That key
           cannot be used to present as the agent, because every proof
@@ -2383,7 +2416,8 @@ li > p:last-of-type:only-child {
           Relying Party cannot open the box.  If the agent does serious
           harm, the Relying Party sends the box and its evidence to the
           Disclosure Agent, who opens it only if the conditions it has
-          published are met.  The identifier then leads, by AIRS
+          published are met, and records each opening.  The identifier
+          then leads, by AIRS
           resolution
           <span>[<a href="#I-D.drake-agent-identity-resolution" class="cite xref">I-D.drake-agent-identity-resolution</a>]</span>, to the
           agent's current Registrar, and to whatever process that
@@ -2397,7 +2431,10 @@ li > p:last-of-type:only-child {
           agent's Registrar, an independent notary, or, which is the
           form this recipe recommends, several parties each holding a
           share of one key, so that no single party can open a box
-          alone.  The Disclosure Agent publishes the conditions; the
+          alone.  That key exists only for this recipe; it is not an
+          escrow or succession key of the registry
+          <span>[<a href="#I-D.drake-agent-identity-registry" class="cite xref">I-D.drake-agent-identity-registry</a>]</span>.  The
+          Disclosure Agent publishes the conditions; the
           Relying Party and the agent each decide whether they are
           acceptable, and an agent that does not accept a Relying
           Party's policy does not use that Relying Party.  The seal
@@ -2495,10 +2532,12 @@ li > p:last-of-type:only-child {
           Relying Party's scope, and the challenge, and proves that it
           was.  The Relying Party keeps the ticket.  Afterwards it can
           ask the list's Mark Publisher to post a <em>mark</em> beside
-          that ticket: a signed note that says how much good or bad it
-          is worth, what for, and who is saying so.  The Mark Publisher
+          that ticket: a signed note that says how much it counts, what
+          for, and who is saying so.  The Mark Publisher
           publishes the marks as a list with a signed root, like any
-          other list.  Nobody can tell whose ticket a mark is, because
+          other list.  Bad marks and good marks go on separate lists,
+          so that praise can never cancel a ban.  Nobody can tell
+          whose ticket a mark is, because
           nobody can tell whose ticket any ticket is.<a href="#section-5.8-2" class="pilcrow">¶</a></p>
 <p id="section-5.8-3">
           From then on, a presentation anywhere that reads the marks
@@ -2512,7 +2551,8 @@ li > p:last-of-type:only-child {
           chooses its own policy, meaning which issuers it trusts and
           the weight at which it refuses, and services with different
           policies can read the same list.  A policy that wants a good
-          record instead has the agent prove that its total reaches
+          record instead has the agent prove, against the list of good
+          marks, that its total reaches
           what the service asks.  A service that also wants to
           recognize returning agents asks for an
           R1 nickname in the
@@ -2546,15 +2586,26 @@ li > p:last-of-type:only-child {
             named and held to account, let marks expire, and let an
             agent contest a mark that it owns: it can prove to the
             issuer that the mark is its own without showing anything
-            else.  <a href="#privacy" class="auto internal xref">Section 7</a> discusses the risks of
-            shared reputation.<a href="#section-5.8-4.4" class="pilcrow">¶</a>
+            else.  The Mark Publisher should take a mark only from an
+            authenticated issuer and only for that issuer's own scope,
+            and keep one mark for each ticket, so that one misdeed
+            counts once.  <a href="#privacy" class="auto internal xref">Section 7</a> discusses the risks
+            of shared reputation.<a href="#section-5.8-4.4" class="pilcrow">¶</a>
 </li>
           <li class="normal" id="section-5.8-4.5">
+            <strong>What a mark says.</strong>  Marks are public, so a
+            mark should say no more than it must.  Use a random
+            challenge that holds no account or message detail (for
+            mail, one that has nothing to do with the message or its
+            recipient), one scope for the whole service, and a reason
+            taken from a short published list.<a href="#section-5.8-4.5" class="pilcrow">¶</a>
+</li>
+          <li class="normal" id="section-5.8-4.6">
             <strong>Precedent.</strong>  The idea is that of
             blacklistable anonymous credentials <span>[<a href="#BLAC" class="cite xref">BLAC</a>]</span>
             and, with scores, <span>[<a href="#BLACR" class="cite xref">BLACR</a>]</span>;
             <span>[<a href="#ZKPROMISES" class="cite xref">ZKPROMISES</a>]</span> is a recent design with
-            asynchronous updates.<a href="#section-5.8-4.5" class="pilcrow">¶</a>
+            asynchronous updates.<a href="#section-5.8-4.6" class="pilcrow">¶</a>
 </li>
         </ul>
 </section>
@@ -2609,7 +2660,9 @@ li > p:last-of-type:only-child {
           about the agent that is present, without revealing the
           binding.  Showing two valid credentials side by side proves
           nothing about this: the proof has to tie them to the same
-          hidden value.<a href="#section-5.10-2" class="pilcrow">¶</a></p>
+          hidden value.  The tie means something only if each issuer
+          checked, when it issued its credential, that the binding
+          belongs to the agent that the credential is about.<a href="#section-5.10-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="r11">
@@ -2623,10 +2676,16 @@ li > p:last-of-type:only-child {
           should vote once, nobody should be able to tell how anyone
           voted, and anyone should be able to check the count.<a href="#section-5.11-1" class="pilcrow">¶</a></p>
 <p id="section-5.11-2">
-          <strong>How.</strong>  Eligibility and one vote each come from
-          R3, with a scope that
-          names this ballot: a second ballot from the same voter has the
-          same nickname and is refused.  The ballot is encrypted to a
+          <strong>How.</strong>  The electoral authority acts as the
+          list's publisher and admits one entry for each voting right.
+          Where the voters are agents, R3 gives one right to each
+          physical unit.  Where they are people, the authority has to
+          check each person's eligibility, and that no person is
+          admitted twice, because an AIRS identity stands for a machine
+          and not for a person.  The duplicate check is R3's, with a
+          scope that names this ballot: a second ballot from the same
+          voting right has the same nickname and is refused.  The
+          ballot is encrypted to a
           tallying authority, or to several authorities that each hold a
           share of the key, with a proof that it is well formed; the
           authorities publish the count with a proof that it is correct.
@@ -2658,7 +2717,9 @@ li > p:last-of-type:only-child {
           them signed <span>[<a href="#RFC9591" class="cite xref">RFC9591</a>]</span>.  The first form hides
           the approvers from everyone who sees the proofs; the second
           hides which approvers signed from everyone who sees only the
-          signature.<a href="#section-5.12-2" class="pilcrow">¶</a></p>
+          signature.  The approvers' list must admit one entry for each
+          independent party, because a party that held several entries
+          could approve alone.<a href="#section-5.12-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="r13">
@@ -2695,7 +2756,9 @@ li > p:last-of-type:only-child {
           measurement, or an approval, without publishing the record,
           and without the record being altered in the meantime.<a href="#section-5.14-1" class="pilcrow">¶</a></p>
 <p id="section-5.14-2">
-          <strong>How.</strong>  The party commits to the record, and a
+          <strong>How.</strong>  The party commits to the record, with a
+          fresh random salt so that nobody can test a guess at the
+          record against the commitment, and a
           witness, such as a counter-signing service or a public log in
           the style of <span>[<a href="#RFC9162" class="cite xref">RFC9162</a>]</span>, timestamps or logs the
           commitment.  Later the party proves a statement about the
@@ -2721,7 +2784,9 @@ li > p:last-of-type:only-child {
           whether it may be passed on.  The agent proves that it holds a
           chain of such credentials from an authority the service
           accepts to the hidden binding behind its R1 or R2 entry (R10),
-          that every link is valid and unrevoked, and that the
+          that each link's delegate is the next link's delegator, that
+          every link except the last may be passed on, that every link
+          is valid and unrevoked, and that the
           intersection of what the links permit covers the requested
           action.  The service learns the authority at the top and what
           has been permitted; the parties in the middle stay hidden.<a href="#section-5.15-2" class="pilcrow">¶</a></p>
@@ -2867,6 +2932,16 @@ if (!outcome.is_valid) {
 remember_agent_by_nickname(outcome.nickname);
 </pre><a href="#section-6.2-3" class="pilcrow">¶</a>
 </div>
+<p id="section-6.2-4">
+          Before relying on the integration, test it with two agents
+          and two services.  At one service the same agent should get
+          the same nickname throughout a period, and at the other a
+          different one.  Read the complete requests and logs,
+          failures included, for anything that could link visits.  Then
+          replay a request, change its audience, and present an
+          expired root: each should be refused.  For R3 and R4, send
+          the same ticket to two servers at once and check that the
+          benefit is granted only once.<a href="#section-6.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="implementation-status">
@@ -2916,7 +2991,9 @@ remember_agent_by_nickname(outcome.nickname);
         that of <span>[<a href="#RFC6973" class="cite xref">RFC6973</a>]</span>.  The recipes are
         pseudonymity techniques in the sense of Section 6.1.2 of that
         document.  <a href="#who-table" class="auto internal xref">Table 2</a> summarizes who learns
-        what when the rules of <a href="#rules" class="auto internal xref">Section 4.3</a> are followed.<a href="#section-7-1" class="pilcrow">¶</a></p>
+        what when the rules of <a href="#rules" class="auto internal xref">Section 4.3</a> are followed.
+        Each row is one role, and a party that holds several roles
+        learns what each of them learns.<a href="#section-7-1" class="pilcrow">¶</a></p>
 <span id="name-who-learns-what"></span><div id="who-table">
 <table class="center" id="table-2">
         <caption>
@@ -2952,9 +3029,10 @@ remember_agent_by_nickname(outcome.nickname);
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">Mark Publisher (R8)</td>
-            <td class="text-left" rowspan="1" colspan="1">The marks it was sent, and who sent them</td>
-            <td class="text-left" rowspan="1" colspan="1">Which agent any ticket belongs to; whether, when, or
-            where any agent presented</td>
+            <td class="text-left" rowspan="1" colspan="1">The marks it was sent, each naming the issuing service,
+            its scope, and the visit's challenge, and who sent them</td>
+            <td class="text-left" rowspan="1" colspan="1">Which agent any ticket belongs to; anything about a
+            visit that was not marked</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">Anyone who reads a list</td>
@@ -2994,7 +3072,10 @@ remember_agent_by_nickname(outcome.nickname);
         of what is known about the person out of its records.  The
         nickname identifies the agent at that service, not the person; a
         Relying Party that wants to tie the two together has to ask for
-        more than the recipes require.<a href="#section-7-4" class="pilcrow">¶</a></p>
+        more than the recipes require.  A service that keeps the
+        result of a check, and not the documents behind it, also has
+        less to protect, and less to lose, if its records are stolen or
+        leaked.<a href="#section-7-4" class="pilcrow">¶</a></p>
 <p id="section-7-5">
         A recipe controls only the values it defines.  A name typed
         into a form, the content of a message, a network address, and
@@ -3010,9 +3091,12 @@ remember_agent_by_nickname(outcome.nickname);
         publish which issuers it trusts and what each kind of mark
         weighs, so that agents, and the people behind them, can
         anticipate its decisions; should let marks expire; and should
-        give an agent a way to contest a mark that it owns.  A Mark
-        Publisher should accept marks only from issuers it can name,
-        and should publish how it does so.<a href="#section-7-6" class="pilcrow">¶</a></p>
+        give an agent a way to contest a mark that it owns.  Such a
+        Relying Party should not choose a policy, or a version of a
+        list, in order to find out whether one particular visitor owns
+        one particular mark.  A Mark Publisher should accept marks only
+        from issuers it can name, only for each issuer's own scope, and
+        should publish how it does so.<a href="#section-7-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="security">
@@ -3392,12 +3476,17 @@ remember_agent_by_nickname(outcome.nickname);
 <dt id="appendix-B-2.5">Speed Limit (R4), after <span>[<a href="#RLN" class="cite xref">RLN</a>]</span>
 </dt>
         <dd style="margin-left: 1.5em" id="appendix-B-2.6">
-          <p id="appendix-B-2.6.1">Public inputs: e = H(scope, period), x = H(signal), and
-          limit.  Public outputs: list_root, ticket, y.  Private
-          inputs: secret, n (the place of the ticket in the book), and
-          the Merkle path.  The proof shows that:<a href="#appendix-B-2.6.1" class="pilcrow">¶</a></p>
+          <p id="appendix-B-2.6.1">Public inputs: e = H(scope, period), x, and limit.  The
+          verifier works out x itself, as H(challenge, request) with
+          its own fresh challenge, read as a number that is not zero.
+          The agent must not be able to choose x: an agent that used
+          the same x twice would give no second point, and at x = 0
+          the line below gives y = k.  Public outputs: list_root,
+          ticket, y.
+          Private inputs: secret, n (the place of the ticket in the
+          book), and the Merkle path.  The proof shows that:<a href="#appendix-B-2.6.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-B-2.6.2.1">entry = H(H(secret), limit) is on the path to
+<li class="normal" id="appendix-B-2.6.2.1">entry = H(H(P(secret)), limit) is on the path to
             list_root;<a href="#appendix-B-2.6.2.1" class="pilcrow">¶</a>
 </li>
             <li class="normal" id="appendix-B-2.6.2.2">0 &lt;= n &lt; limit;<a href="#appendix-B-2.6.2.2" class="pilcrow">¶</a>
@@ -3414,7 +3503,9 @@ remember_agent_by_nickname(outcome.nickname);
           </ul>
 <p id="appendix-B-2.6.3">The Relying Party refuses a ticket it has seen.  Two
           accepted proofs with the same ticket and different x give
-          a1 = (y1 - y2) / (x1 - x2), and then k = y1 - a1 * x1.  The
+          a1 = (y1 - y2) / (x1 - x2), and then k = y1 - a1 * x1.  An
+          identical repeat of one request gives the same x and y, which
+          is no second point.  The
           key k identifies the agent for this scope and period only:
           it does not reveal secret, and a proof also needs secret.
           A Relying Party that does not use the tripwire leaves out x
@@ -3451,7 +3542,9 @@ remember_agent_by_nickname(outcome.nickname);
           the verifier nonce of its presentation (for SD-JWT, the
           nonce of the key binding JWT in
           <span>[<a href="#RFC9901" class="cite xref">RFC9901</a>]</span>).  The Relying Party recomputes
-          binding and compares it.<a href="#appendix-B-2.12.1" class="pilcrow">¶</a></p>
+          binding and compares it.  The shop makes the challenge for
+          one purchase and accepts it once, and it checks the audience
+          and the holder proof that the credential format carries.<a href="#appendix-B-2.12.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 <dt id="appendix-B-2.13">Invisible Reputation (R8), after <span>[<a href="#BLAC" class="cite xref">BLAC</a>]</span>
@@ -3471,18 +3564,26 @@ remember_agent_by_nickname(outcome.nickname);
 </li>
             <li class="normal" id="appendix-B-2.14.2.3">the marks, taken as leaves, give marks_root;<a href="#appendix-B-2.14.2.3" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="appendix-B-2.14.2.4">total is the sum of weight_m over the marks for which
-            H(scope_m, secret, challenge_m) = ticket_m and issuer_m is
-            one of trusted_issuers;<a href="#appendix-B-2.14.2.4" class="pilcrow">¶</a>
+            <li class="normal" id="appendix-B-2.14.2.4">each weight_m is a whole number from 0 up to a stated
+            maximum, padding marks have weight 0, and the sum below
+            cannot wrap around the size of the field;<a href="#appendix-B-2.14.2.4" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="appendix-B-2.14.2.5">total &lt; refuse_at.<a href="#appendix-B-2.14.2.5" class="pilcrow">¶</a>
+            <li class="normal" id="appendix-B-2.14.2.5">total is the sum of weight_m over the marks for which
+            H(scope_m, secret, challenge_m) = ticket_m and issuer_m is
+            one of trusted_issuers;<a href="#appendix-B-2.14.2.5" class="pilcrow">¶</a>
+</li>
+            <li class="normal" id="appendix-B-2.14.2.6">total &lt; refuse_at.<a href="#appendix-B-2.14.2.6" class="pilcrow">¶</a>
 </li>
           </ul>
 <p id="appendix-B-2.14.3">A mark that is not the agent's adds nothing, and the proof
-          does not say which marks were counted.  A policy that asks
-          for a good record instead proves total &gt;= required.  The
-          Mark Publisher checks each mark's issuer signature when it
-          admits the mark; the proof does not.<a href="#appendix-B-2.14.3" class="pilcrow">¶</a></p>
+          does not say which marks were counted.  A list holds marks
+          of one kind: a policy that asks for a good record instead
+          proves total &gt;= required against a list of good marks, and
+          good marks never offset bad ones.  The Mark Publisher checks
+          each mark's issuer signature when it admits the mark, takes
+          an issuer's marks only for that issuer's own scope, keeps
+          one active mark for each ticket, and leaves expired marks
+          out of each new root; the proof checks none of these.<a href="#appendix-B-2.14.3" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 <dt id="appendix-B-2.15">Credentials, tokens, ballots, approvals, evidence, and
@@ -3524,7 +3625,8 @@ remember_agent_by_nickname(outcome.nickname);
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">R11</td>
-            <td class="text-left" rowspan="1" colspan="1">the voter's R3 nickname for this ballot is fresh; the
+            <td class="text-left" rowspan="1" colspan="1">the nickname that the voting right gives for this ballot
+            is fresh; the
             ballot is an encryption of a permitted choice under the
             tallying key; the published count matches the decrypted
             ballots</td>
@@ -3552,9 +3654,11 @@ remember_agent_by_nickname(outcome.nickname);
           <tr>
             <td class="text-left" rowspan="1" colspan="1">R15</td>
             <td class="text-left" rowspan="1" colspan="1">a chain of credentials leads from the accepted
-            authority to the hidden binding b; every link is valid and
-            unrevoked; the intersection of what the links permit
-            covers the requested action</td>
+            authority to the hidden binding b; each link's delegate is
+            the next link's delegator; every link except the last may
+            be passed on; every link is valid and unrevoked; the
+            intersection of what the links permit covers the requested
+            action</td>
           </tr>
         </tbody>
       </table>
@@ -3938,7 +4042,7 @@ remember_agent_by_nickname(outcome.nickname);
 </td>
             <td class="text-left" rowspan="1" colspan="1">
               <strong>Voting</strong> (secret ballots, voter eligibility, duplicate prevention)<br>Is the voting right valid, unspent, and correctly counted in the tally?<br><em>Can stay private:</em> identity, choice, and participation in unrelated ballots.</td>
-            <td class="text-left" rowspan="1" colspan="1">R3, R11, R13<br><em>See also:</em> Governance, Collective Approval</td>
+            <td class="text-left" rowspan="1" colspan="1">R3, R11<br><em>See also:</em> Governance, Collective Approval</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">
@@ -4089,7 +4193,7 @@ remember_agent_by_nickname(outcome.nickname);
 </td>
             <td class="text-left" rowspan="1" colspan="1">
               <strong>Protected Reporting</strong> (whistleblowing and reporting)<br>Is a report from an eligible or authorized source?<br><em>Can stay private:</em> the reporter's identity, affiliations, and other reports.</td>
-            <td class="text-left" rowspan="1" colspan="1">R2, R3, R14 (with a suitable anonymous transport)<br><em>See also:</em> Membership, Accountability</td>
+            <td class="text-left" rowspan="1" colspan="1">R2, R14 (with a suitable anonymous transport, and identifying metadata removed)<br><em>See also:</em> Membership, Accountability</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">
@@ -4206,11 +4310,12 @@ remember_agent_by_nickname(outcome.nickname);
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">Timing, network addresses, DNS queries, and communications metadata</td>
-            <td class="text-left" rowspan="1" colspan="1">R6; <a href="#rules" class="auto internal xref">Section 4.3</a> and transport controls</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="#rules" class="auto internal xref">Section 4.3</a> and transport controls (R6 covers only a robot's broadcast tag)</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">Whether two otherwise independent activities concern one participant</td>
-            <td class="text-left" rowspan="1" colspan="1">R1, R2, R3, R8, R10; disclosure minimization</td>
+            <td class="text-left" rowspan="1" colspan="1">R1, R2, R8; disclosure minimization</td>
           </tr>
         </tbody>
       </table>
